@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0d0c">
   <meta name="description" content="A searchable, independent archive of discoveries from This Is Not A Website Dot Com.">
   <title>NOT A WEBSITE // Field Archive</title>
+  <script>
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("arg-archive-theme"); } catch {}
+      const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#11110f" : "#e8e2d4";
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Special+Elite&display=swap" rel="stylesheet">
@@ -20,7 +29,13 @@
       <span class="eye" aria-hidden="true">△</span>
       <span>CASE 618 // FIELD ARCHIVE</span>
     </a>
-    <div class="system-state"><i></i> ARCHIVE ONLINE</div>
+    <div class="mast-actions">
+      <div class="system-state"><i></i> ARCHIVE ONLINE</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+        <span class="theme-label">DARK</span>
+      </button>
+    </div>
   </header>
 
   <main id="top">
@@ -38,7 +53,7 @@
         <dl>
           <div><dt>Discovered codes</dt><dd id="stat-codes">—</dd></div>
           <div><dt>Captured requests</dt><dd id="stat-records">—</dd></div>
-          <div><dt>Distinct bodies</dt><dd id="stat-bodies">—</dd></div>
+          <div><dt>Response groups</dt><dd id="stat-groups">—</dd></div>
           <div><dt>Preserved files</dt><dd id="stat-files">—</dd></div>
         </dl>
         <p class="case-note">Compiled 21 AUG 2026<br>UTC // STATIC MIRROR</p>
@@ -53,7 +68,7 @@
     <section class="archive" id="archive" aria-labelledby="archive-title">
       <div class="section-head">
         <div>
-          <p class="kicker">INDEX // ALL KNOWN INPUTS</p>
+          <p class="kicker">INDEX // IDENTICAL RESPONSES GROUPED</p>
           <h2 id="archive-title">Evidence catalog</h2>
         </div>
         <p id="result-count" class="result-count" aria-live="polite">Loading records…</p>
@@ -95,10 +110,12 @@
         <li><b>01</b><span><strong>Catalog</strong><span id="method-codes">Every known input</span> with response classifications and first-seen timestamps.</span></li>
         <li><b>02</b><span><strong>Request log</strong><span id="method-records">Every HTTP observation</span> including hashes, headers, completeness, and capture times.</span></li>
         <li><b>03</b><span><strong>Raw bodies</strong><span id="method-files">Original response files</span>—HTML fragments, PNG images, and MP4 video—including partial range captures.</span></li>
+        <li><b>04</b><span><strong>Recovery pass</strong><span id="method-recovery">Verified full copies for incomplete codes</span>, while retaining every original range fragment for provenance.</span></li>
       </ol>
       <div class="raw-links">
         <a href="data/catalog.json">CATALOG.JSON ↗</a>
         <a href="data/audit.jsonl">AUDIT.JSONL ↗</a>
+        <a href="data/recovery.json">RECOVERY.JSON ↗</a>
         <a href="data/responses/">RAW RESPONSES ↗</a>
       </div>
     </section>
@@ -122,6 +139,7 @@
       <button class="card-main">
         <span class="card-top"><span class="kind"></span><span class="capture-mark"></span></span>
         <strong class="code"></strong>
+        <span class="aliases"></span>
         <span class="response"></span>
         <span class="meta"></span>
       </button>
