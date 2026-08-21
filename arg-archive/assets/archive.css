@@ -138,6 +138,26 @@ h2 { margin: 0; font-size: clamp(44px, 6vw, 76px); line-height: .95; text-transf
 .depth-key b { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 5px; background: var(--ink); color: var(--paper); }
 .depth-key span:nth-last-child(-n+2) b { background: var(--rust); }
 .depth-key small { color: var(--muted); font-size: 7px; letter-spacing: 0; text-transform: none; }
+.indicator-key { display: grid; grid-template-columns: 190px 1fr; border: 1px solid var(--line); margin-bottom: 18px; background: var(--paper-deep); }
+.indicator-key-head { padding: 17px; border-right: 1px solid var(--line); }
+.indicator-key-head .label { margin: 0 0 5px; color: var(--rust); }
+.indicator-key h3 { margin: 0; font: 400 25px/1 var(--type); text-transform: uppercase; }
+.indicator-key ul { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+.indicator-key li { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 9px; min-height: 64px; padding: 10px 13px; border-right: 1px dotted var(--line); border-bottom: 1px dotted var(--line); }
+.indicator-key li:nth-child(4n) { border-right: 0; }
+.indicator-key li:nth-last-child(-n+4) { border-bottom: 0; }
+.indicator-key li span { color: var(--muted); font-size: 8px; line-height: 1.4; }
+.indicator-key li strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 9px; text-transform: uppercase; letter-spacing: .07em; }
+.key-dot { display: block; width: 11px; height: 11px; margin-left: 18px; border: 1px solid var(--ink); border-radius: 50%; }
+.key-dot.preserved { background: var(--acid); }
+.key-dot.metadata { background: transparent; border-color: var(--muted); }
+.key-corner { display: block; width: 38px; height: 29px; border: 1px solid var(--line); background: linear-gradient(135deg, transparent 0 78%, var(--rust) 78% 84%, transparent 84%); }
+.key-repeat { color: var(--rust); font: normal 27px/1 var(--mono); }
+.key-status { display: inline-block; width: max-content; border: 1px solid; padding: 2px 4px; font: normal 6px/1.4 var(--mono); letter-spacing: .08em; }
+.key-status.verified { color: #607821; }
+.key-status.corroborated { color: #607821; }
+.key-status.community { color: var(--rust); }
+.key-status.catalogued { color: var(--muted); }
 
 .controls { display: grid; grid-template-columns: minmax(280px, 1fr) auto auto; gap: 14px; align-items: center; border-block: 1px solid var(--line); padding: 18px 0; margin-bottom: 28px; }
 .search-wrap { display: flex; align-items: center; gap: 12px; border: 1px solid var(--ink); background: rgba(255,255,255,.18); padding: 0 12px; min-height: 44px; }
@@ -253,6 +273,11 @@ dialog::backdrop { background: rgba(13,13,12,.78); backdrop-filter: blur(3px); }
   .controls { grid-template-columns: 1fr; }
   .filters { flex-wrap: wrap; }
   .sort-wrap { justify-self: start; }
+  .indicator-key ul { grid-template-columns: repeat(2, 1fr); }
+  .indicator-key li:nth-child(4n) { border-right: 1px dotted var(--line); }
+  .indicator-key li:nth-child(2n) { border-right: 0; }
+  .indicator-key li:nth-last-child(-n+4) { border-bottom: 1px dotted var(--line); }
+  .indicator-key li:nth-last-child(-n+2) { border-bottom: 0; }
 }
 
 @media (max-width: 760px) {
@@ -267,6 +292,8 @@ dialog::backdrop { background: rgba(13,13,12,.78); backdrop-filter: blur(3px); }
   .result-count { margin-top: 16px; }
   .depth-key { grid-template-columns: repeat(2, 1fr); }
   .depth-key span { border-bottom: 1px solid var(--line); }
+  .indicator-key { grid-template-columns: 1fr; }
+  .indicator-key-head { border-right: 0; border-bottom: 1px solid var(--line); }
   .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-main { min-height: 190px; }
   .method { grid-template-columns: 1fr; gap: 40px; }
@@ -286,6 +313,9 @@ dialog::backdrop { background: rgba(13,13,12,.78); backdrop-filter: blur(3px); }
   .filters { display: grid; grid-template-columns: repeat(3, 1fr); }
   .filter { padding-inline: 7px; }
   .viewer-body { padding: 16px; }
+  .indicator-key ul { grid-template-columns: 1fr; }
+  .indicator-key li, .indicator-key li:nth-child(2n), .indicator-key li:nth-child(4n), .indicator-key li:nth-last-child(-n+2), .indicator-key li:nth-last-child(-n+4) { border-right: 0; border-bottom: 1px dotted var(--line); }
+  .indicator-key li:last-child { border-bottom: 0; }
   .finding-list li { grid-template-columns: 1fr; }
   .finding-list a { grid-column: 1; }
 }

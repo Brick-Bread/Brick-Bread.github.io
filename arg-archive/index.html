@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/archive.css?v=20260821-4">
+  <link rel="stylesheet" href="assets/archive.css?v=20260821-5">
 </head>
 <body>
   <a class="skip" href="#archive">Skip to archive</a>
@@ -86,6 +86,23 @@
         <span><b>4</b> Deep file<br><small>cipher, repeat, or major lore</small></span>
         <span><b>5</b> Core labyrinth<br><small>multi-stage puzzle path</small></span>
       </div>
+
+      <section class="indicator-key" aria-labelledby="indicator-key-title">
+        <div class="indicator-key-head">
+          <p class="label">READING THE FILES</p>
+          <h3 id="indicator-key-title">Indicator key</h3>
+        </div>
+        <ul>
+          <li><i class="key-dot preserved" aria-hidden="true"></i><span><strong>Preserved</strong>Raw response body is stored locally.</span></li>
+          <li><i class="key-dot metadata" aria-hidden="true"></i><span><strong>Catalog only</strong>No raw response body is stored locally.</span></li>
+          <li><i class="key-corner" aria-hidden="true"></i><span><strong>Grouped corner</strong>Multiple codes return an identical response.</span></li>
+          <li><i class="key-repeat" aria-hidden="true">↻</i><span><strong>Repeat / variant</strong>Retrying, session state, or randomness matters.</span></li>
+          <li><i class="key-status verified" aria-hidden="true">VERIFIED</i><span><strong>Archive finding</strong>Directly supported by a preserved capture.</span></li>
+          <li><i class="key-status corroborated" aria-hidden="true">CORROBORATED</i><span><strong>Corroborated</strong>Local evidence and a cited source agree.</span></li>
+          <li><i class="key-status community" aria-hidden="true">COMMUNITY</i><span><strong>Community finding</strong>Reported or decoded by a cited external source.</span></li>
+          <li><i class="key-status catalogued" aria-hidden="true">CATALOGUED</i><span><strong>Catalogued</strong>Recorded in metadata without a raw capture.</span></li>
+        </ul>
+      </section>
 
       <div class="controls">
         <label class="search-wrap" for="search">
