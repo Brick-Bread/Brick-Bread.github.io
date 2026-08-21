@@ -9,6 +9,7 @@ Live at **https://brick-bread.github.io**
 ```
 index.html          home — hero, work, stack, about, contact
 projects/index.html the long write-ups, hash-routed (#tracker, #brickworks, #zyralis)
+arg-archive/        searchable Gravity Falls ARG evidence archive and preserved responses
 styles.css          every style for both pages
 script.js           nav, scroll progress, reveals, case-study routing
 404.html            styled not-found page
