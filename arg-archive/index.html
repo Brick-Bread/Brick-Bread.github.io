@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/archive.css?v=20260821-3">
+  <link rel="stylesheet" href="assets/archive.css?v=20260821-4">
 </head>
 <body>
   <a class="skip" href="#archive">Skip to archive</a>
@@ -43,7 +43,7 @@
       <div class="hero-copy">
         <p class="kicker">UNOFFICIAL RESEARCH DOSSIER · GRAVITY FALLS</p>
         <h1 id="title">This is not<br><em>a website.</em></h1>
-        <p class="lede">A searchable record of every code, response and captured artifact found in the local investigation of <strong>This Is Not A Website Dot Com</strong>.</p>
+        <p class="lede">A ranked, source-linked dossier for every code, every preserved attempt, and every captured artifact found around <strong>This Is Not A Website Dot Com</strong>.</p>
         <a class="primary" href="#archive">Open the files <span>↓</span></a>
       </div>
 
@@ -68,10 +68,18 @@
     <section class="archive" id="archive" aria-labelledby="archive-title">
       <div class="section-head">
         <div>
-          <p class="kicker">INDEX // IDENTICAL RESPONSES GROUPED</p>
-          <h2 id="archive-title">Evidence catalog</h2>
+          <p class="kicker">INDEX // IDENTICAL RESPONSES GROUPED // DEEPEST FIRST</p>
+          <h2 id="archive-title">Ranked dossiers</h2>
         </div>
         <p id="result-count" class="result-count" aria-live="polite">Loading records…</p>
+      </div>
+
+      <div class="depth-key" aria-label="Depth ranking scale">
+        <span><b>1</b> Surface<br><small>direct gag or redirect</small></span>
+        <span><b>2</b> Artifact<br><small>self-contained media</small></span>
+        <span><b>3</b> Thread<br><small>interactive or lore file</small></span>
+        <span><b>4</b> Deep file<br><small>cipher, repeat, or major lore</small></span>
+        <span><b>5</b> Core labyrinth<br><small>multi-stage puzzle path</small></span>
       </div>
 
       <div class="controls">
@@ -83,12 +91,16 @@
         <div class="filters" aria-label="Filter evidence">
           <button class="filter active" data-filter="all">All</button>
           <button class="filter" data-filter="captured">Captured</button>
+          <button class="filter" data-filter="deep">Depth 4–5</button>
+          <button class="filter" data-filter="repeat">Repeat / variants</button>
           <button class="filter" data-filter="text">Text</button>
           <button class="filter" data-filter="media">Media</button>
           <button class="filter" data-filter="link">Links</button>
         </div>
         <label class="sort-wrap" for="sort">Sort
           <select id="sort">
+            <option value="depth">Deepest first</option>
+            <option value="shallow">Surface first</option>
             <option value="code">Code A–Z</option>
             <option value="oldest">First discovered</option>
             <option value="newest">Newest first</option>
@@ -107,15 +119,17 @@
         <h2 id="method-title">What’s preserved</h2>
       </div>
       <ol>
-        <li><b>01</b><span><strong>Catalog</strong><span id="method-codes">Every known input</span> with response classifications and first-seen timestamps.</span></li>
-        <li><b>02</b><span><strong>Request log</strong><span id="method-records">Every HTTP observation</span> including hashes, headers, completeness, and capture times.</span></li>
-        <li><b>03</b><span><strong>Raw bodies</strong><span id="method-files">Original response files</span>—HTML fragments, PNG images, and MP4 video—including partial range captures.</span></li>
+        <li><b>01</b><span><strong>Ranked catalog</strong><span id="method-codes">Every known input</span> with a five-level depth score based on interaction, ciphers, dependencies, and lore.</span></li>
+        <li><b>02</b><span><strong>Attempt log</strong><span id="method-records">Every HTTP observation</span> shown in order, including status, completeness, size, variant, and fingerprint.</span></li>
+        <li><b>03</b><span><strong>Raw bodies</strong><span id="method-files">Original response files</span>—HTML, images, and video—including partial range captures.</span></li>
         <li><b>04</b><span><strong>Recovery pass</strong><span id="method-recovery">Verified full copies for incomplete codes</span>, while retaining every original range fragment for provenance.</span></li>
+        <li><b>05</b><span><strong>Community research</strong><span id="method-research">Subreddit and other cited findings</span>, explicitly separated from locally verified capture evidence.</span></li>
       </ol>
       <div class="raw-links">
         <a href="data/catalog.json">CATALOG.JSON ↗</a>
         <a href="data/audit.jsonl">AUDIT.JSONL ↗</a>
         <a href="data/recovery.json">RECOVERY.JSON ↗</a>
+        <a href="data/research.json">RESEARCH.JSON ↗</a>
         <a href="data/responses/">RAW RESPONSES ↗</a>
       </div>
     </section>
@@ -137,15 +151,16 @@
   <template id="card-template">
     <article class="evidence-card">
       <button class="card-main">
-        <span class="card-top"><span class="kind"></span><span class="capture-mark"></span></span>
+        <span class="card-top"><span class="kind"></span><span class="card-flags"><span class="depth-badge"></span><span class="capture-mark"></span></span></span>
         <strong class="code"></strong>
         <span class="aliases"></span>
         <span class="response"></span>
+        <span class="repeat-mark"></span>
         <span class="meta"></span>
       </button>
     </article>
   </template>
 
-  <script src="assets/archive.js?v=20260821-3" defer></script>
+  <script src="assets/archive.js?v=20260821-4" defer></script>
 </body>
 </html>
