@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -226,6 +227,17 @@ const redditFindings = {
   theraprism: [{ text: "Community decoding reads the warning's encrypted line as “THE OLD ONE.”", source: "guide", status: "community" }]
 };
 
+const archivedArtifacts = {
+  gideon: [{
+    path: "responses/gideon/GIDEON.mp3",
+    content_type: "audio/mpeg",
+    label: "Intermittent GIDEON audio response",
+    description: "Variant A's preserved HTML embeds this original 25.52-second MP3. The payload is now archived locally instead of depending on the source host.",
+    source_url: "https://files.thisisnotawebsitedotcom.com/HR6FvdB6HZrNnL7Z/GIDEON.mp3",
+    featured: true
+  }]
+};
+
 const auditByCode = new Map();
 for (const record of audit) {
   if (!auditByCode.has(record.code)) auditByCode.set(record.code, []);
@@ -248,8 +260,15 @@ for (const [code, data] of Object.entries(catalog)) {
   if (completeHashes.length > 1) depth = Math.max(depth, 3);
   if (repeat[code]) depth = Math.max(depth, repeat[code].mode.includes("required") ? 4 : 3);
   const localSummary = text ? `The catalog's classified response reads: ${text}` : link ? `The catalog redirects to ${link}.` : records.length ? `The archive preserves ${records.length} HTTP attempts for a ${types.join(" / ") || "response"} payload.` : "The catalog records this input, but the local investigation has no raw HTTP body for it.";
+  const artifacts = (archivedArtifacts[code] || []).map(artifact => {
+    const diskPath = path.join(root, "data", artifact.path);
+    const bytes = fs.statSync(diskPath).size;
+    const sha256 = createHash("sha256").update(fs.readFileSync(diskPath)).digest("hex");
+    return { ...artifact, bytes, sha256 };
+  });
   const findings = [
     { text: localSummary, source: "archive", status: records.length ? "verified" : "catalogued" },
+    ...artifacts.map(artifact => ({ text: artifact.description, source: "archive", status: "verified" })),
     ...(meta ? [{ text: meta.description, source: "guide", status: "community" }] : []),
     ...(redditFindings[code] || [])
   ];
@@ -265,6 +284,7 @@ for (const [code, data] of Object.entries(catalog)) {
     depth: { score: depth, label: labels[depth], rationale },
     repeat: repeat[code] || { mode: completeHashes.length > 1 ? "variant observed" : "not documented", note: completeHashes.length > 1 ? `${completeHashes.length} distinct complete bodies were archived across ${records.length} attempts.` : "No repeat-dependent behavior is documented for this exact input." },
     evidence: { attempts: records.length, complete: complete.length, fragments: fragments.length, complete_variants: completeHashes.length },
+    artifacts,
     findings,
     source_ids: [...new Set(findings.map(item => item.source))]
   };

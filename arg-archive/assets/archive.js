@@ -63,15 +63,24 @@ function buildEntries() {
   });
   state.entries = Object.entries(state.catalog).map(([code, data]) => {
     const records = byCode.get(code) || [];
-    const files = [...new Map(records.filter(r => r.saved_body).map(r => [r.saved_body, r])).values()];
+    const research = state.research.entries?.[code] || {
+      summary: "Catalogued response", origin: "Local catalog", depth: { score: 1, label: "surface", rationale: "Not yet interpreted." },
+      evidence: { complete: 0, complete_variants: 0 }, findings: [], artifacts: [],
+      repeat: { mode: "not documented", note: "No repeat behavior documented." }
+    };
+    const archivedArtifacts = (research.artifacts || []).map(artifact => ({
+      saved_body: artifact.path, body_complete: true, bytes_received: artifact.bytes,
+      content_type: artifact.content_type, body_sha256: artifact.sha256,
+      archived_dependency: true, featured: artifact.featured, label: artifact.label,
+      source_url: artifact.source_url,
+    }));
+    const files = [...new Map([
+      ...records.filter(r => r.saved_body), ...archivedArtifacts,
+    ].map(r => [r.saved_body, r])).values()];
     const entry = {
       code, ...data, records, files, hashes: [...new Set(records.map(r => r.body_sha256).filter(Boolean))],
       captured: files.length > 0, recovered: records.some(r => r.recovered),
-      research: state.research.entries?.[code] || {
-        summary: "Catalogued response", origin: "Local catalog", depth: { score: 1, label: "surface", rationale: "Not yet interpreted." },
-        evidence: { complete: 0, complete_variants: 0 }, findings: [],
-        repeat: { mode: "not documented", note: "No repeat behavior documented." }
-      },
+      research,
     };
     entry.kind = classify(entry); entry.summary = responseSummary(entry); return entry;
   });
@@ -167,7 +176,7 @@ function contentMarkup(entry) {
   }).join("");
 }
 function bestPreview(entry) {
-  return entry.files.find(f => f.recovered) || entry.files.find(f => f.body_complete && !f.saved_body.includes(".partial."))
+  return entry.files.find(f => f.featured) || entry.files.find(f => f.recovered) || entry.files.find(f => f.body_complete && !f.saved_body.includes(".partial."))
     || entry.files.find(f => f.body_complete) || entry.files[0];
 }
 function previewMarkup(entry) {
@@ -175,7 +184,7 @@ function previewMarkup(entry) {
   const src = dataPath(file.saved_body), type = file.content_type || "";
   if (type.startsWith("image/")) return `<div class="viewer-media"><img src="${src}" alt="Preserved response for ${escapeHTML(entry.code)}"></div>`;
   if (type.startsWith("video/")) return `<div class="viewer-media"><video src="${src}" controls preload="metadata"></video></div>`;
-  if (type.startsWith("audio/")) return `<div class="viewer-media viewer-audio"><audio src="${src}" controls preload="metadata"></audio></div>`;
+  if (type.startsWith("audio/")) return `<div class="viewer-media viewer-audio">${file.label ? `<p class="artifact-caption">${escapeHTML(file.label)}</p>` : ""}<audio src="${src}" controls preload="metadata"></audio></div>`;
   if (type === "text/html" && file.body_complete) return `<div class="viewer-media"><iframe src="${src}" sandbox title="Sandboxed response for ${escapeHTML(entry.code)}"></iframe></div>`;
   return "";
 }
@@ -195,7 +204,7 @@ function findingsMarkup(entry) {
 }
 function filesMarkup(entry) {
   return entry.files.map(file => {
-    const status = file.recovered ? "recovered full copy" : file.body_complete ? "complete" : "original range fragment";
+    const status = file.archived_dependency ? "archived embedded asset" : file.recovered ? "recovered full copy" : file.body_complete ? "complete" : "original range fragment";
     return `<li><a href="${dataPath(file.saved_body)}" target="_blank">${escapeHTML(file.saved_body)}</a><span>${formatBytes(file.bytes_received)} · ${status}</span></li>`;
   }).join("");
 }
