@@ -18,9 +18,54 @@
   --red: #f38ba8;
   --mauve: #cba6f7;
   --pink: #f5c2e7;
+  --sky: #89dceb;
+
+  --fs: 15px;
 
   --mono: "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", ui-monospace,
     Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+
+/* Other themes, switched with the `theme` command. */
+:root[data-theme="catppuccin-latte"] {
+  --crust: #dce0e8; --mantle: #e6e9ef; --base: #eff1f5;
+  --surface0: #ccd0da; --surface1: #bcc0cc; --surface2: #acb0be;
+  --overlay0: #8c8fa1; --subtext: #6c6f85; --text: #4c4f69;
+  --lavender: #7287fd; --blue: #1e66f5; --sky: #04a5e5; --teal: #179299;
+  --green: #40a02b; --yellow: #df8e1d; --peach: #fe640b; --red: #d20f39;
+  --mauve: #8839ef; --pink: #ea76cb;
+}
+:root[data-theme="tokyo-night"] {
+  --crust: #13131a; --mantle: #16161e; --base: #1a1b26;
+  --surface0: #24283b; --surface1: #414868; --surface2: #565f89;
+  --overlay0: #565f89; --subtext: #a9b1d6; --text: #c0caf5;
+  --lavender: #a9a1f7; --blue: #7aa2f7; --sky: #7dcfff; --teal: #73daca;
+  --green: #9ece6a; --yellow: #e0af68; --peach: #ff9e64; --red: #f7768e;
+  --mauve: #bb9af7; --pink: #ff75a0;
+}
+:root[data-theme="gruvbox-dark"] {
+  --crust: #161819; --mantle: #1d2021; --base: #282828;
+  --surface0: #3c3836; --surface1: #504945; --surface2: #665c54;
+  --overlay0: #928374; --subtext: #bdae93; --text: #ebdbb2;
+  --lavender: #c48aa6; --blue: #83a598; --sky: #89b482; --teal: #8ec07c;
+  --green: #b8bb26; --yellow: #fabd2f; --peach: #fe8019; --red: #fb4934;
+  --mauve: #d3869b; --pink: #e89ab0;
+}
+:root[data-theme="dracula"] {
+  --crust: #191a21; --mantle: #21222c; --base: #282a36;
+  --surface0: #343746; --surface1: #44475a; --surface2: #6272a4;
+  --overlay0: #6272a4; --subtext: #bfc1cc; --text: #f8f8f2;
+  --lavender: #caa9fa; --blue: #8be9fd; --sky: #8be9fd; --teal: #69e0d0;
+  --green: #50fa7b; --yellow: #f1fa8c; --peach: #ffb86c; --red: #ff5555;
+  --mauve: #bd93f9; --pink: #ff79c6;
+}
+:root[data-theme="nord"] {
+  --crust: #20242c; --mantle: #272c36; --base: #2e3440;
+  --surface0: #3b4252; --surface1: #434c5e; --surface2: #4c566a;
+  --overlay0: #616e88; --subtext: #c0c8d6; --text: #d8dee9;
+  --lavender: #9aaed0; --blue: #81a1c1; --sky: #88c0d0; --teal: #8fbcbb;
+  --green: #a3be8c; --yellow: #ebcb8b; --peach: #d08770; --red: #bf616a;
+  --mauve: #b48ead; --pink: #c9a3c3;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,13 +80,14 @@ body {
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(60rem 40rem at 15% 0%, rgba(203, 166, 247, 0.10), transparent 60%),
-    radial-gradient(50rem 40rem at 90% 100%, rgba(137, 180, 250, 0.10), transparent 60%),
+    radial-gradient(60rem 40rem at 15% 0%, color-mix(in srgb, var(--mauve) 10%, transparent), transparent 60%),
+    radial-gradient(50rem 40rem at 90% 100%, color-mix(in srgb, var(--blue) 10%, transparent), transparent 60%),
     var(--crust);
   color: var(--text);
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: var(--fs);
   line-height: 1.6;
+  transition: background-color 0.25s, color 0.25s;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -54,6 +100,7 @@ a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; borde
 /* ---------- window ---------- */
 
 .window {
+  position: relative;
   width: min(100%, 980px);
   height: 100%;
   max-height: 780px;
@@ -64,6 +111,7 @@ a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; borde
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.25s, border-color 0.25s;
   animation: window-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -170,6 +218,7 @@ a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; borde
   cursor: text;
 }
 
+/* Cursor: block, bar or underline (the cursor-style setting). */
 .cursor {
   outline: 1px solid var(--text);
   outline-offset: -1px;
@@ -180,9 +229,41 @@ a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; borde
   color: var(--base);
   animation: blink 1.1s steps(1) infinite;
 }
-.input-line.typing .cursor { animation: none; }
+:root[data-cursor="bar"] .input-line.focused .cursor {
+  background: none;
+  color: inherit;
+  box-shadow: inset 2px 0 0 var(--text);
+}
+:root[data-cursor="underline"] .input-line.focused .cursor {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 -2px 0 var(--text);
+}
+.input-line.typing .cursor,
+:root[data-blink="false"] .input-line.focused .cursor { animation: none; }
 
-@keyframes blink { 50% { background: transparent; color: inherit; } }
+@keyframes blink { 50% { background: transparent; color: inherit; box-shadow: none; } }
+
+/* Size readout shown while the window is being resized. */
+.size-overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--crust) 88%, transparent);
+  color: var(--text);
+  font-size: 1.1em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.size-overlay.show { opacity: 1; transition: none; }
+
+/* Visual bell. */
+.screen.bell { animation: bell 0.18s ease-out; }
+@keyframes bell { from { background: color-mix(in srgb, var(--text) 9%, transparent); } }
 
 /* ---------- output ---------- */
 
@@ -304,10 +385,24 @@ a.cmd { color: var(--green); }
 .ls .dir { color: var(--blue); font-weight: 600; }
 .ls a:not(.dir) { color: var(--text); }
 
+/* colors command */
+.swatch-row { display: flex; flex-wrap: wrap; margin-bottom: 4px; }
+.swatch-row i { width: 3ch; height: 1.5em; }
+.gradient { display: flex; height: 1.2em; max-width: 48ch; margin-bottom: 4px; }
+.gradient i { flex: 1; }
+.styles span { margin-right: 2ch; }
+.inverse { background: var(--text); color: var(--base); padding: 0 0.5ch; }
+
+/* config command */
+.conf .key { color: var(--blue); }
+.conf .val { color: var(--green); }
+.current { color: var(--yellow); }
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 640px) {
-  body { padding: 0; font-size: 13.5px; }
+  :root { --fs: 13.5px; }
+  body { padding: 0; }
   .window { max-height: none; border: 0; border-radius: 0; }
   .screen { padding: 12px 12px 24px; }
   .tabs .tab-help { margin-left: 0; }
@@ -315,6 +410,6 @@ a.cmd { color: var(--green); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .window, .out > * { animation: none; }
+  .window, .out > *, .screen.bell { animation: none; }
   .input-line.focused .cursor { animation: none; }
 }

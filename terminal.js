@@ -2,10 +2,8 @@
   "use strict";
 
   const D = window.PORTFOLIO;
-
-  // The page ships a bright theme-color for link previews; browsers get the dark one.
+  const root = document.documentElement;
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeMeta) themeMeta.content = "#11111b";
   const $ = (s) => document.querySelector(s);
 
   const screen = $("#screen");
@@ -81,7 +79,7 @@
     [" _  __", "| |/ /", "| ' / ", "| . \\ ", "|_|\\_\\"],          // K
   ];
   const ART = LETTERS[0].map((_, row) => LETTERS.map((l) => l[row]).join(""));
-  const ART_COLORS = ["#cba6f7", "#b4befe", "#89b4fa", "#74c7ec", "#94e2d5"];
+  const ART_COLORS = ["mauve", "lavender", "blue", "sky", "teal"].map((c) => `var(--${c})`);
 
   const SWATCHES = ["red", "peach", "yellow", "green", "teal", "blue", "mauve", "pink"];
 
@@ -149,6 +147,87 @@
       ]));
   }
 
+  /* ---------- settings (theme, cursor, font size) ---------- */
+
+  const SETTINGS = {
+    "theme": ["catppuccin-mocha", "catppuccin-latte", "tokyo-night", "gruvbox-dark", "dracula", "nord"],
+    "cursor-style": ["block", "bar", "underline"],
+    "cursor-style-blink": ["true", "false"],
+    "font-size": ["12", "13", "14", "15", "16", "17", "18", "20"],
+  };
+
+  let config = {};
+  try { config = JSON.parse(localStorage.getItem("term-config") || "{}"); } catch {}
+
+  const setting = (key) =>
+    config[key] || (key === "font-size" ? String(parseFloat(getComputedStyle(document.body).fontSize)) : SETTINGS[key][0]);
+
+  function applyConfig() {
+    const set = (name, value) => (value ? (root.dataset[name] = value) : delete root.dataset[name]);
+    set("theme", config["theme"]);
+    set("cursor", config["cursor-style"]);
+    set("blink", config["cursor-style-blink"] === "false" ? "false" : null);
+    if (config["font-size"]) root.style.setProperty("--fs", config["font-size"] + "px");
+    else root.style.removeProperty("--fs");
+    // The page ships a bright theme-color for link previews; browsers get the window colour.
+    if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue("--crust").trim();
+    try { localStorage.setItem("term-config", JSON.stringify(config)); } catch {}
+  }
+
+  function setSetting(key, value) {
+    if (!SETTINGS[key]) return h("div", { class: "err" }, `set: unknown option: ${key}`);
+    if (!SETTINGS[key].includes(value)) {
+      return [h("div", { class: "err" }, `set: invalid value for ${key}: ${value || "(none)"}`),
+              h("div", { class: "muted" }, "valid: " + SETTINGS[key].join(", "))];
+    }
+    config[key] = value;
+    applyConfig();
+    return h("div", { class: "conf" }, h("span", { class: "key" }, key), " = ", h("span", { class: "val" }, value));
+  }
+
+  function themes() {
+    const now = setting("theme");
+    return [
+      SETTINGS.theme.map((t) =>
+        h("div", null, t === now ? h("span", { class: "current" }, "* ") : "  ", cmdLink("theme " + t, t))),
+      h("p", { class: "muted", style: "margin-top:8px" }, "Click one, or type theme <name>."),
+    ];
+  }
+
+  function showConfig() {
+    return [
+      h("div", { class: "muted" }, "# ~/.config/portfolio/config"),
+      Object.keys(SETTINGS).map((k) =>
+        h("div", { class: "conf" }, h("span", { class: "key" }, k), " = ", h("span", { class: "val" }, setting(k)))),
+      h("p", { class: "muted", style: "margin-top:8px" },
+        "Change with set <option> <value>, e.g. ", cmdLink("set cursor-style bar"),
+        ". Saved in this browser. ", cmdLink("config reset"), " restores the defaults."),
+    ];
+  }
+
+  // Colour and text-style test, like the one terminal emulators ship.
+  function colors() {
+    const normal = ["surface1", "red", "green", "yellow", "blue", "mauve", "teal", "subtext"];
+    const bright = ["surface2", "red", "green", "yellow", "blue", "pink", "sky", "text"];
+    const row = (names) => h("div", { class: "swatch-row" }, names.map((c) => h("i", { style: `background:var(--${c})` })));
+    const ramp = (fn) => h("div", { class: "gradient" }, Array.from({ length: 48 }, (_, i) => h("i", { style: "background:" + fn(i / 47) })));
+    return [
+      h("div", { class: "heading" }, "ANSI colors"), row(normal), row(bright),
+      h("div", { class: "heading" }, "true color"),
+      ramp((t) => `hsl(${Math.round(t * 330)} 75% 65%)`),
+      ramp((t) => `color-mix(in oklab, var(--mauve) ${Math.round((1 - t) * 100)}%, var(--teal))`),
+      ramp((t) => `color-mix(in srgb, var(--base) ${Math.round((1 - t) * 100)}%, var(--text))`),
+      h("div", { class: "heading" }, "text styles"),
+      h("div", { class: "styles" },
+        h("span", { style: "font-weight:700" }, "bold"),
+        h("span", { class: "dim" }, "dim"),
+        h("span", { style: "font-style:italic" }, "italic"),
+        h("span", { style: "text-decoration:underline" }, "underline"),
+        h("span", { style: "text-decoration:line-through" }, "strike"),
+        h("span", { class: "inverse" }, "inverse")),
+    ];
+  }
+
   /* ---------- commands ---------- */
 
   // Files shown by `ls` and readable with `cat`.
@@ -183,6 +262,18 @@
     experience: { desc: "what I've run and when", run: experience },
     contact: { desc: "how to reach me", run: contact },
     banner: { desc: "show the welcome banner", run: banner },
+    theme: {
+      desc: "list or switch colour themes",
+      run: (args) => (args.length ? setSetting("theme", args[0].toLowerCase()) : themes()),
+    },
+    config: {
+      desc: "show terminal settings",
+      run: (args) => {
+        if (args[0] === "reset") { config = {}; applyConfig(); }
+        return showConfig();
+      },
+    },
+    colors: { desc: "colour and text-style test", run: colors },
     ls: {
       desc: "list files",
       run: () =>
@@ -207,6 +298,10 @@
     },
 
     // Not listed in help.
+    set: {
+      hidden: true,
+      run: (args) => (args.length ? setSetting(args[0].toLowerCase(), (args[1] || "").toLowerCase()) : showConfig()),
+    },
     education: {
       hidden: true,
       run: () => D.education.length
@@ -239,6 +334,7 @@
 
     const [name, ...args] = text.split(/\s+/);
     const cmd = commands[name.toLowerCase()];
+    if (!cmd) bell();
     const result = cmd
       ? cmd.run(args)
       : [h("div", { class: "err" }, `bash: ${name}: command not found`),
@@ -259,6 +355,13 @@
     // Long output: keep its start in view instead of jumping past it.
     if (block.offsetHeight > screen.clientHeight) screen.scrollTop = block.offsetTop - 12;
     else toBottom();
+  }
+
+  // Visual bell: a brief flash, as a terminal does instead of beeping.
+  function bell() {
+    screen.classList.remove("bell");
+    void screen.offsetWidth;
+    screen.classList.add("bell");
   }
 
   function setActiveTab(name) {
@@ -302,15 +405,20 @@
     const v = input.value;
     const parts = v.split(/\s+/);
     const last = parts[parts.length - 1];
-    const pool = parts.length === 1
-      ? Object.keys(commands).filter((c) => !commands[c].hidden)
-      : parts[0] === "cat" ? Object.keys(FILES) : [];
+    let pool = [];
+    if (parts.length === 1) pool = Object.keys(commands).filter((c) => !commands[c].hidden).concat("set");
+    else if (parts[0] === "cat") pool = Object.keys(FILES);
+    else if (parts[0] === "theme" && parts.length === 2) pool = SETTINGS.theme;
+    else if (parts[0] === "config" && parts.length === 2) pool = ["reset"];
+    else if (parts[0] === "set" && parts.length === 2) pool = Object.keys(SETTINGS);
+    else if (parts[0] === "set" && parts.length === 3) pool = SETTINGS[parts[1]] || [];
     const hits = pool.filter((c) => c.startsWith(last));
-    if (!hits.length) return;
+    if (!hits.length) { bell(); return; }
 
     if (hits.length === 1) {
       parts[parts.length - 1] = hits[0];
-      input.value = parts.join(" ") + (parts.length === 1 && hits[0] === "cat" ? " " : "");
+      const takesArg = ["cat", "set", "theme"].includes(hits[0]) || (parts[0] === "set" && parts.length === 2);
+      input.value = parts.join(" ") + (takesArg ? " " : "");
     } else {
       // Complete as far as the matches agree, and list them.
       let common = hits[0];
@@ -378,6 +486,29 @@
     typeAndRun(a.dataset.cmd);
   });
 
+  /* ---------- size overlay ---------- */
+
+  // Shows the grid size (columns x rows) while the window is resized.
+  const overlay = $("#size-overlay");
+  let overlayTimer;
+  function gridSize() {
+    const probe = h("span", { style: "position:absolute;visibility:hidden;white-space:pre" }, "0".repeat(20));
+    screen.append(probe);
+    const cell = probe.getBoundingClientRect();
+    probe.remove();
+    const cs = getComputedStyle(screen);
+    const w = screen.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const hgt = screen.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    return [Math.floor(w / (cell.width / 20)), Math.floor(hgt / parseFloat(getComputedStyle(document.body).lineHeight))];
+  }
+  addEventListener("resize", () => {
+    const [cols, rows] = gridSize();
+    overlay.textContent = `${cols} \u2A2F ${rows}`;
+    overlay.classList.add("show");
+    clearTimeout(overlayTimer);
+    overlayTimer = setTimeout(() => overlay.classList.remove("show"), 700);
+  });
+
   /* ---------- boot ---------- */
 
   async function boot() {
@@ -438,5 +569,6 @@
     }
   }
 
+  applyConfig();
   start();
 })();

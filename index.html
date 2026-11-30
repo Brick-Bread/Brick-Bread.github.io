@@ -20,6 +20,16 @@
   <meta property="og:image:alt" content="A terminal window showing BRICK in ASCII art">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Apply saved settings before first paint so the theme doesn't flash.
+    try {
+      var c = JSON.parse(localStorage.getItem("term-config") || "{}"), r = document.documentElement;
+      if (c["theme"]) r.dataset.theme = c["theme"];
+      if (c["cursor-style"]) r.dataset.cursor = c["cursor-style"];
+      if (c["cursor-style-blink"] === "false") r.dataset.blink = "false";
+      if (c["font-size"]) r.style.setProperty("--fs", c["font-size"] + "px");
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <main class="window" aria-label="Terminal portfolio">
@@ -50,6 +60,7 @@
         <p>This portfolio is an interactive terminal and needs JavaScript to run.</p>
       </noscript>
     </div>
+    <div class="size-overlay" id="size-overlay" aria-hidden="true"></div>
   </main>
 
   <script src="data.js"></script>
