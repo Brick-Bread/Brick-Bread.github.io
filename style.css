@@ -20,7 +20,6 @@
   --pink: #f5c2e7;
   --sky: #89dceb;
 
-  --fs: 15px;
 
   --mono: "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", ui-monospace,
     Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
@@ -85,7 +84,7 @@ body {
     var(--crust);
   color: var(--text);
   font-family: var(--mono);
-  font-size: var(--fs);
+  font-size: 15px;
   line-height: 1.6;
   transition: background-color 0.25s, color 0.25s;
   -webkit-font-smoothing: antialiased;
@@ -171,78 +170,65 @@ a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; borde
 .tabs a.active { background: var(--surface0); color: var(--mauve); }
 .tabs .tab-help { margin-left: auto; }
 
-/* ---------- screen ---------- */
+/* ---------- terminal (drawn by ghostty-web) ---------- */
 
 .screen {
+  position: relative;
   flex: 1;
   min-height: 0;
-  padding: 16px 18px 28px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  cursor: text;
-  scrollbar-width: thin;
-  scrollbar-color: var(--surface1) transparent;
+  background: var(--base);
 }
 
-.block { margin-bottom: 14px; }
-
-.line {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.prompt { color: var(--text); }
-.p-user { color: var(--green); font-weight: 600; }
-.p-path { color: var(--blue); font-weight: 600; }
-
-/* input line: a real input sits invisibly on top of a mirrored copy
-   so we can draw a block cursor */
-.input-line { position: relative; margin: 0; white-space: normal; }
-.mirror { white-space: pre-wrap; }
-.input-line[hidden] { display: none; }
-
-.input-line input {
+#terminal {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: transparent;
-  caret-color: transparent;
-  font: inherit;
-  font-size: 16px; /* stops iOS zooming on focus */
-  opacity: 0;
+  padding: 12px 6px 8px 16px;
+  outline: none;
   cursor: text;
+  caret-color: transparent;
+  overflow: hidden;
+}
+#terminal canvas { display: block; }
+
+/* Typing bar for touch screens, where the canvas can't take keyboard input. */
+.touch-input { display: none; }
+
+@media (pointer: coarse) {
+  .touch-input {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--mantle);
+    border-top: 1px solid var(--surface0);
+  }
+  .touch-input span { color: var(--green); font-weight: 700; }
+  .touch-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--surface1);
+    border-radius: 6px;
+    background: var(--base);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px; /* stops iOS zooming on focus */
+  }
+  .touch-input input:focus { outline: 2px solid var(--lavender); outline-offset: -1px; }
 }
 
-/* Cursor: block, bar or underline (the cursor-style setting). */
-.cursor {
-  outline: 1px solid var(--text);
-  outline-offset: -1px;
+/* Plain-text copy of the output for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-wrap;
 }
-.input-line.focused .cursor {
-  outline: 0;
-  background: var(--text);
-  color: var(--base);
-  animation: blink 1.1s steps(1) infinite;
-}
-:root[data-cursor="bar"] .input-line.focused .cursor {
-  background: none;
-  color: inherit;
-  box-shadow: inset 2px 0 0 var(--text);
-}
-:root[data-cursor="underline"] .input-line.focused .cursor {
-  background: none;
-  color: inherit;
-  box-shadow: inset 0 -2px 0 var(--text);
-}
-.input-line.typing .cursor,
-:root[data-blink="false"] .input-line.focused .cursor { animation: none; }
 
-@keyframes blink { 50% { background: transparent; color: inherit; box-shadow: none; } }
+noscript p { padding: 16px; }
 
 /* Size readout shown while the window is being resized. */
 .size-overlay {
@@ -262,154 +248,25 @@ a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; borde
 .size-overlay.show { opacity: 1; transition: none; }
 
 /* Visual bell. */
-.screen.bell { animation: bell 0.18s ease-out; }
-@keyframes bell { from { background: color-mix(in srgb, var(--text) 9%, transparent); } }
-
-/* ---------- output ---------- */
-
-.out { margin-top: 4px; }
-
-.out > * {
-  animation: reveal 0.28s ease-out both;
-  animation-delay: calc(var(--i, 0) * 45ms);
-}
-
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(4px); }
-}
-
-.out p { margin: 0 0 10px; max-width: 72ch; }
-.out p:last-child { margin-bottom: 0; }
-
-.muted { color: var(--overlay0); }
-.dim { color: var(--subtext); }
-.err { color: var(--red); }
-.accent { color: var(--mauve); }
-.green { color: var(--green); }
-.yellow { color: var(--yellow); }
-
-.heading {
-  margin: 14px 0 6px;
-  color: var(--mauve);
-  font-weight: 600;
-}
-.heading:first-child { margin-top: 0; }
-.heading::before { content: "# "; color: var(--overlay0); }
-
-a.cmd { color: var(--green); }
-
-/* boot */
-.boot div { white-space: pre-wrap; }
-.boot .ok { color: var(--green); }
-
-/* banner */
-.banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 32px;
-  margin-bottom: 14px;
-}
-
-.ascii {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: clamp(10px, 3.1vw, 17px);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.info { min-width: 0; }
-.info .who { font-weight: 600; }
-.info .rule { color: var(--overlay0); }
-.info .k { color: var(--mauve); font-weight: 600; }
-.swatches { display: flex; margin-top: 8px; }
-.swatches i { width: 22px; height: 12px; }
-
-/* key/value grids (help, skills, contact) */
-.kv {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 20px;
-}
-.kv .k { color: var(--mauve); }
-.kv .v { min-width: 0; overflow-wrap: anywhere; }
-
-.tag {
-  display: inline-block;
-  margin: 2px 6px 2px 0;
-  padding: 0 8px;
-  border-radius: 4px;
-  background: var(--surface0);
-  color: var(--subtext);
-  font-size: 0.9em;
-}
-
-/* projects */
-.project { margin-bottom: 16px; }
-.project:last-child { margin-bottom: 0; }
-.project .perm { color: var(--overlay0); }
-.project .name { color: var(--blue); font-weight: 600; }
-.project .body { padding-left: 2ch; max-width: 74ch; }
-.project .desc { color: var(--text); }
-.project .links a { margin-right: 16px; }
-.project .links a::before { content: "\2197\00a0"; color: var(--overlay0); }
-
-/* experience / education timeline */
-.entry {
-  position: relative;
-  margin-left: 5px;
-  padding: 0 0 14px 20px;
-  border-left: 1px solid var(--surface1);
-}
-.entry:last-child { padding-bottom: 0; }
-.entry::before {
-  content: "";
+.bell-flash {
   position: absolute;
-  left: -5px;
-  top: 0.5em;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--mauve);
-  box-shadow: 0 0 0 3px var(--base);
+  inset: 0;
+  background: var(--text);
+  opacity: 0;
+  pointer-events: none;
 }
-.entry .when { color: var(--yellow); }
-.entry .role { font-weight: 600; }
-.entry .place { color: var(--teal); }
-.entry ul { margin: 4px 0 0; padding: 0; list-style: none; max-width: 72ch; }
-.entry li { padding-left: 2ch; text-indent: -2ch; color: var(--subtext); }
-.entry li::before { content: "- "; color: var(--overlay0); }
-
-.ls { display: flex; flex-wrap: wrap; gap: 2px 24px; }
-.ls .dir { color: var(--blue); font-weight: 600; }
-.ls a:not(.dir) { color: var(--text); }
-
-/* colors command */
-.swatch-row { display: flex; flex-wrap: wrap; margin-bottom: 4px; }
-.swatch-row i { width: 3ch; height: 1.5em; }
-.gradient { display: flex; height: 1.2em; max-width: 48ch; margin-bottom: 4px; }
-.gradient i { flex: 1; }
-.styles span { margin-right: 2ch; }
-.inverse { background: var(--text); color: var(--base); padding: 0 0.5ch; }
-
-/* config command */
-.conf .key { color: var(--blue); }
-.conf .val { color: var(--green); }
-.current { color: var(--yellow); }
+.bell-flash.ring { animation: bell 0.2s ease-out; }
+@keyframes bell { from { opacity: 0.1; } }
 
 /* ---------- small screens ---------- */
 
 @media (max-width: 640px) {
-  :root { --fs: 13.5px; }
-  body { padding: 0; }
+  body { padding: 0; font-size: 13.5px; }
   .window { max-height: none; border: 0; border-radius: 0; }
-  .screen { padding: 12px 12px 24px; }
   .tabs .tab-help { margin-left: 0; }
-  .kv { gap: 2px 12px; }
+  #terminal { padding: 10px 2px 6px 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .window, .out > *, .screen.bell { animation: none; }
-  .input-line.focused .cursor { animation: none; }
+  .window, .bell-flash.ring { animation: none; }
 }

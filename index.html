@@ -19,15 +19,14 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A terminal window showing BRICK in ASCII art">
   <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="vendor/ghostty-web.js">
   <script>
-    // Apply saved settings before first paint so the theme doesn't flash.
+    // Apply the saved theme before first paint so it doesn't flash.
     try {
-      var c = JSON.parse(localStorage.getItem("term-config") || "{}"), r = document.documentElement;
-      if (c["theme"]) r.dataset.theme = c["theme"];
-      if (c["cursor-style"]) r.dataset.cursor = c["cursor-style"];
-      if (c["cursor-style-blink"] === "false") r.dataset.blink = "false";
-      if (c["font-size"]) r.style.setProperty("--fs", c["font-size"] + "px");
+      var c = JSON.parse(localStorage.getItem("term-config") || "{}");
+      if (c["theme"]) document.documentElement.dataset.theme = c["theme"];
     } catch (e) {}
   </script>
 </head>
@@ -47,23 +46,26 @@
       <a href="#help" data-cmd="help" class="tab-help">help</a>
     </nav>
 
-    <div class="screen" id="screen">
-      <div id="output" aria-live="polite"></div>
-
-      <form class="line input-line" id="input-line" hidden>
-        <span class="prompt" aria-hidden="true"><span class="p-user">guest@brick</span>:<span class="p-path">~</span>$&nbsp;</span><span class="mirror" aria-hidden="true"><span id="before"></span><span class="cursor" id="cursor">&nbsp;</span><span id="after"></span></span>
-        <input id="cmd" type="text" aria-label="Terminal command input"
-               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
-      </form>
-
+    <div class="screen">
+      <!-- The terminal itself is drawn here by ghostty-web (vendor/ghostty-web.js). -->
+      <div id="terminal"></div>
+      <div class="bell-flash" id="bell" aria-hidden="true"></div>
+      <div class="size-overlay" id="size-overlay" aria-hidden="true"></div>
       <noscript>
         <p>This portfolio is an interactive terminal and needs JavaScript to run.</p>
       </noscript>
     </div>
-    <div class="size-overlay" id="size-overlay" aria-hidden="true"></div>
+
+    <form class="touch-input" id="touch-input">
+      <span aria-hidden="true">$</span>
+      <input type="text" aria-label="Type a command" placeholder="type a command, e.g. help"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    </form>
+
+    <div class="sr-only" id="sr-log" role="log" aria-live="polite"></div>
   </main>
 
   <script src="data.js"></script>
-  <script src="terminal.js"></script>
+  <script type="module" src="terminal.js"></script>
 </body>
 </html>
