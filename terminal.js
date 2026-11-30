@@ -638,7 +638,10 @@ const linux = {
     "browserfs        28K   28K     0 100% /home/guest",
     "tmpfs           1.0M     0  1.0M   0% /tmp",
   ],
-  lscpu: () => ["Architecture:   x86_64", "CPU(s):         16", "Byte Order:     Little Endian"],
+  lscpu: () => {
+    const best = [...(D.servers || [])].filter((x) => x.cpu).sort((a, b) => b.cores - a.cores)[0];
+    return ["Architecture:   x86_64", `CPU(s):         ${best ? best.cores : 16}`, best && `Model name:     ${best.cpu}`, "Byte Order:     Little Endian"];
+  },
   ip: () => ["1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 state UNKNOWN", "    inet 127.0.0.1/8 scope host lo"],
   ping: (args) => {
     const target = operands(args)[0];
@@ -1118,6 +1121,9 @@ function startBtop() {
     // CPU: a history graph, with one meter per core beside it when there is room.
     const cpuH = Math.max(7, Math.min(Math.floor(H * 0.42), 14));
     s += box(0, 0, W, cpuH, "cpu", (wide ? `${servers.length} servers  ${cores.length} cores  ` : "") + `${String(Math.round(total)).padStart(2)}%  ${clock()}`);
+    // The CPU model, as btop prints it: the strongest one when there are several servers.
+    const best = [...servers].filter((x) => x.cpu).sort((a, b) => b.cores - a.cores)[0];
+    if (best && W >= 44) s += at(7, 0) + accent + " " + best.cpu + " " + OFF;
     const innerH = cpuH - 2;
     const perCol = 21;
     const coreCols = wide ? Math.max(1, Math.min(Math.ceil(cores.length / innerH), Math.floor((W * 0.6) / perCol))) : 0;
@@ -1171,7 +1177,7 @@ function startBtop() {
       s += at(2, y) + accent + "servers" + OFF;
       servers.forEach((server, i) => {
         s += at(2, y + 1 + i) + hostColors[i % hostColors.length] + server.name.slice(0, 9).padEnd(10) + OFF
-          + label + `${server.cores}c ${Math.round(server.memGiB)}G ${(server.cpu || "").slice(0, Math.max(0, memW - 22))}` + OFF;
+          + label + `${server.cores}c ${Math.round(server.memGiB)}G ${(server.cpu || "").replace(/^(AMD|Intel) /, "").slice(0, Math.max(0, memW - 22))}` + OFF;
       });
     }
 

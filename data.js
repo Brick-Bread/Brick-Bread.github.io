@@ -68,8 +68,8 @@ window.PORTFOLIO = {
   // Hardware shown by the btop command, added together across servers.
   // Read from the machines on 2026-11-30; add a block per server.
   servers: [
-    { name: "game", cpu: "Ryzen 9 9950X", cores: 16, memGiB: 62.8, diskGiB: 393, diskUsedGiB: 197 },
-    { name: "build", cpu: "Xeon E5-1620 v2", cores: 8, memGiB: 31.3, diskGiB: 109, diskUsedGiB: 54 },
+    { name: "game", cpu: "AMD Ryzen 9 9950X", cores: 16, memGiB: 62.8, diskGiB: 393, diskUsedGiB: 197 },
+    { name: "build", cpu: "Intel Xeon E5-1620 v2", cores: 8, memGiB: 31.3, diskGiB: 109, diskUsedGiB: 54 },
   ],
 
   contact: [
