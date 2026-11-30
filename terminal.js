@@ -105,13 +105,13 @@
   function projects() {
     return D.projects.map((p) =>
       h("div", { class: "project" },
-        h("div", null, h("span", { class: "perm" }, "drwxr-xr-x  "), h("span", { class: "name" }, p.name + "/")),
+        h("div", null, h("span", { class: "perm" }, "drwxr-xr-x  "), h("span", { class: "name" }, p.name + "/"),
+          p.when && h("span", { class: "muted" }, "  " + p.when)),
         h("div", { class: "body" },
           h("div", { class: "desc" }, p.description),
           h("div", null, p.tags.map((t) => h("span", { class: "tag" }, t))),
-          h("div", { class: "links" },
-            p.source && link(p.source, "source"),
-            p.live && link(p.live, "live")))));
+          p.address && h("div", null, h("span", { class: "muted" }, "address: "), h("span", { class: "green" }, p.address)),
+          h("div", { class: "links" }, (p.links || []).map(([label, url]) => link(url, label))))));
   }
 
   function skills() {
@@ -130,6 +130,7 @@
         h("ul", null, e.points.map((pt) => h("li", null, pt))))));
 
   function experience() {
+    if (!D.education.length) return timeline(D.experience);
     return [
       h("div", { class: "heading" }, "experience"), timeline(D.experience),
       h("div", { class: "heading" }, "education"), timeline(D.education),
@@ -175,7 +176,7 @@
     about: { desc: "who I am", run: about },
     projects: { desc: "things I've built", run: projects },
     skills: { desc: "languages and tools I use", run: skills },
-    experience: { desc: "work history and education", run: experience },
+    experience: { desc: "what I've run and when", run: experience },
     contact: { desc: "how to reach me", run: contact },
     banner: { desc: "show the welcome banner", run: banner },
     ls: {
@@ -202,7 +203,12 @@
     },
 
     // Not listed in help.
-    education: { hidden: true, run: () => [h("div", { class: "heading" }, "education"), timeline(D.education)] },
+    education: {
+      hidden: true,
+      run: () => D.education.length
+        ? [h("div", { class: "heading" }, "education"), timeline(D.education)]
+        : h("div", { class: "muted" }, "Nothing to show here."),
+    },
     neofetch: { hidden: true, run: banner },
     pwd: { hidden: true, run: () => h("div", null, "/home/guest") },
     date: { hidden: true, run: () => h("div", null, new Date().toString()) },
