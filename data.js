@@ -46,7 +46,7 @@ window.PORTFOLIO = {
 
   experience: [
     {
-      when: "Oct 2026 – present",
+      when: "Sep 2026 – present",
       title: "Co-owner & Lead Developer",
       place: "UnstableMC",
       points: [
