@@ -66,10 +66,12 @@ window.PORTFOLIO = {
   education: [],
 
   // Hardware shown by the btop command, added together across servers.
-  // Read from the machines on 2026-11-30; add a block per server.
+  // game and build were read from the machines on 2026-11-30; add a block per server.
+  // Disk sizes are in GB. A server with no cores listed counts towards storage only.
   servers: [
     { name: "game", cpu: "AMD Ryzen 9 9950X", cores: 16, memGiB: 62.8, diskGiB: 393, diskUsedGiB: 197 },
     { name: "build", cpu: "Intel Xeon E5-1620 v2", cores: 8, memGiB: 31.3, diskGiB: 109, diskUsedGiB: 54 },
+    { name: "storage", diskGiB: 16000, diskUsedGiB: 4000 },
   ],
 
   contact: [

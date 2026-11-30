@@ -1067,9 +1067,13 @@ function startBtop() {
 
   const servers = D.servers && D.servers.length ? D.servers : [{ name: "server", cores: 16, memGiB: 62, diskGiB: 400, diskUsedGiB: 200 }];
   const hostColors = ["mauve", "sky", "peach", "pink", "teal", "lavender"].map((name) => fg(hex(name)));
-  const cores = servers.flatMap((server, host) => Array.from({ length: server.cores }, () =>
+  const cores = servers.flatMap((server, host) => Array.from({ length: server.cores || 0 }, () =>
     ({ host, v: 3 + Math.random() * 10, base: 3 + Math.random() * 12, target: 5 })));
-  const memTotal = servers.reduce((sum, x) => sum + x.memGiB, 0);
+  const memTotal = servers.reduce((sum, x) => sum + (x.memGiB || 0), 0);
+  // Disk sizes: gigabytes up to 1000, then terabytes.
+  const size = (gb) => (gb >= 1000 ? (gb / 1000).toFixed(1).replace(/\.0$/, "") + "T" : Math.round(gb) + "G");
+  const diskTotal = servers.reduce((sum, x) => sum + (x.diskGiB || 0), 0);
+  const diskUsed = servers.reduce((sum, x) => sum + (x.diskUsedGiB || 0), 0);
   const history = [];
   const mem = { total: memTotal, used: memTotal * 0.3, cached: memTotal * 0.48 };
   const procs = [
@@ -1166,10 +1170,10 @@ function startBtop() {
     });
     // One disk row per server, in the colour its cores are labelled with.
     if (memH - 2 >= 6 + servers.length) {
-      s += at(2, top + 6) + accent + "disks" + OFF;
+      s += at(2, top + 6) + accent + "disks" + OFF + label + `  ${size(diskUsed)} used of ${size(diskTotal)}` + OFF;
       servers.forEach((server, i) => {
         s += at(2, top + 7 + i) + hostColors[i % hostColors.length] + server.name.slice(0, 9).padEnd(10) + OFF
-          + (Math.round(server.diskUsedGiB) + "G").padStart(6) + " " + meter((server.diskUsedGiB / server.diskGiB) * 100, bar);
+          + size(server.diskUsedGiB).padStart(6) + " " + meter((server.diskUsedGiB / server.diskGiB) * 100, bar);
       });
     }
     if (memH - 2 >= 9 + servers.length * 2) {
@@ -1177,7 +1181,9 @@ function startBtop() {
       s += at(2, y) + accent + "servers" + OFF;
       servers.forEach((server, i) => {
         s += at(2, y + 1 + i) + hostColors[i % hostColors.length] + server.name.slice(0, 9).padEnd(10) + OFF
-          + label + `${server.cores}c ${Math.round(server.memGiB)}G ${(server.cpu || "").replace(/^(AMD|Intel) /, "").slice(0, Math.max(0, memW - 22))}` + OFF;
+          + label + (server.cores
+            ? `${server.cores}c ${Math.round(server.memGiB)}G ${(server.cpu || "").replace(/^(AMD|Intel) /, "").slice(0, Math.max(0, memW - 22))}`
+            : `${size(server.diskGiB)} disk`) + OFF;
       });
     }
 
