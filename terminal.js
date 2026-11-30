@@ -242,7 +242,7 @@ function mount() {
   fit.observeResize();
   term.onData(onData);
   term.onBell(bell);
-  term.onResize(({ cols, rows }) => showSize(cols, rows));
+  term.onResize(({ cols, rows }) => { showSize(cols, rows); if (tui) tui.redraw(); });
   if (coarse) {
     // Touch screens type in the bar below instead; keep the on-screen keyboard away from the canvas.
     host.setAttribute("inputmode", "none");
@@ -440,8 +440,8 @@ const commands = {
       table(Object.entries(commands).filter(([, x]) => !x.hidden).map(([name, x]) => [name, cmd(name), x.desc]), 12),
       "",
       wrap("Tab autocompletes \u00b7 \u2191/\u2193 browse history \u00b7 Ctrl+L clears").map(c.muted),
-      wrap("Everyday Linux commands answer too. Try ls -la, tree, uname -a, top, cal, cowsay hi")
-        .map((l) => ["ls -la", "tree", "uname -a", "top", "cal", "cowsay hi"]
+      wrap("Everyday Linux commands answer too. Try ls -la, tree, uname -a, btop, cal, cowsay hi")
+        .map((l) => ["ls -la", "tree", "uname -a", "btop", "cal", "cowsay hi"]
           .reduce((acc, x) => acc.replace(x, `${ESC}39m${cmd(x)}${ESC}90m`), c.muted(l))),
     ],
   },
@@ -688,6 +688,7 @@ const linux = {
     return c.muted(`Opening ${want}...`);
   },
 
+  btop: () => BTOP,
   reboot: () => REBOOT,
   reset: () => CLEAR,
   exit: () => c.muted("There is no escape. Try closing the tab."),
@@ -731,7 +732,7 @@ const LINUX_DESC = {
   uptime: "how long the page has been open", who: "who is logged in", last: "recent logins", ps: "list processes",
   top: "process monitor", free: "memory usage", df: "disk space", lscpu: "CPU information", ip: "network interfaces",
   ping: "ping a host", systemctl: "service status", cal: "show a calendar", seq: "print a sequence of numbers",
-  yes: "repeat a string", open: "open one of my links", reboot: "replay the boot sequence", cowsay: "a cow says things",
+  yes: "repeat a string", btop: "live system monitor (simulated)", open: "open one of my links", reboot: "replay the boot sequence", cowsay: "a cow says things",
   fortune: "a random saying", set: "change a terminal setting",
 };
 
@@ -743,7 +744,7 @@ Object.entries(linux).forEach(([name, run]) => {
 // The same command under other names.
 const ALIASES = {
   ll: "ls -la", la: "ls -a", dir: "ls", less: "cat", more: "cat", bat: "cat", printenv: "env", export: "env",
-  whereis: "which", type: "which", htop: "top", btop: "top", ifconfig: "ip", hostnamectl: "uname -a",
+  whereis: "which", type: "which", htop: "btop", bpytop: "btop", ifconfig: "ip", hostnamectl: "uname -a",
   fastfetch: "banner", screenfetch: "banner", cls: "clear", w: "who", "xdg-open": "open", mc: "minecraft",
   hi: "hello", hey: "hello", info: "man", logout: "exit", quit: "exit",
 };
@@ -903,6 +904,7 @@ async function execute(raw) {
       const { name, result } = runOne(part);
       if (result === CLEAR) { clearScreen(); setActiveTab(null); lines.length = 0; last = ""; continue; }
       if (result === REBOOT) { reboot(); return; }
+      if (result === BTOP) { startBtop(); return; }
       if (result === RETHEME) {
         retheme();
         if (lines.length) lines.push("");
@@ -931,6 +933,7 @@ async function execute(raw) {
 
 // Types a command into the prompt, then runs it.
 async function typeAndRun(command) {
+  if (tui) tui.stop();
   if (busy) return;
   busy = true;
   buf = "";
@@ -999,6 +1002,7 @@ function insert(text) {
 
 // Every keystroke arrives here as the bytes a real terminal would send.
 function onData(data) {
+  if (tui) { if (["q", "Q", "\x1b", "\x03"].includes(data)) tui.stop(); return; }
   if (busy) { if (skippable) { skip = true; if (wake) wake(); } return; }
   term.scrollToBottom();
 
@@ -1032,6 +1036,171 @@ function onData(data) {
   redraw();
 }
 
+/* ---------- btop ---------- */
+
+// A full-screen system monitor in the style of btop. A browser can't read real
+// system load, so the numbers are simulated; the hardware matches the banner.
+const BTOP = Symbol("btop");
+let tui = null;
+
+function startBtop() {
+  const hex = (name) => { const v = cssVar(name).replace("#", ""); return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+  const stops = [hex("green"), hex("yellow"), hex("red")];
+  const fg = ([r, g, b]) => `${ESC}38;2;${r};${g};${b}m`;
+  const OFF = `${ESC}0m`;
+  const frame = fg(hex("surface2"));
+  const faint = fg(hex("surface1"));
+  const label = fg(hex("subtext"));
+  const title = `${ESC}1m` + fg(hex("text"));
+  const accent = fg(hex("mauve"));
+  const at = (x, y) => `${ESC}${y + 1};${x + 1}H`;
+  // Green to yellow to red, as load rises.
+  const heat = (t) => {
+    const p = Math.max(0, Math.min(1, t));
+    const [a, b, u] = p < 0.5 ? [stops[0], stops[1], p * 2] : [stops[1], stops[2], (p - 0.5) * 2];
+    return fg(a.map((v, i) => Math.round(v + (b[i] - v) * u)));
+  };
+
+  const cores = Array.from({ length: 16 }, () => ({ v: 3 + Math.random() * 10, base: 3 + Math.random() * 12, target: 5 }));
+  const history = [];
+  const mem = { total: 62, used: 18.4, cached: 30.6 };
+  const procs = [
+    [2044, "java (paper)", "pterodactyl", 14, 8200], [2101, "java (paper)", "pterodactyl", 6, 6400],
+    [2001, "java (velocity)", "pterodactyl", 1.5, 1100], [2188, "java (lobby)", "pterodactyl", 2, 512],
+    [911, "mariadbd", "mysql", 0.8, 412], [412, "dockerd", "root", 0.4, 96], [655, "wings", "root", 0.6, 48],
+    [803, "nginx", "www-data", 0.1, 22], [1203, "tailscaled", "root", 0.1, 38], [4242, "btop", "guest", 1.2, 6],
+    [7, "portfolio.service", "root", 0.2, 18], [42, "bash", "guest", 0, 4], [1, "systemd", "root", 0, 12],
+  ].map(([pid, name, user, base, mb]) => ({ pid, name, user, base, mb, cpu: base }));
+
+  function tick() {
+    for (const core of cores) {
+      if (Math.random() < 0.15) core.target = Math.random() < 0.08 ? 55 + Math.random() * 45 : core.base * (0.3 + Math.random() * 1.8);
+      core.v = Math.max(0, Math.min(100, core.v + (core.target - core.v) * 0.45 + (Math.random() - 0.5) * 4));
+    }
+    history.push(cores.reduce((sum, x) => sum + x.v, 0) / cores.length);
+    if (history.length > 400) history.shift();
+    mem.used = Math.max(16, Math.min(24, mem.used + (Math.random() - 0.5) * 0.3));
+    for (const p of procs) p.cpu = Math.max(0, p.base * (0.5 + Math.random()) + (Math.random() < 0.05 ? p.base * 2 : 0));
+  }
+
+  const meter = (pct, width) => {
+    const filled = Math.round((pct / 100) * width);
+    let s = "";
+    for (let i = 0; i < width; i++) s += (i < filled ? heat(i / Math.max(1, width - 1)) : faint) + "\u25a0";
+    return s + OFF;
+  };
+
+  function box(x, y, w, h, name, right) {
+    let s = at(x, y) + frame + "\u256d\u2500" + OFF + title + " " + name + " " + OFF + frame;
+    const used = name.length + 4 + (right ? right.length + 3 : 0);
+    s += "\u2500".repeat(Math.max(0, w - used - 1)) + (right ? OFF + label + " " + right + " " + OFF + frame + "\u2500" : "") + "\u256e";
+    for (let i = 1; i < h - 1; i++) s += at(x, y + i) + "\u2502" + at(x + w - 1, y + i) + "\u2502";
+    return s + at(x, y + h - 1) + "\u2570" + "\u2500".repeat(w - 2) + "\u256f" + OFF;
+  }
+
+  function draw() {
+    const W = term.cols, H = term.rows;
+    let s = `${ESC}H${ESC}2J`;
+    const quitHint = coarse ? "tap to quit" : "q or esc to quit";
+    if (W < 38 || H < 14) {
+      term.write(s + at(0, 0) + "btop needs a bigger window." + at(0, 1) + label + quitHint + OFF);
+      return;
+    }
+
+    const wide = W >= 84;
+    const total = history[history.length - 1] || 0;
+
+    // CPU: a history graph, with one meter per core beside it when there is room.
+    const cpuH = Math.max(7, Math.min(Math.floor(H * 0.4), 12));
+    s += box(0, 0, W, cpuH, "cpu", `${String(Math.round(total)).padStart(2)}%  ${clock()}`);
+    const innerH = cpuH - 2;
+    const perCol = 21;
+    const coreCols = wide ? Math.max(1, Math.min(Math.ceil(16 / innerH), Math.floor((W * 0.5) / perCol))) : 0;
+    const panelW = coreCols * perCol;
+    const graphW = W - 2 - panelW - (panelW ? 1 : 0);
+    const graphH = wide ? innerH : innerH - 1;
+    const values = history.slice(-graphW);
+    for (let row = 0; row < graphH; row++) {
+      const fromBottom = graphH - 1 - row;
+      let line = heat(fromBottom / Math.max(1, graphH - 1));
+      for (let i = 0; i < graphW; i++) {
+        const v = values[i - (graphW - values.length)];
+        const eighths = v === undefined ? 0 : Math.round((Math.min(100, v * 1.6) / 100) * graphH * 8) - fromBottom * 8;
+        line += eighths >= 8 ? "\u2588" : eighths > 0 ? " \u2581\u2582\u2583\u2584\u2585\u2586\u2587"[eighths] : " ";
+      }
+      s += at(1, 1 + row) + line + OFF;
+    }
+    if (wide) {
+      cores.slice(0, coreCols * innerH).forEach((core, i) => {
+        const x = 2 + graphW + Math.floor(i / innerH) * perCol;
+        s += at(x, 1 + (i % innerH)) + label + "C" + String(i).padStart(2, "0") + " " + OFF + meter(core.v, 10)
+          + heat(core.v / 100) + String(Math.round(core.v)).padStart(4) + "%" + OFF;
+      });
+    } else {
+      const m = Math.max(6, W - 16);
+      s += at(1, cpuH - 2) + label + "CPU " + OFF + meter(total, m) + heat(total / 100) + String(Math.round(total)).padStart(4) + "%" + OFF;
+    }
+
+    // Memory and processes: side by side when wide, stacked when narrow.
+    const top = cpuH;
+    const lowerH = H - cpuH - 1;
+    const memW = wide ? Math.max(34, Math.floor(W * 0.36)) : W;
+    const memH = wide ? lowerH : Math.min(7, lowerH);
+    s += box(0, top, memW, memH, "mem", `${mem.total.toFixed(1)} GiB`);
+    const free = mem.total - mem.used - mem.cached;
+    const memRows = [["Used", mem.used], ["Available", mem.total - mem.used], ["Cached", mem.cached], ["Free", free]];
+    const bar = Math.max(4, memW - 21);
+    memRows.slice(0, memH - 2).forEach(([name, gib], i) => {
+      s += at(2, top + 1 + i) + label + name.padEnd(10) + OFF + (gib.toFixed(1) + "G").padStart(6) + " " + meter((gib / mem.total) * 100, bar);
+    });
+    if (memH - 2 >= 7) {
+      s += at(2, top + 6) + accent + "disks" + OFF
+        + at(2, top + 7) + label + "/ root".padEnd(10) + OFF + "148G".padStart(6) + " " + meter(37, bar);
+    }
+
+    const px = wide ? memW : 0;
+    const py = wide ? top : top + memH;
+    const pw = W - px;
+    const ph = wide ? lowerH : lowerH - memH;
+    if (ph >= 4) {
+      s += box(px, py, pw, ph, "proc", "cpu \u25bc");
+      const showUser = pw >= 56;
+      const nameW = pw - 4 - 7 - (showUser ? 13 : 0) - 7 - 7;
+      s += at(px + 2, py + 1) + accent + "Pid".padStart(6) + " " + "Program".padEnd(nameW) + (showUser ? "User".padEnd(13) : "")
+        + "Mem".padStart(7) + "Cpu%".padStart(7) + OFF;
+      [...procs].sort((a, b) => b.cpu - a.cpu).slice(0, ph - 3).forEach((p, i) => {
+        const memText = p.mb >= 1000 ? (p.mb / 1024).toFixed(1) + "G" : p.mb + "M";
+        s += at(px + 2, py + 2 + i) + label + String(p.pid).padStart(6) + OFF + " " + p.name.slice(0, nameW - 1).padEnd(nameW)
+          + (showUser ? label + p.user.padEnd(13) + OFF : "") + memText.padStart(7) + heat(p.cpu / 25) + p.cpu.toFixed(1).padStart(7) + OFF;
+      });
+    }
+
+    s += at(1, H - 1) + label + quitHint + "  \u00b7  simulated load" + OFF;
+    term.write(s);
+  }
+
+  for (let i = 0; i < 300; i++) tick();
+  term.write(`${ESC}?1049h${ESC}?25l`);
+  $(".title").textContent = "btop";
+  setActiveTab(null);
+  draw();
+  const timer = setInterval(() => { tick(); draw(); }, 1000);
+
+  tui = {
+    redraw: draw,
+    stop() {
+      clearInterval(timer);
+      tui = null;
+      term.write(`${ESC}?1049l${ESC}?25h`);
+      $(".title").textContent = "guest@brick: " + cwdLabel();
+      buf = "";
+      pos = 0;
+      busy = false;
+      redraw();
+    },
+  };
+}
+
 /* ---------- mouse and touch ---------- */
 
 // Works out which clickable text, if any, sits under a mouse position.
@@ -1061,6 +1230,7 @@ function clickableAt(event) {
 }
 
 host.addEventListener("click", (event) => {
+  if (tui) { if (coarse) tui.stop(); return; }
   if (term.hasSelection() || event.ctrlKey || event.metaKey) return;
   const action = clickableAt(event);
   if (!action) return;
@@ -1101,7 +1271,8 @@ touchForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const field = touchForm.querySelector("input");
   const value = field.value.trim();
-  if (!value || busy) return;
+  if (tui && (!value || value === "q")) { field.value = ""; tui.stop(); return; }
+  if (!value || (busy && !tui)) return;
   field.value = "";
   typeAndRun(value);
 });
