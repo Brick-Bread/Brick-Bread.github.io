@@ -2,6 +2,10 @@
   "use strict";
 
   const D = window.PORTFOLIO;
+
+  // The page ships a bright theme-color for link previews; browsers get the dark one.
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.content = "#11111b";
   const $ = (s) => document.querySelector(s);
 
   const screen = $("#screen");
