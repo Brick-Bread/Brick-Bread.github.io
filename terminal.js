@@ -732,7 +732,7 @@ const LINUX_DESC = {
   uptime: "how long the page has been open", who: "who is logged in", last: "recent logins", ps: "list processes",
   top: "process monitor", free: "memory usage", df: "disk space", lscpu: "CPU information", ip: "network interfaces",
   ping: "ping a host", systemctl: "service status", cal: "show a calendar", seq: "print a sequence of numbers",
-  yes: "repeat a string", btop: "live system monitor (simulated)", open: "open one of my links", reboot: "replay the boot sequence", cowsay: "a cow says things",
+  yes: "repeat a string", btop: "live system monitor: real hardware, simulated load", open: "open one of my links", reboot: "replay the boot sequence", cowsay: "a cow says things",
   fortune: "a random saying", set: "change a terminal setting",
 };
 
@@ -1038,8 +1038,9 @@ function onData(data) {
 
 /* ---------- btop ---------- */
 
-// A full-screen system monitor in the style of btop. A browser can't read real
-// system load, so the numbers are simulated; the hardware matches the banner.
+// A full-screen system monitor in the style of btop. The hardware (cores, memory,
+// disks) is real: every server in data.js added together. A browser can't read
+// live load, so the activity on top of it is simulated.
 const BTOP = Symbol("btop");
 let tui = null;
 
@@ -1061,9 +1062,13 @@ function startBtop() {
     return fg(a.map((v, i) => Math.round(v + (b[i] - v) * u)));
   };
 
-  const cores = Array.from({ length: 16 }, () => ({ v: 3 + Math.random() * 10, base: 3 + Math.random() * 12, target: 5 }));
+  const servers = D.servers && D.servers.length ? D.servers : [{ name: "server", cores: 16, memGiB: 62, diskGiB: 400, diskUsedGiB: 200 }];
+  const hostColors = ["mauve", "sky", "peach", "pink", "teal", "lavender"].map((name) => fg(hex(name)));
+  const cores = servers.flatMap((server, host) => Array.from({ length: server.cores }, () =>
+    ({ host, v: 3 + Math.random() * 10, base: 3 + Math.random() * 12, target: 5 })));
+  const memTotal = servers.reduce((sum, x) => sum + x.memGiB, 0);
   const history = [];
-  const mem = { total: 62, used: 18.4, cached: 30.6 };
+  const mem = { total: memTotal, used: memTotal * 0.3, cached: memTotal * 0.48 };
   const procs = [
     [2044, "java (paper)", "pterodactyl", 14, 8200], [2101, "java (paper)", "pterodactyl", 6, 6400],
     [2001, "java (velocity)", "pterodactyl", 1.5, 1100], [2188, "java (lobby)", "pterodactyl", 2, 512],
@@ -1079,7 +1084,7 @@ function startBtop() {
     }
     history.push(cores.reduce((sum, x) => sum + x.v, 0) / cores.length);
     if (history.length > 400) history.shift();
-    mem.used = Math.max(16, Math.min(24, mem.used + (Math.random() - 0.5) * 0.3));
+    mem.used = Math.max(mem.total * 0.26, Math.min(mem.total * 0.38, mem.used + (Math.random() - 0.5) * 0.4));
     for (const p of procs) p.cpu = Math.max(0, p.base * (0.5 + Math.random()) + (Math.random() < 0.05 ? p.base * 2 : 0));
   }
 
@@ -1111,11 +1116,11 @@ function startBtop() {
     const total = history[history.length - 1] || 0;
 
     // CPU: a history graph, with one meter per core beside it when there is room.
-    const cpuH = Math.max(7, Math.min(Math.floor(H * 0.4), 12));
-    s += box(0, 0, W, cpuH, "cpu", `${String(Math.round(total)).padStart(2)}%  ${clock()}`);
+    const cpuH = Math.max(7, Math.min(Math.floor(H * 0.42), 14));
+    s += box(0, 0, W, cpuH, "cpu", (wide ? `${servers.length} servers  ${cores.length} cores  ` : "") + `${String(Math.round(total)).padStart(2)}%  ${clock()}`);
     const innerH = cpuH - 2;
     const perCol = 21;
-    const coreCols = wide ? Math.max(1, Math.min(Math.ceil(16 / innerH), Math.floor((W * 0.5) / perCol))) : 0;
+    const coreCols = wide ? Math.max(1, Math.min(Math.ceil(cores.length / innerH), Math.floor((W * 0.6) / perCol))) : 0;
     const panelW = coreCols * perCol;
     const graphW = W - 2 - panelW - (panelW ? 1 : 0);
     const graphH = wide ? innerH : innerH - 1;
@@ -1133,7 +1138,7 @@ function startBtop() {
     if (wide) {
       cores.slice(0, coreCols * innerH).forEach((core, i) => {
         const x = 2 + graphW + Math.floor(i / innerH) * perCol;
-        s += at(x, 1 + (i % innerH)) + label + "C" + String(i).padStart(2, "0") + " " + OFF + meter(core.v, 10)
+        s += at(x, 1 + (i % innerH)) + hostColors[core.host % hostColors.length] + "C" + String(i).padStart(2, "0") + " " + OFF + meter(core.v, 10)
           + heat(core.v / 100) + String(Math.round(core.v)).padStart(4) + "%" + OFF;
       });
     } else {
@@ -1153,9 +1158,21 @@ function startBtop() {
     memRows.slice(0, memH - 2).forEach(([name, gib], i) => {
       s += at(2, top + 1 + i) + label + name.padEnd(10) + OFF + (gib.toFixed(1) + "G").padStart(6) + " " + meter((gib / mem.total) * 100, bar);
     });
-    if (memH - 2 >= 7) {
-      s += at(2, top + 6) + accent + "disks" + OFF
-        + at(2, top + 7) + label + "/ root".padEnd(10) + OFF + "148G".padStart(6) + " " + meter(37, bar);
+    // One disk row per server, in the colour its cores are labelled with.
+    if (memH - 2 >= 6 + servers.length) {
+      s += at(2, top + 6) + accent + "disks" + OFF;
+      servers.forEach((server, i) => {
+        s += at(2, top + 7 + i) + hostColors[i % hostColors.length] + server.name.slice(0, 9).padEnd(10) + OFF
+          + (Math.round(server.diskUsedGiB) + "G").padStart(6) + " " + meter((server.diskUsedGiB / server.diskGiB) * 100, bar);
+      });
+    }
+    if (memH - 2 >= 9 + servers.length * 2) {
+      const y = top + 8 + servers.length;
+      s += at(2, y) + accent + "servers" + OFF;
+      servers.forEach((server, i) => {
+        s += at(2, y + 1 + i) + hostColors[i % hostColors.length] + server.name.slice(0, 9).padEnd(10) + OFF
+          + label + `${server.cores}c ${Math.round(server.memGiB)}G ${(server.cpu || "").slice(0, Math.max(0, memW - 22))}` + OFF;
+      });
     }
 
     const px = wide ? memW : 0;
@@ -1175,7 +1192,7 @@ function startBtop() {
       });
     }
 
-    s += at(1, H - 1) + label + quitHint + "  \u00b7  simulated load" + OFF;
+    s += at(1, H - 1) + label + (quitHint + "  \u00b7  real hardware, simulated load").slice(0, W - 2) + OFF;
     term.write(s);
   }
 
