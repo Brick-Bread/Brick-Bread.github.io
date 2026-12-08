@@ -1,1 +1,5 @@
 .openchamber/
+research_notes/
+reports/
+node_modules/
+src-designs/shared/portfolio.json
