@@ -34,8 +34,6 @@
     <p>Fifteen directions for this portfolio, each built around one true fact from the story, based on <a href="research/">research into award-winning animated portfolios</a>. All read the same content. Nothing here replaces the <a href="/">live site</a> yet.</p>
   </header>
   <main id="grid"></main>
-  <header class="sub"><h2>Set 1 (being replaced)</h2><p>The first round, kept until set 2 is finished.</p></header>
-  <main id="grid1"></main>
   <script>
     const set2 = [
       ["ticks", "Twenty Ticks", "Everything moves in 50 ms server ticks; scroll too fast and the TPS dips."],
@@ -54,30 +52,12 @@
       ["join", "Join", "One big chip: hold to copy the server address."],
       ["render-distance", "Render Distance", "Text resolves from pixel placeholders as it comes into range."],
     ];
-    const designs = [
-      ["01-swiss", "Swiss grid", "Strict modular grid, big grotesk type, one red accent."],
-      ["02-brutalist", "Neo-brutalist", "Loud flat colour, thick borders, hard shadows."],
-      ["03-editorial", "Editorial", "A magazine feature: serif display, drop caps, columns."],
-      ["04-inventory", "Inventory", "A pixel game inventory: skills as items, tooltips, chests."],
-      ["05-voxel", "Voxel island", "A floating isometric block island to explore."],
-      ["06-bento", "Bento", "Keynote-style bento grid, light and dark."],
-      ["07-aurora", "Aurora", "Dark, glassy and luminous with a moving aurora."],
-      ["08-desktop", "Retro desktop", "A made-up retro OS with draggable windows."],
-      ["09-synthwave", "Synthwave", "80s neon, grid floor and a striped sun."],
-      ["10-sketchbook", "Sketchbook", "Graph paper, handwriting, doodles and tape."],
-      ["11-dashboard", "Ops dashboard", "Projects as services, real hardware gauges."],
-      ["12-cards", "Trading cards", "Holographic tilting cards that flip over."],
-      ["13-blueprint", "Blueprint", "An engineering drawing with callouts and a title block."],
-      ["14-dig", "Dig down", "Scroll down through the layers, grass to bedrock."],
-      ["15-minimal", "Minimal", "One column, one typeface, a lot of restraint."],
-    ];
     const card = ([slug, name, desc], i) => `
       <a class="card" href="${slug}/">
         <div class="shot" style="background-image:url('${slug}/preview.png')"></div>
         <div class="meta"><b><span>${String(i + 1).padStart(2, "0")}</span>${name}</b><p>${desc}</p></div>
       </a>`;
     document.getElementById("grid").innerHTML = set2.map(card).join("");
-    document.getElementById("grid1").innerHTML = designs.map(card).join("");
     // Designs are published as they're finished; grey out the ones that aren't up yet.
     document.querySelectorAll("a.card").forEach(async (card) => {
       const res = await fetch(card.getAttribute("href"), { method: "HEAD" }).catch(() => null);
