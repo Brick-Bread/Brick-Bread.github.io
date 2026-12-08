@@ -91,5 +91,7 @@ window.PORTFOLIO = {
   contact: [
     ["email", "brick_bbread@proton.me", "mailto:brick_bbread@proton.me"],
     ["github", "github.com/Brick-Bread", "https://github.com/Brick-Bread"],
+    // No link: shown as plain text.
+    ["discord", "brick_bread"],
   ],
 };

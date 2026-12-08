@@ -183,7 +183,7 @@ function experience() {
 
 const contact = () => {
   const width = Math.max(...D.contact.map(([k]) => k.length)) + 2;
-  const list = D.contact.map(([k, text, href]) => c.mauve(k) + " ".repeat(width - k.length) + url(href, text));
+  const list = D.contact.map(([k, text, href]) => c.mauve(k) + " ".repeat(width - k.length) + (href ? url(href, text) : text));
   return D.pitch ? [c.bold(c.green(D.pitch)), "", ...list] : list;
 };
 
@@ -687,7 +687,7 @@ const linux = {
 
   open: (args) => {
     const targets = {};
-    D.contact.forEach(([k, , href]) => { targets[k] = href; });
+    D.contact.forEach(([k, , href]) => { if (href) targets[k] = href; });
     D.projects.forEach((p) => (p.links || []).forEach(([label, href]) => { targets[label] = href; }));
     const want = (operands(args)[0] || "").toLowerCase();
     if (!targets[want]) return "usage: open <" + Object.keys(targets).join("|") + ">";
