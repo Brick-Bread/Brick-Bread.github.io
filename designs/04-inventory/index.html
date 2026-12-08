@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>brick_bread — Inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gui: #c6c6c6;
+    --gui-hi: #ffffff;
+    --gui-lo: #555555;
+    --slot: #8b8b8b;
+    --slot-dark: #373737;
+    --ink: #3f3f3f;
+    --tip-bg: #12021a;
+    --tip-border: #3c0a6e;
+    --tip-border-hi: #6a2fc4;
+    --gold: #ffd84a;
+    --aqua: #5ff2ff;
+    --px: "Press Start 2P", monospace;
+    --body: "VT323", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 22px;
+    line-height: 1.15;
+    background-color: #2a2420;
+    background-size: 64px 64px;
+    image-rendering: pixelated;
+    padding: 28px 16px 120px;
+    -webkit-font-smoothing: none;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; }
+
+  /* ---------- GUI primitives ---------- */
+  .panel {
+    position: relative;
+    background: var(--gui);
+    padding: 22px 24px 24px;
+    box-shadow:
+      0 0 0 3px #000,
+      inset 4px 4px 0 var(--gui-hi),
+      inset -4px -4px 0 var(--gui-lo),
+      8px 10px 0 3px rgba(0,0,0,.35);
+  }
+  .panel-title {
+    font-family: var(--px);
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0 0 16px;
+    letter-spacing: .5px;
+    display: flex; align-items: center; gap: 10px;
+    text-transform: none;
+  }
+  .panel-title small { font-family: var(--body); font-size: 20px; color: #6c6c6c; margin-left: auto; }
+  .slot {
+    width: 54px; height: 54px;
+    background: var(--slot);
+    box-shadow: inset 3px 3px 0 var(--slot-dark), inset -3px -3px 0 var(--gui-hi);
+    display: grid; place-items: center;
+    position: relative;
+    border: 0; padding: 0; cursor: pointer;
+    font: inherit; color: inherit;
+  }
+  .slot svg { width: 36px; height: 36px; display: block; }
+  .slot:hover::after, .slot:focus-visible::after {
+    content: ""; position: absolute; inset: 3px; background: rgba(255,255,255,.38);
+  }
+  .slot:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--px); font-size: 11px; line-height: 1.5; color: #fff;
+    text-shadow: 2px 2px 0 #3e3e3e;
+    background: #7a7a7a;
+    padding: 14px 18px;
+    text-decoration: none;
+    box-shadow: 0 0 0 3px #000, inset 3px 3px 0 #aaa, inset -3px -4px 0 #4a4a4a;
+    cursor: pointer; border: 0;
+  }
+  .btn:hover, .btn:focus-visible { background: #7e8fc8; box-shadow: 0 0 0 3px #fff, inset 3px 3px 0 #a9b8ea, inset -3px -4px 0 #4a5689; color: #ffffa0; outline: none; }
+
+  /* ---------- Header / player card ---------- */
+  .player { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: stretch; }
+  .preview {
+    background: #000;
+    box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #fff;
+    padding: 6px;
+    display: grid; place-items: center;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+  .preview::before {
+    content: ""; position: absolute; inset: 6px;
+    background: linear-gradient(transparent 0 78%, #2f4a1f 78% 81%, #3d2a1a 81%), radial-gradient(ellipse at 50% 30%, #1d2340, #0a0a12 70%);
+  }
+  .preview svg { position: relative; width: 168px; height: 168px; margin-top: 8px; animation: bob 2.4s steps(4) infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  .nametag {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,.55); color: #fff; font-family: var(--body); font-size: 20px; padding: 0 8px 2px;
+    white-space: nowrap;
+  }
+  h1 {
+    font-family: var(--px);
+    font-size: clamp(22px, 4.4vw, 40px);
+    line-height: 1.2;
+    color: #fff;
+    margin: 4px 0 6px;
+    text-shadow: 4px 4px 0 #3f3f3f;
+    word-break: break-word;
+  }
+  .tagline { margin: 0 0 18px; font-size: 24px; color: #4a4a4a; }
+  .stats { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 4px; }
+  .stats li { display: grid; grid-template-columns: 90px 1fr; gap: 10px; padding: 5px 10px; background: #b5b5b5; box-shadow: inset 2px 2px 0 #9a9a9a, inset -2px -2px 0 #dadada; }
+  .stats b { font-weight: normal; color: #5a2d91; }
+
+  /* ---------- XP bar decoration ---------- */
+  .xp { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+  .xp-bar { flex: 1; height: 12px; background: #1d1d1d; box-shadow: 0 0 0 2px #000; position: relative; overflow: hidden; }
+  .xp-bar i { position: absolute; inset: 2px auto 2px 2px; width: 72%; background: linear-gradient(#b6ff5c, #59c11c); }
+  .xp-bar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 10%, rgba(0,0,0,.6) 10% calc(10% + 2px)); }
+
+  /* ---------- About journal ---------- */
+  .journal {
+    background: #f3e3c3;
+    color: #3b2a14;
+    padding: 22px 26px;
+    box-shadow: inset 3px 3px 0 #d9c39a, inset -3px -3px 0 #fff6e1;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  .journal p { margin: 0 0 14px; }
+  .journal p:last-child { margin: 0; }
+  .journal p:first-child::first-letter { font-family: var(--px); font-size: 28px; color: #8a2f1c; padding-right: 4px; }
+
+  /* ---------- Inventory ---------- */
+  .inv-grid { display: grid; grid-template-columns: repeat(2, max-content); justify-content: space-between; gap: 18px 32px; }
+  .inv-label { font-family: var(--body); font-size: 22px; color: var(--ink); margin: 0 0 6px; display: flex; gap: 8px; align-items: baseline; }
+  .inv-label span { color: #6e6e6e; font-size: 19px; }
+  .slots { display: grid; grid-template-columns: repeat(8, 54px); gap: 0; }
+  .slots .slot.empty { cursor: default; }
+  .slots .slot.empty:hover::after { display: none; }
+  .inv-names { display: none; font-size: 19px; color: #5b5b5b; margin-top: 6px; }
+
+  /* ---------- Chests ---------- */
+  .chest-row { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 20px; }
+  .chest {
+    display: grid; justify-items: center; gap: 6px; background: none; border: 0; cursor: pointer;
+    font-family: var(--body); font-size: 21px; color: var(--ink); padding: 10px 12px 8px;
+  }
+  .chest .box { width: 96px; height: 96px; position: relative; }
+  .chest svg { position: absolute; inset: 0; width: 96px; height: 96px; }
+  .chest .lid { transition: transform .25s steps(3); transform-origin: 16% 44%; }
+  .chest[aria-expanded="true"] .lid { transform: translateY(-10px) rotate(-12deg); }
+  .chest[aria-expanded="true"] { background: rgba(0,0,0,.08); box-shadow: inset 2px 2px 0 #9a9a9a, inset -2px -2px 0 #e2e2e2; }
+  .chest:hover .lid { transform: translateY(-4px); }
+  .chest[aria-expanded="true"]:hover .lid { transform: translateY(-10px) rotate(-12deg); }
+  .chest:focus-visible { outline: 3px solid #fff; }
+  .chest-when { font-size: 18px; color: #6b6b6b; }
+
+  .chest-gui { background: #b9b9b9; box-shadow: inset 3px 3px 0 #8b8b8b, inset -3px -3px 0 #e8e8e8; padding: 18px 20px 20px; }
+  .chest-gui h3 { font-family: var(--px); font-size: 15px; margin: 0 0 4px; color: #2e2e2e; }
+  .chest-gui .when { color: #6a6a6a; font-size: 20px; margin-bottom: 12px; }
+  .lore { background: var(--tip-bg); color: #e9e2f2; padding: 14px 16px; position: relative; margin-bottom: 16px; font-size: 22px; line-height: 1.2;
+    box-shadow: 0 0 0 3px var(--tip-bg), inset 0 0 0 3px var(--tip-border); }
+  .lore::before { content: ""; position: absolute; inset: 3px; border: 3px solid transparent; border-image: linear-gradient(var(--tip-border-hi), var(--tip-border)) 1; pointer-events: none; }
+  .lore p { margin: 0; }
+  .lore .addr { color: var(--aqua); margin-top: 8px; }
+  .chest-items { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 14px; }
+  .chest-items .slot { width: auto; min-width: 54px; padding: 0 14px; font-size: 20px; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; gap: 8px; grid-auto-flow: column; }
+  .chest-items .slot svg { width: 26px; height: 26px; }
+  .chest-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* ---------- Achievements ---------- */
+  .ach { display: grid; gap: 12px; }
+  .ach-row { display: grid; grid-template-columns: 64px 1fr; gap: 16px; background: #212121; color: #fff; padding: 14px 16px;
+    box-shadow: inset 3px 3px 0 #3a3a3a, inset -3px -3px 0 #0b0b0b, 0 0 0 3px #000; }
+  .ach-icon { width: 64px; height: 64px; background: #5a5a5a; box-shadow: inset 3px 3px 0 #8e8e8e, inset -3px -3px 0 #2e2e2e; display: grid; place-items: center; }
+  .ach-icon svg { width: 40px; height: 40px; }
+  .ach-kicker { font-family: var(--px); font-size: 9px; color: var(--gold); letter-spacing: .5px; margin-bottom: 6px; }
+  .ach-title { font-size: 25px; color: #fff; }
+  .ach-title em { font-style: normal; color: #b9a6ff; }
+  .ach ul { margin: 6px 0 0; padding: 0; list-style: none; color: #c9c9c9; font-size: 21px; }
+  .ach li { padding-left: 18px; position: relative; }
+  .ach li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; background: #59c11c; }
+
+  /* ---------- Sign ---------- */
+  .sign-wrap { display: grid; justify-items: center; padding-top: 10px; }
+  .sign {
+    width: min(720px, 100%);
+    background:
+      repeating-linear-gradient(180deg, transparent 0 46px, rgba(0,0,0,.18) 46px 50px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 0 30%, transparent 30% 62%, rgba(0,0,0,.05) 62%),
+      #b08245;
+    color: #1d1209;
+    padding: 30px 32px 30px;
+    text-align: center;
+    box-shadow: 0 0 0 4px #3a2410, inset 4px 4px 0 #cfa265, inset -4px -4px 0 #7a5328, 10px 12px 0 4px rgba(0,0,0,.35);
+    position: relative;
+  }
+  .sign h2 { font-family: var(--px); font-size: clamp(14px, 2.6vw, 22px); line-height: 1.5; margin: 0 0 22px; color: #1d1209; }
+  .sign ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 26px; }
+  .sign li span { color: #5b3a17; }
+  .sign a { color: #1d1209; text-decoration: none; border-bottom: 3px solid #5b3a17; }
+  .sign a:hover, .sign a:focus-visible { background: #1d1209; color: #f1d39a; outline: none; }
+  .post { width: 34px; height: 110px; background: linear-gradient(90deg, #8a5c2c 0 30%, #6e4720 30% 70%, #573717 70%); box-shadow: 0 0 0 4px #3a2410; }
+
+  /* ---------- Hotbar ---------- */
+  .hotbar {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; background: #000; padding: 3px; z-index: 20;
+    box-shadow: 0 0 0 3px #000, 0 6px 0 3px rgba(0,0,0,.4);
+  }
+  .hotbar a { width: 56px; height: 56px; display: grid; place-items: center; background: #6b6b6b; box-shadow: inset 3px 3px 0 #9a9a9a, inset -3px -3px 0 #3b3b3b; position: relative; text-decoration: none; }
+  .hotbar a + a { margin-left: 3px; }
+  .hotbar a svg { width: 34px; height: 34px; }
+  .hotbar a.on { box-shadow: 0 0 0 3px #fff, inset 0 0 0 3px #000, inset 3px 3px 0 6px #9a9a9a; z-index: 1; }
+  .hotbar a .k { position: absolute; right: 4px; bottom: 2px; font-family: var(--body); font-size: 17px; color: #fff; text-shadow: 2px 2px 0 #333; }
+  .hotlabel { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); font-family: var(--body); font-size: 24px; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; z-index: 20; pointer-events: none; transition: opacity .4s; white-space: nowrap; }
+  .hotlabel.hide { opacity: 0; }
+
+  /* ---------- Tooltip ---------- */
+  #tip {
+    position: fixed; z-index: 50; pointer-events: none;
+    background: var(--tip-bg); color: #fff; font-family: var(--body); font-size: 22px; line-height: 1.15;
+    padding: 8px 12px 10px;
+    box-shadow: 0 0 0 3px var(--tip-bg);
+    max-width: 280px;
+    display: none;
+  }
+  #tip::before { content: ""; position: absolute; inset: 0; border: 3px solid transparent; border-image: linear-gradient(var(--tip-border-hi), var(--tip-border)) 1; }
+  #tip .t { color: #fff; }
+  #tip .g { color: #a8a8a8; }
+  #tip .c { color: #5b9bff; font-style: italic; }
+
+  footer { text-align: center; color: #9c8f84; font-size: 20px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    body { font-size: 21px; padding: 18px 12px 110px; }
+    .panel { padding: 18px 16px 20px; }
+    .player { grid-template-columns: 1fr; gap: 18px; }
+    .preview { min-height: 200px; }
+    .stats li { grid-template-columns: 1fr; gap: 0; }
+    .slots { grid-template-columns: repeat(auto-fill, 50px); }
+    .slot { width: 50px; height: 50px; }
+    .slot svg { width: 32px; height: 32px; }
+    .inv-names { display: block; }
+    .inv-grid { grid-template-columns: 1fr; }
+    .slots .slot.empty { display: none; }
+    .journal { padding: 16px 16px; font-size: 22px; }
+    .ach-row { grid-template-columns: 48px 1fr; gap: 12px; padding: 12px; }
+    .ach-icon { width: 48px; height: 48px; }
+    .ach-icon svg { width: 30px; height: 30px; }
+    .sign { padding: 24px 14px; }
+    .sign ul { font-size: 22px; }
+    .sign li { overflow-wrap: anywhere; }
+    .panel-title small { display: none; }
+    .hotbar a { width: 50px; height: 50px; }
+    .hotbar a svg { width: 30px; height: 30px; }
+    .hotlabel { bottom: 78px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .preview svg { animation: none; }
+    .chest .lid { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="hotbar" id="hotbar" aria-label="Sections"></nav>
+<div class="hotlabel hide" id="hotlabel" aria-hidden="true"></div>
+<div id="tip" role="tooltip"></div>
+
+<script src="../../data.js"></script>
+<script>
+(function () {
+  const P = window.PORTFOLIO;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- pixel art renderer ---------- */
+  function pix(map, pal, cls) {
+    const h = map.length, w = map[0].length;
+    let r = "";
+    map.forEach((row, y) => {
+      let x = 0;
+      while (x < w) {
+        const ch = row[x];
+        let n = 1;
+        while (x + n < w && row[x + n] === ch) n++;
+        if (ch !== "." && pal[ch]) r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${pal[ch]}"/>`;
+        x += n;
+      }
+    });
+    return `<svg ${cls ? `class="${cls}"` : ""} viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  }
+  const tint = (hue, sat = 70) => ({ L: `hsl(${hue} ${sat}% 64%)`, M: `hsl(${hue} ${sat}% 48%)`, D: `hsl(${hue} ${sat}% 32%)` });
+  const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+
+  const ICON = {
+    potion: ["....kkkk....", "....kcck....", "....kkkk....", "....kggk....", "...kgwggk...", "..kgwggggk..", "..kLLLLLLk..", ".kLwLLLLMMk.", ".kLLLLLLMMk.", ".kMLLLLMMDk.", "..kMMMMDDk..", "...kkkkkk..."],
+    block: [".....kk.....", "...kkLLkk...", ".kkLLwLLLkk.", "kLLLLLLLLLLk", "kDDLLLLLLMMk", "kDDDDLLMMMMk", "kDDDDDMMMMMk", "kDDDDDMMMMMk", "kDDDDDMMMMMk", ".kkDDDMMMkk.", "...kkDMkk...", ".....kk....."],
+    ingot: ["............", "............", "............", "...kkkkkkk..", "..kwwLLLLMk.", ".kLLLLLLLMMk", "kMMMMMMMMMDk", "kDDDDDDDDDDk", "kkkkkkkkkkkk", "............", "............", "............"],
+    gem: ["............", "...kkkkkk...", "..kwLLLLMk..", ".kwLLLLLLMk.", "kLLLLLLLLMMk", "kkkkkkkkkkkk", ".kMLLLLLMDk.", "..kMLLLMDk..", "...kMLMDk...", "....kMDk....", ".....kk.....", "............"],
+    trophy: ["............", "..kkkkkkkk..", "kkkwLLLLMkkk", "kLkwLLLLMkLk", "kLkLLLLLMkLk", ".kkLLLLLMkk.", "...kLLLMk...", "....kLMk....", ".....kk.....", "....kMMk....", "...kDDDDk...", "...kkkkkk..."],
+    book: ["............", ".kkkkkkkkk..", ".kRRRRRRRkk.", ".kRwwRRRRkWk", ".kRRRRRRRkWk", ".kRRYYYRRkWk", ".kRRRRRRRkWk", ".kRRRRRRRkWk", ".kRRRRRRRkWk", ".kDDDDDDDkWk", "..kkkkkkkkk.", "............"],
+    pick: ["...kkkkkk...", ".kkLLLLLLkk.", "kLLkkkkkkLLk", "kk..kbbk..kk", "....kbbk....", "....kbbk....", "....kbbk....", "....kbbk....", "....kbbk....", "....kbbk....", "....kbbk....", "....kkkk...."],
+    sign: ["kkkkkkkkkkkk", "kWWWWWWWWWWk", "kWkkkkkkWWWk", "kWWWWWWWWWWk", "kWkkkkkWkkWk", "kWWWWWWWWWWk", "kddddddddddk", "kkkkkkkkkkkk", "....kddk....", "....kddk....", "....kddk....", "....kkkk...."],
+    chestLid: ["................", ".kkkkkkkkkkkkkk.", ".kWWWWWWWWWWWWk.", ".kWwwwwwwwwwwdk.", ".kwwwwwwwwwwwdk.", ".kddddmmmmddddk.", ".kkkkkmllmkkkkk.", "................", "................", "................", "................", "................", "................", "................", "................", "................"],
+    chestBase: ["................", "................", "................", "................", "................", "................", "................", ".kWWWWmllmWWWWk.", ".kwwwwmMMmwwwdk.", ".kwwwwwmmwwwwdk.", ".kwwwwwwwwwwwdk.", ".kWWWWWWWWWWWdk.", ".kwwwwwwwwwwwdk.", ".kddddddddddddk.", ".kkkkkkkkkkkkkk.", "................"],
+    bread: ["................", "....kkkkkkkk....", "..kkcwwcccccckk.", ".kccwcccccccccCk", ".kcccccccccccCCk", "..kbbbbbbbbbbbk.", "..kbbbbbbbbbbbk.", "..kbbeebbbeebbk.", "..kbbeebbbeebbk.", "..kbpbbbbbbbpbk.", "..kbbbbkkkbbbbk.", "..kbbbbbbbbbbbk.", "..kBbbbbbbbbbBk.", "..kBBBBBBBBBBBk.", "...kkkkkkkkkkk..", "................"],
+  };
+  const K = "#1a1a1a";
+  const glass = { k: K, c: "#8a5a2b", g: "#d9eef5", w: "#ffffff" };
+  const chestPal = { k: "#24160a", W: "#c08a48", w: "#a06d33", d: "#6f4a1f", m: "#9aa3a8", M: "#5f676b", l: "#ffd84a" };
+  const GROUP_ICONS = ["potion", "block", "ingot", "gem"];
+
+  function itemIcon(kind, name) {
+    const hue = hash(name) % 360;
+    return pix(ICON[kind], Object.assign({ k: K, w: "#fff" }, glass, tint(hue)));
+  }
+
+  const navIcons = {
+    about: pix(ICON.book, { k: K, R: "#9b2f22", w: "#e07a5f", Y: "#ffd84a", D: "#5c1a12", W: "#f4ecd8" }),
+    skills: pix(ICON.pick, { k: K, L: "#6fe3d6", b: "#8a5a2b" }),
+    projects: pix(ICON.chestLid.slice(0, 7).concat(ICON.chestBase.slice(7)), chestPal),
+    experience: pix(ICON.trophy, { k: K, L: "#ffd84a", M: "#e0a325", D: "#7a4f12", w: "#fff6b0" }),
+    contact: pix(ICON.sign, { k: "#3a2410", W: "#c79a5a", d: "#7a5328" }),
+  };
+
+  /* ---------- background tile (generated, not a texture copy) ---------- */
+  (function bg() {
+    const c = document.createElement("canvas"); c.width = c.height = 16;
+    const x = c.getContext("2d");
+    let s = 12345; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) {
+      const v = rnd();
+      x.fillStyle = v < .15 ? "#231d19" : v < .7 ? "#2b2420" : v < .93 ? "#322a24" : "#3a312a";
+      x.fillRect(i, j, 1, 1);
+    }
+    document.body.style.backgroundImage = `url(${c.toDataURL()})`;
+  })();
+
+  /* ---------- build page ---------- */
+  const app = document.getElementById("app");
+  const info = P.info || [];
+  const roleLine = info.length ? info[0][1] : "";
+
+  let html = "";
+
+  // Player card
+  html += `<section class="panel" id="about" aria-labelledby="h-name">
+    <div class="player">
+      <div class="preview"><span class="nametag">${esc(P.name)}</span>${pix(ICON.bread, { k: "#2b1406", c: "#b8692e", C: "#8a4a1c", w: "#e39a5a", b: "#f0c27a", B: "#d9a45c", e: "#1a1a1a", p: "#e8857a" })}</div>
+      <div>
+        <h2 class="panel-title">Player</h2>
+        <h1 id="h-name">${esc(P.name)}</h1>
+        <p class="tagline">${esc(roleLine)}</p>
+        <ul class="stats">${info.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join("")}</ul>
+        <a class="btn" href="#contact">${esc(P.pitch)}</a>
+      </div>
+    </div>
+  </section>`;
+
+  // About journal
+  html += `<section class="panel" aria-labelledby="h-about">
+    <h2 class="panel-title" id="h-about">Journal</h2>
+    <div class="journal">${(P.about || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+  </section>`;
+
+  // Inventory
+  html += `<section class="panel" id="skills" aria-labelledby="h-skills">
+    <h2 class="panel-title" id="h-skills">Inventory <small>hover an item</small></h2>
+    <div class="inv-grid">${(P.skills || []).map(([group, items], gi) => {
+      const kind = GROUP_ICONS[gi % GROUP_ICONS.length];
+      const filled = items.map((it) => `<button class="slot" type="button" data-t="${esc(it)}" data-g="${esc(group)}" aria-label="${esc(it)} (${esc(group)})">${itemIcon(kind, it)}</button>`).join("");
+      const pad = Math.max(0, 8 - items.length);
+      const empty = `<span class="slot empty" aria-hidden="true"></span>`.repeat(pad);
+      return `<div class="inv-group">
+        <p class="inv-label">${esc(group)} <span>×${items.length}</span></p>
+        <div class="slots">${filled}${empty}</div>
+        <p class="inv-names">${items.map(esc).join(" · ")}</p>
+      </div>`;
+    }).join("")}</div>
+  </section>`;
+
+  // Chests
+  const projects = P.projects || [];
+  html += `<section class="panel" id="projects" aria-labelledby="h-projects">
+    <h2 class="panel-title" id="h-projects">Chests <small>click to open</small></h2>
+    <div class="chest-row" role="tablist">
+      ${projects.map((p, i) => `<button class="chest" type="button" role="tab" data-i="${i}" aria-expanded="${i === 0}" aria-controls="chest-gui">
+        <span class="box">${pix(ICON.chestBase, chestPal)}${pix(ICON.chestLid, chestPal, "lid")}</span>
+        <span>${esc(p.name)}</span>
+        ${p.when ? `<span class="chest-when">${esc(p.when)}</span>` : ""}
+      </button>`).join("")}
+    </div>
+    <div class="chest-gui" id="chest-gui" role="tabpanel" aria-live="polite"></div>
+  </section>`;
+
+  // Achievements
+  const ach = (list, kicker) => list.map((e) => `<article class="ach-row">
+      <div class="ach-icon">${navIcons.experience}</div>
+      <div>
+        <div class="ach-kicker">${esc(kicker)} · ${esc(e.when)}</div>
+        <div class="ach-title">${esc(e.title)} <em>@ ${esc(e.place)}</em></div>
+        ${e.points && e.points.length ? `<ul>${e.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>` : ""}
+      </div>
+    </article>`).join("");
+  html += `<section class="panel" id="experience" aria-labelledby="h-exp">
+    <h2 class="panel-title" id="h-exp">Achievements</h2>
+    <div class="ach">${ach(P.experience || [], "Unlocked")}</div>
+  </section>`;
+  if (P.education && P.education.length) {
+    html += `<section class="panel" aria-labelledby="h-edu">
+      <h2 class="panel-title" id="h-edu">Learned</h2>
+      <div class="ach">${ach(P.education, "Studied")}</div>
+    </section>`;
+  }
+
+  // Sign
+  html += `<section class="sign-wrap" id="contact" aria-labelledby="h-contact">
+    <div class="sign">
+      <h2 id="h-contact">${esc(P.pitch)}</h2>
+      <ul>${(P.contact || []).map(([label, text, href]) => `<li><span>${esc(label)}:</span> ${href ? `<a href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(text)}</a>` : `<strong style="font-weight:normal">${esc(text)}</strong>`}</li>`).join("")}</ul>
+    </div>
+    <div class="post" aria-hidden="true"></div>
+  </section>
+  <footer>${esc(P.name)} · original pixel art, drawn in code</footer>`;
+
+  app.innerHTML = html;
+
+  /* ---------- chest GUI ---------- */
+  const gui = document.getElementById("chest-gui");
+  function openChest(i) {
+    const p = projects[i];
+    if (!p) { gui.innerHTML = ""; return; }
+    document.querySelectorAll(".chest").forEach((c) => c.setAttribute("aria-expanded", String(+c.dataset.i === i)));
+    gui.innerHTML = `<h3>${esc(p.name)}</h3>
+      ${p.when ? `<div class="when">${esc(p.when)}</div>` : ""}
+      <div class="lore"><p>${esc(p.description)}</p>${p.address ? `<p class="addr">${esc(p.address)}</p>` : ""}</div>
+      ${p.tags && p.tags.length ? `<div class="chest-items">${p.tags.map((t) => `<span class="slot" data-t="${esc(t)}" data-g="tag">${itemIcon("gem", t)}${esc(t)}</span>`).join("")}</div>` : ""}
+      <div class="chest-actions">
+        ${p.address ? `<button class="btn" type="button" data-copy="${esc(p.address)}">Copy ${esc(p.address)}</button>` : ""}
+        ${(p.links || []).map(([l, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}
+      </div>`;
+  }
+  document.querySelectorAll(".chest").forEach((c) => c.addEventListener("click", () => openChest(+c.dataset.i)));
+  gui.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    const v = b.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(
+      () => { b.textContent = "Copied!"; setTimeout(() => (b.textContent = "Copy " + v), 1400); },
+      () => { b.textContent = v; }
+    );
+  });
+  openChest(0);
+
+  /* ---------- tooltips ---------- */
+  const tip = document.getElementById("tip");
+  let pinned = null;
+  function showTip(el, x, y) {
+    const g = el.dataset.g;
+    tip.innerHTML = `<div class="t">${esc(el.dataset.t)}</div>${g === "tag" ? `<div class="g">Project tag</div>` : `<div class="g">Skill</div><div class="c">${esc(g)}</div>`}`;
+    tip.style.display = "block";
+    place(x, y);
+  }
+  function place(x, y) {
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = x + 16, top = y - h - 10;
+    if (left + w > innerWidth - 8) left = x - w - 16;
+    if (left < 8) left = 8;
+    if (top < 8) top = y + 22;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  const hide = () => { tip.style.display = "none"; pinned = null; };
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest("[data-t]");
+    if (el) showTip(el, e.clientX, e.clientY); else if (!pinned) tip.style.display = "none";
+  });
+  document.addEventListener("mousemove", (e) => { if (tip.style.display === "block" && !pinned) place(e.clientX, e.clientY); });
+  document.addEventListener("focusin", (e) => {
+    const el = e.target.closest("[data-t]");
+    if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); }
+  });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-t]");
+    if (el) { pinned = el; const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); }
+    else hide();
+  });
+  addEventListener("scroll", () => { if (pinned) hide(); }, { passive: true });
+
+  /* ---------- hotbar ---------- */
+  const sections = [["about", "Player"], ["skills", "Inventory"], ["projects", "Chests"], ["experience", "Achievements"], ["contact", "Contact"]];
+  const bar = document.getElementById("hotbar");
+  bar.innerHTML = sections.map(([id, label], i) => `<a href="#${id}" data-id="${id}" aria-label="${label}" title="${label}">${navIcons[id]}<span class="k">${i + 1}</span></a>`).join("");
+  const label = document.getElementById("hotlabel");
+  let labelTimer;
+  function select(id, announce) {
+    bar.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.id === id));
+    if (announce) {
+      label.textContent = (sections.find((s) => s[0] === id) || [])[1] || "";
+      label.classList.remove("hide");
+      clearTimeout(labelTimer); labelTimer = setTimeout(() => label.classList.add("hide"), 1400);
+    }
+  }
+  select("about");
+  let current = "about";
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting && en.target.id !== current) { current = en.target.id; select(current, true); } });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  addEventListener("keydown", (e) => {
+    if (e.target.matches("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+    const n = parseInt(e.key, 10);
+    if (n >= 1 && n <= sections.length) document.getElementById(sections[n - 1][0]).scrollIntoView();
+  });
+})();
+</script>
+</body>
+</html>
