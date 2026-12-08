@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="brick_bread builds and runs Minecraft servers: plugins, infrastructure, hosting." />
+    <meta name="theme-color" content="#0b0b0a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='14' rx='4' fill='%23ffe03a'/%3E%3C/svg%3E" />
+    <title>brick_bread — Join</title>
+    <script>
+      (function () {
+        var d = document.documentElement, pref = "system";
+        try { pref = localStorage.getItem("join-motion") || "system"; } catch (e) {}
+        var q = new URLSearchParams(location.search).get("motion");
+        if (q === "off" || q === "on") pref = q;
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        d.dataset.pref = pref;
+        d.dataset.motion = pref === "off" || (pref === "system" && reduce) ? "off" : "on";
+        d.classList.add("js");
+        setTimeout(function () { if (!window.__joinReady) { d.dataset.motion = "off"; d.classList.remove("js"); } }, 3500);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index--_2bj97E.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DVtTHkul.css">
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+    <header class="top">
+      <nav aria-label="Sections">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Sound">
+          <span class="seg-k" aria-hidden="true">Sound</span>
+          <button type="button" data-sound="off" aria-pressed="true">Off</button><button type="button" data-sound="on" aria-pressed="false">On</button>
+        </div>
+        <div class="seg" role="group" aria-label="Motion">
+          <span class="seg-k" aria-hidden="true">Motion</span>
+          <button type="button" data-set="system" aria-pressed="false">System</button><button type="button" data-set="on" aria-pressed="false">On</button><button type="button" data-set="off" aria-pressed="false">Off</button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+<section class="hero" aria-labelledby="h-name">
+  <div class="hero-inner">
+    <p class="kicker" id="hold-hint">Hold to copy the address</p>
+    <button type="button" class="chip chip-xl" data-copy="play.unstablemc.gg" aria-label="Copy server address play.unstablemc.gg">
+    <span class="chip-face" aria-hidden="true"><span class="chip-text"><span class="ln">play.</span><span class="ln">unstablemc.gg</span></span></span>
+    <span class="chip-fill" aria-hidden="true"><span class="chip-text"><span class="ln">play.</span><span class="ln">unstablemc.gg</span></span></span>
+  </button>
+    <div class="under">
+      <p class="status" aria-live="off"><span class="pill" hidden><i></i><span class="pill-text"></span></span><span class="conn" data-conn></span></p>
+      <p class="keys">Click, <kbd>Enter</kbd> or <kbd>Space</kbd> copies too</p>
+    </div>
+    <div class="ticket" hidden>
+      <div class="ticket-inner">
+        <p class="ticket-k">Connected to play.unstablemc.gg</p>
+        <div class="motd" hidden><p class="motd-k">The server says</p><pre></pre></div>
+        <p class="ticket-links"><a href="https://discord.gg/joinunstable" rel="noopener">Discord<span aria-hidden="true"> ↗</span></a><a href="#about">Who runs it<span aria-hidden="true"> ↓</span></a></p>
+      </div>
+    </div>
+  </div>
+  <div class="intro">
+    <h1 id="h-name">brick_bread</h1>
+    <p class="lede">Hi, I'm brick_bread. I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
+  </div>
+</section>
+<section class="block" id="about" aria-labelledby="h-about">
+  <h2 id="h-about">About</h2>
+  <div class="block-body">
+    <p>I'm co-owner and lead developer of UnstableMC, a network open to Java, Bedrock and console players. I write its custom plugins and look after the server it runs on.</p><p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that's what pulled me into Minecraft development.</p><p>Since December 2026 I've also worked in sales at Sylant, a Minecraft and VPS hosting company, helping server owners find hosting that fits what they're building.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Co-owner &amp; Lead Developer, UnstableMC</dd></div><div><dt>Work</dt><dd>Sales Representative, Sylant</dd></div><div><dt>Stack</dt><dd>Java, Python, Skript</dd></div><div><dt>Host</dt><dd>Debian 13 · 16 cores · 62 GB RAM · Docker</dd></div><div><dt>Status</dt><dd>Building UnstableMC, selling Sylant hosting</dd></div></dl>
+  </div>
+</section>
+<section class="block" id="projects" aria-labelledby="h-proj">
+  <h2 id="h-proj">Projects</h2>
+  <div class="block-body">
+    <article class="proj">
+      <header class="proj-head"><h3>UnstableMC</h3><p class="when">2026 – present</p></header>
+      <p>A Minecraft network for Java, Bedrock and console players. I'm co-owner and lead developer: I write its custom plugins and run the infrastructure. It's self-hosted, with every game server in its own Docker container, managed through a panel.</p>
+      <p class="tags">Java · Skript · Docker · Linux</p>
+      <div class="proj-join">
+        <button type="button" class="chip chip-md" data-copy="play.unstablemc.gg" aria-label="Copy server address play.unstablemc.gg">
+    <span class="chip-face" aria-hidden="true"><span class="chip-text">play.unstablemc.gg</span></span>
+    <span class="chip-fill" aria-hidden="true"><span class="chip-text">play.unstablemc.gg</span></span>
+  </button>
+        <a class="link-btn" href="https://discord.gg/joinunstable" rel="noopener">Discord<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </article>
+    <article class="proj">
+      <header class="proj-head"><h3>brickSMP</h3><p class="when">2024 – 2026</p></header>
+      <p>My first server, started after a server I used to play on shut down. It's what got me into Minecraft development.</p>
+      <p class="tags">Minecraft · Server ops</p>
+    </article>
+  </div>
+</section>
+<section class="block" id="experience" aria-labelledby="h-exp">
+  <h2 id="h-exp">Experience</h2>
+  <div class="block-body">
+    <ol class="jobs"><li>
+        <p class="when">Dec 2026 – present</p>
+        <h3>Sales Representative, <span>Sylant</span></h3>
+        <ul><li>Help server owners choose the right Minecraft or VPS plan for what they're running.</li><li>Bring hands-on experience from running UnstableMC to conversations about hardware, performance and setup.</li></ul>
+      </li><li>
+        <p class="when">Sep 2026 – present</p>
+        <h3>Co-owner &amp; Lead Developer, <span>UnstableMC</span></h3>
+        <ul><li>Write the network's custom plugins.</li><li>Run the self-hosted infrastructure it lives on.</li></ul>
+      </li><li>
+        <p class="when">2024 – 2026</p>
+        <h3>Owner, <span>brickSMP</span></h3>
+        <ul><li>Built and ran my first server; where I learned Minecraft development.</li></ul>
+      </li></ol>
+  </div>
+</section>
+<section class="block" id="skills" aria-labelledby="h-skills">
+  <h2 id="h-skills">Skills</h2>
+  <div class="block-body">
+    <dl class="skills"><div><dt>languages</dt><dd>Java, Python, Skript, JavaScript, TypeScript</dd></div><div><dt>minecraft</dt><dd>Paper, Folia, Velocity, Minestom, Bedrock</dd></div><div><dt>infra</dt><dd>Linux, Docker, nginx, Tailscale, MariaDB</dd></div><div><dt>web</dt><dd>HTML, CSS, Astro</dd></div></dl>
+  </div>
+</section>
+<section class="block contact" id="contact" aria-labelledby="h-contact">
+  <h2 id="h-contact">Contact</h2>
+  <div class="block-body">
+    <p class="pitch">Have a project? Hit me up!</p>
+    <ul class="contacts"><li>
+          <span class="k">email</span>
+          <button type="button" class="chip chip-sm" data-copy="brick_bbread@proton.me" aria-label="Copy email brick_bbread@proton.me">
+    <span class="chip-face" aria-hidden="true"><span class="chip-text">brick_bbread@proton.me</span></span>
+    <span class="chip-fill" aria-hidden="true"><span class="chip-text">brick_bbread@proton.me</span></span>
+  </button>
+          <a href="mailto:brick_bbread@proton.me">Write an email</a>
+        </li><li>
+          <span class="k">github</span>
+          
+          <a href="https://github.com/Brick-Bread" rel="noopener">github.com/Brick-Bread<span aria-hidden="true"> ↗</span></a>
+        </li><li>
+          <span class="k">discord</span>
+          <button type="button" class="chip chip-sm" data-copy="brick_bread" aria-label="Copy discord brick_bread">
+    <span class="chip-face" aria-hidden="true"><span class="chip-text">brick_bread</span></span>
+    <span class="chip-fill" aria-hidden="true"><span class="chip-text">brick_bread</span></span>
+  </button>
+          
+        </li></ul>
+  </div>
+</section>
+    </main>
+    <footer class="foot">
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

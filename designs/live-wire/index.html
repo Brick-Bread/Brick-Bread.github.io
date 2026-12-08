@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="brick_bread builds and runs Minecraft servers: plugins, infrastructure, hosting." />
+    <meta name="theme-color" content="#d7d5ce" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%232a2825'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23ffbe55'/%3E%3C/svg%3E" />
+    <title>brick_bread — Live Wire</title>
+    <script>
+      (function () {
+        var d = document.documentElement, pref = "system";
+        try { pref = localStorage.getItem("lw-motion") || "system"; } catch (e) {}
+        var q = new URLSearchParams(location.search).get("motion");
+        if (q === "off" || q === "on") pref = q;
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        d.dataset.pref = pref;
+        d.dataset.motion = pref === "off" || (pref === "system" && reduce) ? "off" : "on";
+        d.classList.add("js");
+        setTimeout(function () { if (!window.__lwReady) { d.dataset.motion = "off"; d.classList.remove("js"); } }, 3500);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Dob6TlBf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PhTqVx7p.css">
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+    <header class="top">
+      <p class="label"><span class="label-strong">Schematic LW-01</span> <span class="label-rest">one signal, strength 15, repeaters at every section</span></p>
+      <nav aria-label="Sections">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="motion" role="group" aria-label="Motion">
+        <span class="motion-k" aria-hidden="true">Motion</span>
+        <button type="button" data-set="system" aria-pressed="false">System</button><button type="button" data-set="on" aria-pressed="false">On</button><button type="button" data-set="off" aria-pressed="false">Off</button>
+      </div>
+    </header>
+    <main id="main" class="board">
+<section class="sec hero" id="top" aria-labelledby="h-name" data-delay="1">
+  <div class="lamp lamp-xl" data-lamp><h1 id="h-name" class="lamp-text">brick_<wbr>bread</h1></div>
+  <div class="hero-body">
+    <p class="lede">Hi, I'm brick_bread. I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
+    <dl class="info"><div><dt>Role</dt><dd>Co-owner &amp; Lead Developer, UnstableMC</dd></div><div><dt>Work</dt><dd>Sales Representative, Sylant</dd></div><div><dt>Stack</dt><dd>Java, Python, Skript</dd></div><div><dt>Host</dt><dd>Debian 13 · 16 cores · 62 GB RAM · Docker</dd></div><div><dt>Status</dt><dd>Building UnstableMC, selling Sylant hosting</dd></div></dl>
+  </div>
+</section>
+<section class="sec" id="about" aria-labelledby="h-about" data-delay="2">
+  <div class="lamp " data-lamp><h2 id="h-about" class="lamp-text">About</h2></div>
+  <div class="about-cols"><p>I'm co-owner and lead developer of UnstableMC, a network open to Java, Bedrock and console players. I write its custom plugins and look after the server it runs on.</p><p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that's what pulled me into Minecraft development.</p><p>Since December 2026 I've also worked in sales at Sylant, a Minecraft and VPS hosting company, helping server owners find hosting that fits what they're building.</p></div>
+</section>
+<section class="sec" id="experience" aria-labelledby="h-exp" data-delay="3">
+  <div class="lamp " data-lamp><h2 id="h-exp" class="lamp-text">Experience</h2></div>
+  <ol class="jobs"><li class="job">
+      <p class="when">Dec 2026 – present</p>
+      <div class="job-main">
+        <h3>Sales Representative <span class="place">Sylant</span></h3>
+        <ul><li>Help server owners choose the right Minecraft or VPS plan for what they're running.</li><li>Bring hands-on experience from running UnstableMC to conversations about hardware, performance and setup.</li></ul>
+      </div>
+    </li><li class="job">
+      <p class="when">Sep 2026 – present</p>
+      <div class="job-main">
+        <h3>Co-owner &amp; Lead Developer <span class="place">UnstableMC</span></h3>
+        <ul><li>Write the network's custom plugins.</li><li>Run the self-hosted infrastructure it lives on.</li></ul>
+      </div>
+    </li><li class="job">
+      <p class="when">2024 – 2026</p>
+      <div class="job-main">
+        <h3>Owner <span class="place">brickSMP</span></h3>
+        <ul><li>Built and ran my first server; where I learned Minecraft development.</li></ul>
+      </div>
+    </li></ol>
+</section>
+<section class="sec" id="projects" aria-labelledby="h-proj" data-delay="1">
+  <div class="lamp " data-lamp><h2 id="h-proj" class="lamp-text">Projects</h2></div>
+  <article class="project main-project">
+    <p class="when">2026 – present</p>
+    <h3 class="pname">UnstableMC</h3>
+    <p class="pdesc">A Minecraft network for Java, Bedrock and console players. I'm co-owner and lead developer: I write its custom plugins and run the infrastructure. It's self-hosted, with every game server in its own Docker container, managed through a panel.</p>
+    <p class="tags"><span>Java</span><span>Skript</span><span>Docker</span><span>Linux</span></p>
+    <div class="join">
+      <p class="join-k">Server address</p>
+      <p class="addr">play.unstablemc.gg</p>
+      <div class="join-actions">
+        <button type="button" class="btn" data-copy="play.unstablemc.gg">Copy address</button>
+        <a class="btn line" href="https://discord.gg/joinunstable" rel="noopener">Discord<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </div>
+  </article>
+  <article class="project">
+    <p class="when">2024 – 2026</p>
+    <h3 class="pname small">brickSMP</h3>
+    <p class="pdesc">My first server, started after a server I used to play on shut down. It's what got me into Minecraft development.</p>
+    <p class="tags"><span>Minecraft</span><span>Server ops</span></p>
+  </article>
+</section>
+<section class="sec" id="skills" aria-labelledby="h-skills" data-delay="4">
+  <div class="lamp " data-lamp><h2 id="h-skills" class="lamp-text">Skills</h2></div>
+  <div class="skills"><div class="skill-group"><h3>languages</h3><ul><li>Java</li><li>Python</li><li>Skript</li><li>JavaScript</li><li>TypeScript</li></ul></div><div class="skill-group"><h3>minecraft</h3><ul><li>Paper</li><li>Folia</li><li>Velocity</li><li>Minestom</li><li>Bedrock</li></ul></div><div class="skill-group"><h3>infra</h3><ul><li>Linux</li><li>Docker</li><li>nginx</li><li>Tailscale</li><li>MariaDB</li></ul></div><div class="skill-group"><h3>web</h3><ul><li>HTML</li><li>CSS</li><li>Astro</li></ul></div></div>
+</section>
+<section class="sec contact" id="contact" aria-labelledby="h-contact" data-delay="2">
+  <div class="lamp " data-lamp><h2 id="h-contact" class="lamp-text">Contact</h2></div>
+  <div class="contact-body">
+    <a class="lamp lamp-cta" data-lamp data-end href="mailto:brick_bbread@proton.me"><span class="lamp-text">Have a project? Hit me up!</span><span class="cta-sub">Email brick_bbread@proton.me</span></a>
+    <ul class="contacts"><li><span class="k">email</span><a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a></li><li><span class="k">github</span><a href="https://github.com/Brick-Bread" rel="noopener">github.com/Brick-Bread</a></li><li><span class="k">discord</span><span>brick_bread</span> <button type="button" class="mini" data-copy="brick_bread" aria-label="Copy discord username brick_bread">copy</button></li></ul>
+  </div>
+</section>
+    </main>
+    <footer class="foot">
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </footer>
+    <div class="readout" aria-hidden="true"><span class="ro-k">signal</span><span class="ro-v">15</span></div>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

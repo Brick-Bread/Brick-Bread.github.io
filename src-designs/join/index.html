@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="brick_bread builds and runs Minecraft servers: plugins, infrastructure, hosting." />
+    <meta name="theme-color" content="#0b0b0a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='14' rx='4' fill='%23ffe03a'/%3E%3C/svg%3E" />
+    <title>brick_bread — Join</title>
+    <script>
+      (function () {
+        var d = document.documentElement, pref = "system";
+        try { pref = localStorage.getItem("join-motion") || "system"; } catch (e) {}
+        var q = new URLSearchParams(location.search).get("motion");
+        if (q === "off" || q === "on") pref = q;
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        d.dataset.pref = pref;
+        d.dataset.motion = pref === "off" || (pref === "system" && reduce) ? "off" : "on";
+        d.classList.add("js");
+        setTimeout(function () { if (!window.__joinReady) { d.dataset.motion = "off"; d.classList.remove("js"); } }, 3500);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+    <header class="top">
+      <nav aria-label="Sections">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="toggles">
+        <div class="seg" role="group" aria-label="Sound">
+          <span class="seg-k" aria-hidden="true">Sound</span>
+          <button type="button" data-sound="off" aria-pressed="true">Off</button><button type="button" data-sound="on" aria-pressed="false">On</button>
+        </div>
+        <div class="seg" role="group" aria-label="Motion">
+          <span class="seg-k" aria-hidden="true">Motion</span>
+          <button type="button" data-set="system" aria-pressed="false">System</button><button type="button" data-set="on" aria-pressed="false">On</button><button type="button" data-set="off" aria-pressed="false">Off</button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+<!--CONTENT-->
+    </main>
+    <footer class="foot">
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
