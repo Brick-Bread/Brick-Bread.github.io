@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>brick_bread — design explorations</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0f0f14; --card: #181820; --line: #2a2a36; --text: #e8e8f0; --muted: #8b8ba0; --accent: #cba6f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    header { max-width: 1240px; margin: 0 auto; padding: 56px 24px 24px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); max-width: 60ch; }
+    header a { color: var(--accent); }
+    main { max-width: 1240px; margin: 0 auto; padding: 16px 24px 80px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .2s, border-color .2s; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: var(--accent); outline: none; }
+    .shot { aspect-ratio: 16 / 10; background: #222 center top / cover no-repeat; border-bottom: 1px solid var(--line); }
+    .meta { padding: 14px 16px 16px; }
+    .meta b { display: block; font-size: 1.05rem; }
+    .meta b span { color: var(--muted); font-weight: 500; margin-right: 6px; font-variant-numeric: tabular-nums; }
+    .meta p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+    a.card.pending { opacity: .45; pointer-events: none; }
+    a.card.pending .shot { background: repeating-linear-gradient(45deg, #1c1c24 0 12px, #20202a 12px 24px); }
+    @media (max-width: 400px) { main { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { a.card { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Design explorations</h1>
+    <p>Fifteen different directions for this portfolio, all reading the same content. Nothing here replaces the <a href="/">live site</a> yet.</p>
+  </header>
+  <main id="grid"></main>
+  <script>
+    const designs = [
+      ["01-swiss", "Swiss grid", "Strict modular grid, big grotesk type, one red accent."],
+      ["02-brutalist", "Neo-brutalist", "Loud flat colour, thick borders, hard shadows."],
+      ["03-editorial", "Editorial", "A magazine feature: serif display, drop caps, columns."],
+      ["04-inventory", "Inventory", "A pixel game inventory: skills as items, tooltips, chests."],
+      ["05-voxel", "Voxel island", "A floating isometric block island to explore."],
+      ["06-bento", "Bento", "Keynote-style bento grid, light and dark."],
+      ["07-aurora", "Aurora", "Dark, glassy and luminous with a moving aurora."],
+      ["08-desktop", "Retro desktop", "A made-up retro OS with draggable windows."],
+      ["09-synthwave", "Synthwave", "80s neon, grid floor and a striped sun."],
+      ["10-sketchbook", "Sketchbook", "Graph paper, handwriting, doodles and tape."],
+      ["11-dashboard", "Ops dashboard", "Projects as services, real hardware gauges."],
+      ["12-cards", "Trading cards", "Holographic tilting cards that flip over."],
+      ["13-blueprint", "Blueprint", "An engineering drawing with callouts and a title block."],
+      ["14-dig", "Dig down", "Scroll down through the layers, grass to bedrock."],
+      ["15-minimal", "Minimal", "One column, one typeface, a lot of restraint."],
+    ];
+    document.getElementById("grid").innerHTML = designs.map(([slug, name, desc]) => `
+      <a class="card" href="${slug}/">
+        <div class="shot" style="background-image:url('${slug}/preview.png')"></div>
+        <div class="meta"><b><span>${slug.slice(0, 2)}</span>${name}</b><p>${desc}</p></div>
+      </a>`).join("");
+    // Designs are published as they're finished; grey out the ones that aren't up yet.
+    document.querySelectorAll("a.card").forEach(async (card) => {
+      const res = await fetch(card.getAttribute("href"), { method: "HEAD" }).catch(() => null);
+      if (res && res.ok) return;
+      card.classList.add("pending");
+      card.removeAttribute("href");
+      card.querySelector("p").textContent = "In progress";
+    });
+  </script>
+</body>
+</html>
