@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>brick_bread — Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Jersey+15&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2a1a10;
+    --cream: #fff6e4;
+    --paper: #fffbf2;
+    --toast: #3b2416;
+    --crust: #b8692e;
+    --mustard: #f2b134;
+    --sage: #7fa77a;
+    --sky: #6fb3c9;
+    --brick: #b4473a;
+    --muted: #8a7461;
+    --line: #e7d6b8;
+    --shadow: 5px 5px 0 rgba(42, 26, 16, .9);
+    --pixel: "Jersey 15", system-ui, sans-serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --bar: 46px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--sans); color: var(--ink); font-size: 15px; line-height: 1.55;
+    overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
+    background: #9d3d32;
+  }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  svg.px { shape-rendering: crispEdges; display: block; }
+
+  /* ---------- Desktop ---------- */
+  .desk {
+    position: fixed; inset: 0 0 var(--bar) 0; overflow: hidden;
+    background-color: #a8443a;
+    background-image:
+      radial-gradient(130% 90% at 30% 10%, rgba(255, 200, 140, .18), transparent 60%),
+      radial-gradient(100% 80% at 90% 100%, rgba(40, 10, 5, .35), transparent 60%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='32' shape-rendering='crispEdges'><rect width='64' height='32' fill='%23a8443a'/><g fill='%23b04a3e'><rect x='0' y='0' width='30' height='14'/><rect x='32' y='0' width='30' height='14'/><rect x='16' y='16' width='30' height='14'/><rect x='48' y='16' width='16' height='14'/><rect x='0' y='16' width='14' height='14'/></g><g fill='%23b9533f'><rect x='2' y='2' width='6' height='2'/><rect x='34' y='2' width='4' height='2'/><rect x='18' y='18' width='5' height='2'/><rect x='50' y='18' width='4' height='2'/></g></svg>");
+    background-size: auto, auto, 64px 32px;
+  }
+  .icons {
+    position: absolute; top: 20px; left: 18px; display: grid; grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, 104px); gap: 6px 10px; height: calc(100% - 40px);
+  }
+  .icon {
+    width: 92px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px;
+    background: none; border: 2px solid transparent; cursor: pointer; border-radius: 4px;
+  }
+  .icon .art { width: 52px; height: 52px; filter: drop-shadow(3px 3px 0 rgba(42, 26, 16, .55)); }
+  .icon .art svg { width: 100%; height: 100%; }
+  .icon span {
+    font: 500 18px/1.2 var(--pixel); color: var(--cream); padding: 1px 6px; border-radius: 3px;
+    text-shadow: 1px 1px 0 rgba(42, 26, 16, .9); text-align: center;
+  }
+  .icon:hover span, .icon:focus-visible span { background: var(--toast); text-shadow: none; }
+  .icon:focus-visible { outline: none; border-color: rgba(255, 246, 228, .7); border-style: dashed; }
+
+  /* Sticky note widget with the pitch */
+  .note {
+    position: absolute; right: 36px; top: 34px; width: 260px; padding: 22px 22px 20px;
+    background: var(--mustard); border: 2px solid var(--ink); box-shadow: var(--shadow); transform: rotate(2deg);
+  }
+  .note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 70px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(255, 246, 228, .65); border: 1px dashed rgba(42, 26, 16, .3); }
+  .note .t { font: 700 16px/1 var(--pixel); letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+  .note h2 { font: 700 39px/1.05 var(--pixel); margin: 10px 0 16px; }
+  .wm { position: absolute; right: 34px; bottom: 22px; text-align: right; color: rgba(255, 236, 214, .55); font: 500 17px/1.35 var(--pixel); pointer-events: none; }
+  .wm b { display: block; font-size: 22px; color: rgba(255, 236, 214, .75); font-weight: 700; }
+
+  .pbtn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--cream); color: var(--ink);
+    border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font: 600 20px/1 var(--pixel); text-decoration: none; cursor: pointer;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .pbtn:hover { background: #fff; }
+  .pbtn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .pbtn.dark { background: var(--toast); color: var(--cream); }
+  .pbtn.dark:hover { background: #4d3020; }
+  .pbtn.sm { padding: 5px 10px; font-size: 13px; box-shadow: 2px 2px 0 var(--ink); }
+
+  /* ---------- Windows ---------- */
+  .win {
+    position: absolute; display: flex; flex-direction: column; min-width: 300px; max-width: calc(100vw - 20px);
+    background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow);
+    animation: pop .16s ease-out;
+  }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } }
+  .win.min { display: none; }
+  .win.max { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; box-shadow: none; }
+  .tb {
+    display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 6px 0 8px; flex: none;
+    background: #cdb99c; color: var(--ink); border-bottom: 2px solid var(--ink); cursor: grab; touch-action: none;
+  }
+  .win.active .tb {
+    background: var(--toast); color: var(--cream);
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 6px);
+  }
+  .tb .ti { width: 20px; height: 20px; flex: none; }
+  .tb .ti svg { width: 100%; height: 100%; }
+  .tb h2 { margin: 0; font: 600 20px/1 var(--pixel); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .02em; }
+  .tb .ctl { display: flex; gap: 4px; }
+  .tb .ctl button {
+    width: 24px; height: 22px; display: grid; place-items: center; padding: 0; cursor: pointer;
+    background: var(--cream); color: var(--ink); border: 2px solid var(--ink); font: 700 17px/1 var(--pixel);
+  }
+  .tb .ctl button:hover { background: var(--mustard); }
+  .tb .ctl button.x:hover { background: #e2685a; color: var(--cream); }
+  .tb .back { display: none; }
+  .menu { display: flex; gap: 2px; padding: 3px 6px; border-bottom: 2px solid var(--line); font: 500 18px/1 var(--pixel); color: var(--muted); flex: none; background: var(--cream); }
+  .menu span { padding: 4px 8px; }
+  .menu .path { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .body { flex: 1; overflow: auto; padding: 22px 24px; user-select: text; -webkit-user-select: text; overscroll-behavior: contain; }
+  .body::-webkit-scrollbar { width: 14px; }
+  .body::-webkit-scrollbar-track { background: var(--cream); border-left: 2px solid var(--line); }
+  .body::-webkit-scrollbar-thumb { background: #cdb99c; border: 3px solid var(--cream); }
+  .status { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: 4px 10px; border-top: 2px solid var(--line); font: 12px/1.4 var(--mono); color: var(--muted); background: var(--cream); }
+
+  /* About */
+  .who { display: flex; gap: 20px; align-items: center; margin-bottom: 18px; }
+  .avatar { width: 96px; height: 96px; flex: none; background: var(--sky); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px; }
+  .avatar svg { width: 100%; height: 100%; }
+  .who h1 { font: 700 49px/1 var(--pixel); margin: 0 0 6px; letter-spacing: .01em; overflow-wrap: anywhere; }
+  .who p { margin: 0; color: var(--muted); font-weight: 500; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; border: 2px solid var(--ink); margin: 0 0 18px; font-size: 14px; }
+  .kv dt, .kv dd { margin: 0; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  .kv dt { font: 600 12px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .06em; background: var(--cream); border-right: 2px solid var(--ink); }
+  .kv dt:nth-last-of-type(1), .kv dd:last-of-type { border-bottom: 0; }
+  .prose p { margin: 0 0 12px; }
+  .prose p:first-child { font-size: 17px; font-weight: 600; }
+
+  /* Projects */
+  .proj { border: 2px solid var(--ink); background: #fff; margin-bottom: 16px; box-shadow: 3px 3px 0 var(--ink); }
+  .proj:last-child { margin-bottom: 0; }
+  .proj .ph { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 2px solid var(--ink); background: var(--cream); }
+  .proj .ph .f { width: 34px; height: 34px; flex: none; }
+  .proj .ph h3 { margin: 0; font: 700 29px/1 var(--pixel); flex: 1; }
+  .when { font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+  .proj .pb { padding: 14px; }
+  .proj .pb p { margin: 0 0 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+  .tag { font: 500 12px/1 var(--mono); padding: 5px 8px; border: 1.5px solid var(--ink); background: #e9f3e6; }
+  .tag:nth-child(3n+2) { background: #e3f1f6; }
+  .tag:nth-child(3n) { background: #fdf0cf; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .addr { font-family: var(--mono); font-size: 13px; }
+
+  /* Experience */
+  .job { display: grid; grid-template-columns: 18px 1fr; gap: 14px; }
+  .job .rail { position: relative; }
+  .job .rail::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: -8px; width: 2px; background: var(--ink); opacity: .25; }
+  .job:last-child .rail::before { display: none; }
+  .job .rail i { position: absolute; left: 0; top: 4px; width: 14px; height: 14px; background: var(--mustard); border: 2px solid var(--ink); }
+  .job:first-child .rail i { background: var(--sage); }
+  .job .jc { padding-bottom: 20px; }
+  .job h3 { margin: 4px 0 2px; font: 700 26px/1.15 var(--pixel); }
+  .job .pl { font-weight: 600; color: var(--crust); }
+  .job ul { margin: 8px 0 0; padding-left: 18px; }
+  .job li { margin-bottom: 4px; }
+  .job li::marker { content: "▸ "; color: var(--muted); }
+
+  /* Skills */
+  .bins { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .bin { border: 2px solid var(--ink); background: #fff; }
+  .bin h3 { margin: 0; padding: 6px 10px; font: 600 20px/1.2 var(--pixel); border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; }
+  .bin:nth-child(1) h3 { background: #f6d79a; }
+  .bin:nth-child(2) h3 { background: #bfdcb9; }
+  .bin:nth-child(3) h3 { background: #bfe0ea; }
+  .bin:nth-child(4) h3 { background: #f2c3b8; }
+  .bin ul { list-style: none; margin: 0; padding: 8px 10px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .bin li { font: 500 13px/1 var(--mono); padding: 6px 8px; background: var(--cream); border: 1.5px solid var(--ink); }
+
+  /* Contact */
+  .mailhead { background: var(--mustard); border: 2px solid var(--ink); padding: 16px 18px; margin-bottom: 16px; box-shadow: 3px 3px 0 var(--ink); }
+  .mailhead .t { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+  .mailhead h3 { font: 700 39px/1.05 var(--pixel); margin: 8px 0 0; }
+  .crow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 2px dashed var(--line); }
+  .crow:last-child { border-bottom: 0; }
+  .crow .l { width: 72px; flex: none; font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .crow .v { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+  /* Monitor */
+  .srv { border: 2px solid var(--ink); background: #1f1410; color: #f6e8cf; padding: 12px 14px; margin-bottom: 12px; font: 13px/1.5 var(--mono); }
+  .srv:last-child { margin-bottom: 0; }
+  .srv .h { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .srv .h b { font: 700 22px/1 var(--pixel); color: var(--mustard); }
+  .srv .h span { color: #c9b393; text-align: right; }
+  .meter { display: grid; grid-template-columns: 52px 1fr max-content; gap: 10px; align-items: center; margin-top: 4px; }
+  .meter .m { height: 12px; border: 1.5px solid #f6e8cf; padding: 1px; display: flex; gap: 1px; }
+  .meter .m i { flex: 1; background: #3a2a20; }
+  .meter .m i.on { background: var(--sage); }
+  .meter .m i.on.hi { background: var(--mustard); }
+
+  /* ---------- Taskbar ---------- */
+  .taskbar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); z-index: 9000; display: flex; align-items: center; gap: 6px; padding: 0 6px;
+    background: var(--cream); border-top: 2px solid var(--ink);
+  }
+  .start {
+    display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 8px; cursor: pointer;
+    background: var(--mustard); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font: 700 21px/1 var(--pixel);
+  }
+  .start[aria-expanded="true"] { transform: translate(2px, 2px); box-shadow: none; background: #e7a223; }
+  .start svg { width: 22px; height: 22px; }
+  .tasks { flex: 1; display: flex; gap: 6px; min-width: 0; overflow: hidden; }
+  .task {
+    display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; min-width: 0; max-width: 170px; cursor: pointer;
+    background: var(--paper); border: 2px solid var(--ink); font: 500 18px/1 var(--pixel);
+  }
+  .task svg { width: 18px; height: 18px; flex: none; }
+  .task span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task.on { background: var(--toast); color: var(--cream); }
+  .tray { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; border: 2px solid var(--ink); background: var(--paper); font: 600 20px/1 var(--pixel); }
+  .tray .dot { width: 10px; height: 10px; background: var(--sage); border: 2px solid var(--ink); }
+
+  .startmenu {
+    position: fixed; left: 6px; bottom: calc(var(--bar) + 4px); z-index: 9100; width: 300px; display: none;
+    background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow);
+  }
+  .startmenu.open { display: flex; }
+  .startmenu .side {
+    width: 40px; background: var(--toast); color: var(--mustard); writing-mode: vertical-rl; transform: rotate(180deg);
+    font: 700 26px/40px var(--pixel); letter-spacing: .08em; padding: 12px 0; text-align: left;
+  }
+  .startmenu .side span { color: var(--cream); font-weight: 400; }
+  .startmenu ul { list-style: none; margin: 0; padding: 6px; flex: 1; }
+  .startmenu li button, .startmenu li a {
+    width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; background: none; border: 0; cursor: pointer; text-align: left;
+    font: 500 21px/1 var(--pixel); text-decoration: none;
+  }
+  .startmenu li button:hover, .startmenu li a:hover, .startmenu li button:focus-visible { background: var(--mustard); outline: none; }
+  .startmenu li svg { width: 26px; height: 26px; }
+  .startmenu hr { border: 0; border-top: 2px dashed var(--line); margin: 6px 4px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(var(--bar) + 20px); transform: translateX(-50%); z-index: 9500; background: var(--toast); color: var(--cream); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px 14px; font: 500 20px/1.2 var(--pixel); opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  .statusbar { display: none; }
+  .homehead { display: none; }
+
+  /* ---------- Phone: home screen ---------- */
+  @media (max-width: 720px) {
+    :root { --bar: 0px; }
+    body { overflow: hidden; }
+    .desk { inset: 0; overflow-y: auto; padding: calc(env(safe-area-inset-top) + 40px) 18px 40px; }
+    .statusbar {
+      display: flex; position: fixed; top: 0; left: 0; right: 0; height: 30px; z-index: 9200; align-items: center; justify-content: space-between;
+      padding: 0 16px; background: rgba(42, 26, 16, .85); color: var(--cream); font: 600 18px/1 var(--pixel);
+    }
+    .statusbar .r { display: flex; gap: 8px; align-items: center; }
+    .homehead { display: block; color: var(--cream); margin: 18px 4px 22px; text-shadow: 2px 2px 0 rgba(42,26,16,.6); }
+    .homehead .d { font: 500 20px/1 var(--pixel); opacity: .85; }
+    .homehead .c { font: 700 83px/1 var(--pixel); margin-top: 6px; }
+    .taskbar, .startmenu, .wm { display: none !important; }
+    .icons { position: static; display: grid; grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(3, 1fr); gap: 18px 10px; height: auto; }
+    .icon { width: auto; padding: 0; }
+    .icon .art { width: 72px; height: 72px; padding: 12px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 16px; filter: none; }
+    .icon span { font-size: 18px; }
+    .note { position: relative; right: auto; top: auto; width: auto; margin: 34px 4px 10px; transform: rotate(-1deg); }
+    .win { position: fixed; left: 0 !important; top: 30px !important; width: 100% !important; height: calc(100% - 30px) !important; max-width: none; min-width: 0; border: 0; box-shadow: none; z-index: 9300 !important; animation: slideup .2s ease-out; }
+    @keyframes slideup { from { transform: translateY(30px); opacity: 0; } }
+    .win .tb { height: 52px; padding: calc(env(safe-area-inset-top)) 10px 0; cursor: default; }
+    .win .tb h2 { font-size: 23px; text-align: center; }
+    .win .tb .ctl .mn, .win .tb .ctl .mx { display: none; }
+    .win .tb .ctl button { width: 34px; height: 32px; font-size: 16px; }
+    .tb .back { display: inline-flex; align-items: center; height: 32px; padding: 0 10px; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); font: 600 20px/1 var(--pixel); cursor: pointer; }
+    .tb .ti, .tb .fn { display: none; }
+    .menu .path { display: none; }
+    .body { padding: 18px 16px 40px; }
+    .bins { grid-template-columns: 1fr; }
+    .who h1 { font-size: 32px; }
+    .avatar { width: 80px; height: 80px; }
+    .kv { grid-template-columns: 1fr; }
+    .kv dt { border-right: 0; border-bottom: 0; padding-bottom: 0; background: none; color: var(--muted); }
+    .crow { flex-wrap: wrap; }
+    .crow .l { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .win { animation: none !important; }
+    .pbtn, .toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="statusbar" aria-hidden="true"><span id="sbName"></span><span class="r"><span id="sbClock"></span></span></div>
+
+<main class="desk" id="desk">
+  <div class="homehead"><div class="d" id="homeDate"></div><div class="c" id="homeClock"></div></div>
+  <nav class="icons" id="icons" aria-label="Desktop"></nav>
+  <aside class="note" id="note"></aside>
+  <div class="wm" id="wm"></div>
+</main>
+
+<div class="startmenu" id="startmenu" role="menu"><div class="side" id="smSide"></div><ul id="smList"></ul></div>
+
+<footer class="taskbar">
+  <button class="start" id="startBtn" aria-expanded="false" aria-controls="startmenu"><span id="startIcon"></span>Loaf</button>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray" title="All systems running"><span class="dot"></span><span id="clock"></span></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../data.js"></script>
+<script>
+(() => {
+  const P = window.PORTFOLIO;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const OS = "CrumbOS";
+  const phone = matchMedia("(max-width: 720px)");
+
+  /* ---------- Pixel art (drawn here, 16x16) ---------- */
+  const PAL = {
+    k: "#2a1a10", c: "#b8692e", C: "#8f4c1c", b: "#f6d79a", B: "#fbe9c2", w: "#fffbf2", y: "#f2b134", Y: "#c98a1c",
+    r: "#d8604f", g: "#7fa77a", G: "#4f7a4b", s: "#6fb3c9", S: "#3f7f94", e: "#9aa3a8", E: "#5f686d", p: "#f2a5a0",
+  };
+  const ART = {
+    toast: [
+      "................",
+      "...kkkkkkkkkk...",
+      "..kccccccccccck.",
+      ".kccbbbbbbbbbcck",
+      ".kcbbbbbbbbbbbck",
+      ".kcbbbbbbbbbbbck",
+      "..kcbBbbbbbbbck.",
+      "..kcbbkbbbkbbck.",
+      "..kcbbkbbbkbbck.",
+      "..kcbpbbbbbpbck.",
+      "..kcbbbkkkbbbck.",
+      "..kcbbbbbbbbbck.",
+      "..kcbbbbbbbbbck.",
+      "..kccccccccccck.",
+      "...kkkkkkkkkkk..",
+      "................",
+    ],
+    folder: [
+      "................",
+      "................",
+      ".kkkkkk.........",
+      "kyyyyyyk........",
+      "kyyyyyyykkkkkkk.",
+      "kYYYYYYYYYYYYYk.",
+      "kyyyyyyyyyyyyyyk",
+      "kyyyyyyyyyyyyyyk",
+      "kyyyyyyyyyyyyyyk",
+      "kyyyyyyyyyyyyyyk",
+      "kyyyyyyyyyyyyyyk",
+      "kyyyyyyyyyyyyyyk",
+      "kYYYYYYYYYYYYYYk",
+      ".kkkkkkkkkkkkkk.",
+      "................",
+      "................",
+    ],
+    case: [
+      "................",
+      "................",
+      ".....kkkkkk.....",
+      "....kk....kk....",
+      ".kkkkkkkkkkkkkk.",
+      "kccccccccccccccK".replace("K", "k"),
+      "kccccccccccccccK".replace("K", "k"),
+      "kcccccckkcccccck",
+      "kCCCCCkyykCCCCCk",
+      "kcccccckkcccccck",
+      "kccccccccccccccK".replace("K", "k"),
+      "kccccccccccccccK".replace("K", "k"),
+      "kCCCCCCCCCCCCCCk",
+      ".kkkkkkkkkkkkkk.",
+      "................",
+      "................",
+    ],
+    pick: [
+      "................",
+      "....kkkkkkk.....",
+      "...kseeeeesk....",
+      "..kseekkkeeskk..",
+      ".kssk...kkeesk..",
+      ".kkk.....kcksk..",
+      ".........kckksk.",
+      "........kck.ksk.",
+      ".......kck...kk.",
+      "......kck.......",
+      ".....kck........",
+      "....kck.........",
+      "...kck..........",
+      "..kck...........",
+      "..kk............",
+      "................",
+    ],
+    mail: [
+      "................",
+      "................",
+      "................",
+      ".kkkkkkkkkkkkkk.",
+      ".kwkwwwwwwwwkwk.",
+      ".kwwkwwwwwwkwwk.",
+      ".kwwwkwwwwkwwwk.",
+      ".kwwwwkwwkwwwwk.",
+      ".kwwwkwkkwkwwwk.",
+      ".kwwkwwwwwwkwwk.",
+      ".kwkwwwwwwwwkwk.",
+      ".kkwwwwwwwwwwkk.",
+      ".kkkkkkkkkkkkkk.",
+      "................",
+      "................",
+      "................",
+    ],
+    mon: [
+      "................",
+      ".kkkkkkkkkkkkkk.",
+      ".kEEEEEEEEEEEEk.",
+      ".kEkkkkkkkkkkEk.",
+      ".kEkkkkkkkkgkEk.",
+      ".kEkkkkkkkkgkEk.",
+      ".kEkkkkkgkkgkEk.",
+      ".kEkkgkkgkkgkEk.",
+      ".kEkkgkkgkygkEk.",
+      ".kEkkkkkkkkkkEk.",
+      ".kEEEEEEEEEEEEk.",
+      ".kkkkkkkkkkkkkk.",
+      "......kEEk......",
+      "....kkkkkkkk....",
+      "....keeeeeek....",
+      "....kkkkkkkk....",
+    ],
+    loaf: [
+      "................",
+      "................",
+      "................",
+      "....kkkkkkkk....",
+      "..kkcccccccckk..",
+      ".kcccbcccbcccck.",
+      ".kccbcccbcccbck.",
+      "kcccccccccccccck",
+      "kccccccccccccccK".replace("K", "k"),
+      "kCCCCCCCCCCCCCCk",
+      "kCCCCCCCCCCCCCCk",
+      ".kkkkkkkkkkkkkk.",
+      "................",
+      "................",
+      "................",
+      "................",
+    ],
+  };
+  const svg = (name) => {
+    const rows = ART[name]; let r = "";
+    rows.forEach((row, y) => {
+      let x = 0;
+      while (x < row.length) {
+        const ch = row[x]; let w = 1;
+        while (row[x + w] === ch) w++;
+        if (PAL[ch]) r += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${PAL[ch]}"/>`;
+        x += w;
+      }
+    });
+    return `<svg class="px" viewBox="0 0 16 16" aria-hidden="true">${r}</svg>`;
+  };
+
+  /* ---------- Apps ---------- */
+  const info = Object.fromEntries(P.info);
+  const gb = (n) => (n >= 1000 ? +(n / 1000).toFixed(1) + " TB" : n + " GB");
+  const meter = (label, used, total, text) => {
+    const n = 20, on = Math.round((used / total) * n);
+    return `<div class="meter"><span>${label}</span><span class="m">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? "on" + (i >= n * 0.7 ? " hi" : "") : ""}"></i>`).join("")}</span><span>${text}</span></div>`;
+  };
+  const jobList = (list) => list.map((j) => `
+    <div class="job"><div class="rail"><i></i></div><div class="jc">
+      <div class="when">${esc(j.when)}</div>
+      <h3>${esc(j.title)}</h3><div class="pl">${esc(j.place)}</div>
+      <ul>${(j.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+    </div></div>`).join("");
+
+  const APPS = {
+    about: {
+      title: "About", file: "about.me", icon: "toast", w: 600, h: 560, x: 140, y: 28,
+      menu: ["File", "View", "Help"],
+      body: () => `
+        <div class="who"><div class="avatar">${svg("toast")}</div><div><h1>${esc(P.name)}</h1><p>${esc(info.Role || "")}</p></div></div>
+        <dl class="kv">${P.info.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <div class="prose">${P.about.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        <div class="acts"><button class="pbtn dark" data-open="contact">${esc(P.pitch)}</button><button class="pbtn" data-open="projects">Open projects</button></div>`,
+      status: () => [`${P.about.length} paragraphs`, "read-only"],
+    },
+    projects: {
+      title: "Projects", file: "~/projects", icon: "folder", w: 560, h: 520, x: 380, y: 70,
+      menu: ["File", "Edit", "View"],
+      body: () => P.projects.map((p) => `
+        <article class="proj">
+          <div class="ph"><span class="f">${svg("folder")}</span><h3>${esc(p.name)}</h3>${p.when ? `<span class="when">${esc(p.when)}</span>` : ""}</div>
+          <div class="pb">
+            <p>${esc(p.description)}</p>
+            <div class="tags">${(p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+            ${p.address || (p.links || []).length ? `<div class="acts">
+              ${p.address ? `<button class="pbtn sm" data-copy="${esc(p.address)}" title="Copy address">copy · <span class="addr">${esc(p.address)}</span></button>` : ""}
+              ${(p.links || []).map(([l, u]) => `<a class="pbtn sm dark" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}
+            </div>` : ""}
+          </div>
+        </article>`).join(""),
+      status: () => [`${P.projects.length} items`, "~/projects"],
+    },
+    experience: {
+      title: "Experience", file: "work.log", icon: "case", w: 520, h: 500, x: 300, y: 50,
+      menu: ["File", "View"],
+      body: () => jobList(P.experience) + (P.education && P.education.length ? `<h3 style="font:700 22px var(--pixel);margin:10px 0 14px">Education</h3>` + jobList(P.education) : ""),
+      status: () => [`${P.experience.length} entries`, "newest first"],
+    },
+    skills: {
+      title: "Skills", file: "toolbox", icon: "pick", w: 520, h: 430, x: 460, y: 110,
+      menu: ["File", "View"],
+      body: () => `<div class="bins">${P.skills.map(([g, items]) => `<div class="bin"><h3><span>${esc(g)}</span><span>${items.length}</span></h3><ul>${items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("")}</div>`,
+      status: () => [`${P.skills.reduce((n, [, i]) => n + i.length, 0)} tools in ${P.skills.length} groups`, ""],
+    },
+    contact: {
+      title: "Contact", file: "mail", icon: "mail", w: 470, h: 410, x: 560, y: 150,
+      menu: ["Message", "Help"],
+      body: () => `
+        <div class="mailhead"><div class="t">New message</div><h3>${esc(P.pitch)}</h3></div>
+        ${P.contact.map(([l, t, h]) => `<div class="crow"><span class="l">${esc(l)}</span><span class="v">${esc(t)}</span>
+          ${h ? `<a class="pbtn sm dark" href="${esc(h)}" ${/^https?:/.test(h) ? 'target="_blank" rel="noopener"' : ""}>Open</a>` : ""}
+          <button class="pbtn sm" data-copy="${esc(t)}">Copy</button></div>`).join("")}`,
+      status: () => ["Replies welcome", ""],
+    },
+    monitor: {
+      title: "System Monitor", file: "monitor", icon: "mon", w: 500, h: 470, x: 620, y: 40,
+      menu: ["File", "View"],
+      body: () => (P.servers || []).map((s) => `
+        <div class="srv"><div class="h"><b>${esc(s.name)}</b><span>${esc(s.cpu || "storage")}${s.cores ? ` · ${s.cores} cores` : ""}</span></div>
+          ${s.memGiB ? `<div class="meter"><span>mem</span><span style="color:#c9b393">${s.memGiB} GB</span><span></span></div>` : ""}
+          ${s.diskGiB ? meter("disk", s.diskUsedGiB || 0, s.diskGiB, `${gb(s.diskUsedGiB || 0)} / ${gb(s.diskGiB)}`) : ""}
+        </div>`).join(""),
+      status: () => [`${(P.servers || []).length} machines`, ""],
+    },
+  };
+  if (!P.servers || !P.servers.length) delete APPS.monitor;
+
+  /* ---------- Desktop chrome ---------- */
+  const icons = $("#icons");
+  icons.innerHTML = Object.entries(APPS).map(([id, a]) => `<button class="icon" data-open="${id}"><span class="art">${svg(a.icon)}</span><span>${a.title}</span></button>`).join("");
+  $("#note").innerHTML = `<div class="t">Note to self</div><h2>${esc(P.pitch)}</h2><button class="pbtn dark" data-open="contact">${svg("mail").replace('class="px"', 'class="px" style="width:18px;height:18px"')} Get in touch</button>`;
+  $("#wm").innerHTML = `<b>${OS}</b>${esc(P.name)}'s workstation`;
+  $("#startIcon").innerHTML = svg("loaf");
+  $("#smSide").innerHTML = `Crumb<span>OS</span>`;
+  $("#smList").innerHTML = Object.entries(APPS).map(([id, a]) => `<li><button role="menuitem" data-open="${id}">${svg(a.icon)}${a.title}</button></li>`).join("") +
+    `<li><hr></li>` +
+    P.contact.filter((c) => c[2]).map(([l, , h]) => `<li><a role="menuitem" href="${esc(h)}" ${/^https?:/.test(h) ? 'target="_blank" rel="noopener"' : ""}><span style="width:26px;text-align:center">↗</span>${esc(l)}</a></li>`).join("") +
+    `<li><hr></li><li><button role="menuitem" data-closeall>Tidy desktop</button></li>`;
+  $("#sbName").textContent = OS;
+
+  /* ---------- Window manager ---------- */
+  const desk = $("#desk"), tasks = $("#tasks");
+  const wins = {}; let z = 10;
+  const deskRect = () => desk.getBoundingClientRect();
+
+  function focus(id) {
+    Object.values(wins).forEach((w) => w.el.classList.remove("active"));
+    const w = wins[id]; if (!w) return;
+    w.el.classList.remove("min"); w.el.classList.add("active"); w.el.style.zIndex = ++z;
+    renderTasks();
+  }
+  function open(id) {
+    closeMenu();
+    if (wins[id]) return focus(id);
+    const a = APPS[id]; if (!a) return;
+    const el = document.createElement("section");
+    el.className = "win"; el.setAttribute("aria-label", a.title);
+    const r = deskRect();
+    const w = Math.min(a.w, r.width - 30), h = Math.min(a.h, r.height - 30);
+    const n = Object.keys(wins).length;
+    let x = a.x, y = a.y;
+    if (x + w > r.width - 10) x = Math.max(10, r.width - w - 20);
+    if (y + h > r.height - 10) y = Math.max(10, r.height - h - 20);
+    Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+    const [s1, s2] = a.status();
+    el.innerHTML = `
+      <header class="tb"><button class="back" data-close aria-label="Back to home">‹ Home</button><span class="ti">${svg(a.icon)}</span><h2>${a.title}<span class="fn"> — ${esc(a.file)}</span></h2>
+        <span class="ctl"><button class="mn" data-min aria-label="Minimise">_</button><button class="mx" data-max aria-label="Maximise">□</button><button class="x" data-close aria-label="Close">×</button></span></header>
+      <div class="menu">${a.menu.map((m) => `<span>${m}</span>`).join("")}<span class="path">${esc(a.file)}</span></div>
+      <div class="body">${a.body()}</div>
+      <div class="status"><span>${esc(s1)}</span><span>${esc(s2)}</span></div>`;
+    desk.appendChild(el);
+    wins[id] = { el, a };
+    el.addEventListener("pointerdown", () => focus(id));
+    $("[data-close]", el).onclick = () => close(id);
+    $(".x", el).onclick = () => close(id);
+    $("[data-min]", el).onclick = (e) => { e.stopPropagation(); el.classList.add("min"); el.classList.remove("active"); renderTasks(); };
+    $("[data-max]", el).onclick = () => el.classList.toggle("max");
+    $(".tb", el).addEventListener("dblclick", (e) => { if (!e.target.closest("button")) el.classList.toggle("max"); });
+    drag(el, $(".tb", el));
+    focus(id);
+    if (phone.matches) $(".body", el).focus?.();
+  }
+  function close(id) {
+    const w = wins[id]; if (!w) return;
+    w.el.remove(); delete wins[id];
+    const rest = Object.keys(wins);
+    if (rest.length) focus(rest.reduce((a, b) => (+wins[a].el.style.zIndex > +wins[b].el.style.zIndex ? a : b))); else renderTasks();
+  }
+  function renderTasks() {
+    tasks.innerHTML = Object.entries(wins).map(([id, w]) => `<button class="task ${w.el.classList.contains("active") && !w.el.classList.contains("min") ? "on" : ""}" data-task="${id}">${svg(w.a.icon)}<span>${w.a.title}</span></button>`).join("");
+  }
+  tasks.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-task]"); if (!b) return;
+    const w = wins[b.dataset.task];
+    if (w.el.classList.contains("active") && !w.el.classList.contains("min")) { w.el.classList.add("min"); w.el.classList.remove("active"); renderTasks(); }
+    else focus(b.dataset.task);
+  });
+  function drag(el, handle) {
+    let sx, sy, ox, oy, on = false;
+    handle.addEventListener("pointerdown", (e) => {
+      if (phone.matches || e.button !== 0 || e.target.closest("button") || el.classList.contains("max")) return;
+      on = true; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+      handle.setPointerCapture(e.pointerId); handle.style.cursor = "grabbing";
+    });
+    handle.addEventListener("pointermove", (e) => {
+      if (!on) return;
+      const r = deskRect();
+      const x = Math.min(Math.max(ox + e.clientX - sx, 60 - el.offsetWidth), r.width - 60);
+      const y = Math.min(Math.max(oy + e.clientY - sy, 0), r.height - 34);
+      el.style.left = x + "px"; el.style.top = y + "px";
+    });
+    const end = () => { on = false; handle.style.cursor = ""; };
+    handle.addEventListener("pointerup", end); handle.addEventListener("pointercancel", end);
+  }
+
+  /* ---------- Start menu ---------- */
+  const sm = $("#startmenu"), sb = $("#startBtn");
+  function closeMenu() { sm.classList.remove("open"); sb.setAttribute("aria-expanded", "false"); }
+  sb.onclick = (e) => { e.stopPropagation(); const o = !sm.classList.contains("open"); sm.classList.toggle("open", o); sb.setAttribute("aria-expanded", o); if (o) $("button, a", sm).focus(); };
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (o) { open(o.dataset.open); return; }
+    if (e.target.closest("[data-closeall]")) { Object.keys(wins).forEach(close); closeMenu(); return; }
+    const c = e.target.closest("[data-copy]"); if (c) copy(c.dataset.copy);
+    if (!e.target.closest("#startmenu")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (sm.classList.contains("open")) closeMenu();
+      else { const top = Object.keys(wins).find((k) => wins[k].el.classList.contains("active")); if (top) close(top); }
+    }
+  });
+
+  /* ---------- Toast / copy ---------- */
+  const toast = $("#toast"); let tt;
+  function say(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 1700); }
+  function copy(v) { (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => say(`Copied: ${v}`), () => say(v)); }
+
+  /* ---------- Clock ---------- */
+  function tick() {
+    const d = new Date();
+    const t = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    $("#clock").textContent = t; $("#sbClock").textContent = t; $("#homeClock").textContent = t;
+    $("#homeDate").textContent = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+  }
+  tick(); setInterval(tick, 10000);
+
+  /* ---------- Boot ---------- */
+  const q = new URLSearchParams(location.search);
+  if (!q.has("home")) open("about");
+  if (q.get("open")) q.get("open").split(",").forEach(open);
+})();
+</script>
+</body>
+</html>
