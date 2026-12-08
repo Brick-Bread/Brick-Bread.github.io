@@ -85,6 +85,9 @@ window.PORTFOLIO = {
     { name: "storage", diskGiB: 16000, diskUsedGiB: 4000 },
   ],
 
+  // Shown above the contact list and at the end of the welcome message.
+  pitch: "Have a project? Hit me up!",
+
   contact: [
     ["email", "brick_bbread@proton.me", "mailto:brick_bbread@proton.me"],
     ["github", "github.com/Brick-Bread", "https://github.com/Brick-Bread"],

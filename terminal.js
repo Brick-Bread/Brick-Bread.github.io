@@ -142,7 +142,10 @@ function banner() {
   }
   const hint = wrap("Welcome to my portfolio. Type help to see what you can run, or click a tab above.")
     .map((l) => l.replace(/\bhelp\b/, cmd("help")));
-  return [...lines, "", ...hint];
+  const pitch = D.pitch
+    ? wrap(D.pitch + " Type contact to reach me.").map((l) => l.replace(/\bcontact\b/, cmd("contact")))
+    : [];
+  return [...lines, "", ...hint, ...pitch];
 }
 
 const about = () => D.about.flatMap((p, i) => (i ? [""] : []).concat(wrap(p)));
@@ -180,7 +183,8 @@ function experience() {
 
 const contact = () => {
   const width = Math.max(...D.contact.map(([k]) => k.length)) + 2;
-  return D.contact.map(([k, text, href]) => c.mauve(k) + " ".repeat(width - k.length) + url(href, text));
+  const list = D.contact.map(([k, text, href]) => c.mauve(k) + " ".repeat(width - k.length) + url(href, text));
+  return D.pitch ? [c.bold(c.green(D.pitch)), "", ...list] : list;
 };
 
 /* ---------- settings (theme, cursor, font size) ---------- */
