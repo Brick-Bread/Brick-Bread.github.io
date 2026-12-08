@@ -7,9 +7,10 @@ window.PORTFOLIO = {
   // Shown next to the ASCII banner, neofetch style.
   info: [
     ["Role", "Co-owner & Lead Developer, UnstableMC"],
+    ["Work", "Sales Representative, Sylant"],
     ["Stack", "Java, Python, Skript"],
     ["Host", "Debian 13 · 16 cores · 62 GB RAM · Docker"],
-    ["Status", "Building UnstableMC"],
+    ["Status", "Building UnstableMC, selling Sylant hosting"],
   ],
 
   // One string per paragraph.
@@ -17,6 +18,7 @@ window.PORTFOLIO = {
     "Hi, I'm brick_bread. I build and run Minecraft servers: the plugins players use, and the machines underneath them.",
     "I'm co-owner and lead developer of UnstableMC, a network open to Java, Bedrock and console players. I write its custom plugins and look after the server it runs on.",
     "It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that's what pulled me into Minecraft development.",
+    "Since December 2026 I've also worked in sales at Sylant, a Minecraft and VPS hosting company, helping server owners find hosting that fits what they're building.",
   ],
 
   // Optional per project: when, address (plain text), links ([label, url] pairs).
@@ -45,6 +47,15 @@ window.PORTFOLIO = {
   ],
 
   experience: [
+    {
+      when: "Dec 2026 – present",
+      title: "Sales Representative",
+      place: "Sylant",
+      points: [
+        "Help server owners choose the right Minecraft or VPS plan for what they're running.",
+        "Bring hands-on experience from running UnstableMC to conversations about hardware, performance and setup.",
+      ],
+    },
     {
       when: "Sep 2026 – present",
       title: "Co-owner & Lead Developer",
