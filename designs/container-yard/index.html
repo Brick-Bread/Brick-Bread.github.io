@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#e4dfd4" />
+  <title>brick_bread — Container Yard</title>
+  <meta name="description" content="brick_bread: Minecraft server developer. Co-owner and lead developer of UnstableMC." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 6 4%22%3E%3Crect width=%226%22 height=%224%22 fill=%22%23c4541f%22/%3E%3Cpath d=%22M1 0v4M2 0v4M3 0v4M4 0v4M5 0v4%22 stroke=%22%238c3517%22 stroke-width=%22.3%22/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var h = document.documentElement, m = "system";
+      try { m = localStorage.getItem("cy-motion") || "system"; } catch (e) {}
+      h.dataset.motion = m;
+      h.classList.add("js");
+      if (m === "off" || (m === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches)) h.classList.add("still");
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-Dnd1RANZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-VmKiFoaQ.css">
+</head>
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="top__mark" href="#main">brick_bread</a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#manifest">Manifest</a><a href="#office">Office</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="top__ctl">
+      <div class="seg" role="group" aria-label="3D yard" data-ctl="three">
+        <span class="seg__k" aria-hidden="true">3D</span>
+        <button type="button" data-v="on" aria-pressed="false">On</button>
+        <button type="button" data-v="off" aria-pressed="false">Off</button>
+      </div>
+      <div class="seg" role="group" aria-label="Motion" data-ctl="motion">
+        <span class="seg__k" aria-hidden="true">Motion</span>
+        <button type="button" data-v="system" aria-pressed="true">System</button>
+        <button type="button" data-v="on" aria-pressed="false">On</button>
+        <button type="button" data-v="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="yard" id="yard" aria-hidden="true">
+      <div class="yard__stage" id="stage"></div>
+      <div class="ends" id="ends">
+    <button type="button" tabindex="-1" class="end" data-for="about" data-color="navy" aria-controls="about" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>About</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">About</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000001 9</span></span>
+      <span class="sr-only">Open container: About</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="p-unstablemc" data-color="orange" aria-controls="p-unstablemc" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>UnstableMC</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">UnstableMC</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000002 4</span></span>
+      <span class="sr-only">Open container: UnstableMC</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="p-bricksmp" data-color="rust" aria-controls="p-bricksmp" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>brickSMP</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">brickSMP</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000003 0</span></span>
+      <span class="sr-only">Open container: brickSMP</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="x-sylant" data-color="navy" aria-controls="x-sylant" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>Sylant</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">Sylant</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000004 5</span></span>
+      <span class="sr-only">Open container: Sylant, Sales Representative</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="x-unstablemc" data-color="navy" aria-controls="x-unstablemc" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>UnstableMC</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">UnstableMC</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000005 0</span></span>
+      <span class="sr-only">Open container: UnstableMC, Co-owner &amp; Lead Developer</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="x-bricksmp" data-color="navy" aria-controls="x-bricksmp" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>brickSMP</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">brickSMP</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000006 6</span></span>
+      <span class="sr-only">Open container: brickSMP, Owner</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="s-languages" data-color="navy" aria-controls="s-languages" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>Languages</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">Languages</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000007 1</span></span>
+      <span class="sr-only">Open container: Languages, Skills</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="s-minecraft" data-color="orange" aria-controls="s-minecraft" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>Minecraft</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">Minecraft</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000008 7</span></span>
+      <span class="sr-only">Open container: Minecraft, Skills</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="s-infra" data-color="rust" aria-controls="s-infra" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>Infra</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">Infra</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000009 2</span></span>
+      <span class="sr-only">Open container: Infra, Skills</span>
+    </button>
+    <button type="button" tabindex="-1" class="end" data-for="s-web" data-color="navy" aria-controls="s-web" aria-expanded="false">
+      <span class="end__in" aria-hidden="true"><span>Web</span></span>
+      <span class="end__door end__door--l" aria-hidden="true"><span class="end__label">Web</span></span>
+      <span class="end__door end__door--r" aria-hidden="true"><span class="end__code">BRKU<br>000010 6</span></span>
+      <span class="sr-only">Open container: Web, Skills</span>
+    </button></div>
+      <p class="yard__hint" id="hint">Pick a container to open its doors.</p>
+    </div>
+
+    <main id="main" tabindex="-1" class="sheet">
+      <section class="intro" aria-labelledby="name">
+        <p class="kicker">Yard play.unstablemc.gg</p>
+        <h1 id="name" class="name" aria-label="brick_bread"><span class="l" aria-hidden="true" style="--i:0">b</span><span class="l" aria-hidden="true" style="--i:1">r</span><span class="l" aria-hidden="true" style="--i:2">i</span><span class="l" aria-hidden="true" style="--i:3">c</span><span class="l" aria-hidden="true" style="--i:4">k</span><span class="l" aria-hidden="true" style="--i:5">_</span><span class="l" aria-hidden="true" style="--i:6">b</span><span class="l" aria-hidden="true" style="--i:7">r</span><span class="l" aria-hidden="true" style="--i:8">e</span><span class="l" aria-hidden="true" style="--i:9">a</span><span class="l" aria-hidden="true" style="--i:10">d</span></h1>
+        <p class="lead">Hi, I'm brick_bread. I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
+        <dl class="facts"><div><dt>Role</dt><dd>Co-owner &amp; Lead Developer, UnstableMC</dd></div><div><dt>Work</dt><dd>Sales Representative, Sylant</dd></div><div><dt>Stack</dt><dd>Java, Python, Skript</dd></div><div><dt>Host</dt><dd>Debian 13 · 16 cores · 62 GB RAM · Docker</dd></div><div><dt>Status</dt><dd>Building UnstableMC, selling Sylant hosting</dd></div></dl>
+      </section>
+
+      <section id="manifest" class="manifest" aria-labelledby="manifest-h">
+        <header class="sec-h">
+          <h2 id="manifest-h">Manifest</h2>
+          <p>Every server on UnstableMC runs in its own container. So does this page: one thing per box.</p>
+        </header>
+        <div class="boxes">
+    <details class="box" id="about" name="yard" data-color="navy" data-code="BRKU 000001 9"
+      data-label="About" data-sub="" data-marks="[&quot;OWNER brick_bread&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000001</b> <i>9</i></span>
+        <span class="box__label">About</span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body"><p>I'm co-owner and lead developer of UnstableMC, a network open to Java, Bedrock and console players. I write its custom plugins and look after the server it runs on.</p><p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that's what pulled me into Minecraft development.</p><p>Since December 2026 I've also worked in sales at Sylant, a Minecraft and VPS hosting company, helping server owners find hosting that fits what they're building.</p></div>
+    </details>
+    <details class="box" id="p-unstablemc" name="yard" data-color="orange" data-code="BRKU 000002 4"
+      data-label="UnstableMC" data-sub="" data-marks="[&quot;:25565 JAVA&quot;,&quot;:19132 BEDROCK&quot;,&quot;IMG paper / velocity&quot;]" data-live-box>
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000002</b> <i>4</i></span>
+        <span class="box__label">UnstableMC</span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body">
+      <p class="when">2026 – present</p>
+      <p>A Minecraft network for Java, Bedrock and console players. I'm co-owner and lead developer: I write its custom plugins and run the infrastructure. It's self-hosted, with every game server in its own Docker container, managed through a panel.</p>
+      <div class="gate">
+        <span class="gate__k">Address</span>
+        <code class="gate__addr">play.unstablemc.gg</code>
+        <button type="button" class="gate__copy" data-copy="play.unstablemc.gg">Copy</button>
+        <a class="gate__link" href="https://discord.gg/joinunstable" rel="noopener">Join the UnstableMC Discord</a>
+        <span class="gate__live" data-live hidden></span>
+      </div>
+      <ul class="tags"><li>Java</li><li>Skript</li><li>Docker</li><li>Linux</li></ul></div>
+    </details>
+    <details class="box" id="p-bricksmp" name="yard" data-color="rust" data-code="BRKU 000003 0"
+      data-label="brickSMP" data-sub="" data-marks="[&quot;2024 – 2026&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000003</b> <i>0</i></span>
+        <span class="box__label">brickSMP</span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body">
+      <p class="when">2024 – 2026</p>
+      <p>My first server, started after a server I used to play on shut down. It's what got me into Minecraft development.</p>
+      
+      <ul class="tags"><li>Minecraft</li><li>Server ops</li></ul></div>
+    </details>
+    <details class="box" id="x-sylant" name="yard" data-color="navy" data-code="BRKU 000004 5"
+      data-label="Sylant" data-sub="Sales Representative" data-marks="[&quot;Sales Representative&quot;,&quot;Dec 2026 – present&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000004</b> <i>5</i></span>
+        <span class="box__label">Sylant <small>Sales Representative</small></span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body">
+      <p class="when">Dec 2026 – present</p>
+      <h3 class="role">Sales Representative <span>at Sylant</span></h3>
+      <ul class="points"><li>Help server owners choose the right Minecraft or VPS plan for what they're running.</li><li>Bring hands-on experience from running UnstableMC to conversations about hardware, performance and setup.</li></ul></div>
+    </details>
+    <details class="box" id="x-unstablemc" name="yard" data-color="navy" data-code="BRKU 000005 0"
+      data-label="UnstableMC" data-sub="Co-owner &amp; Lead Developer" data-marks="[&quot;Co-owner &amp; Lead Developer&quot;,&quot;Sep 2026 – present&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000005</b> <i>0</i></span>
+        <span class="box__label">UnstableMC <small>Co-owner &amp; Lead Developer</small></span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body">
+      <p class="when">Sep 2026 – present</p>
+      <h3 class="role">Co-owner &amp; Lead Developer <span>at UnstableMC</span></h3>
+      <ul class="points"><li>Write the network's custom plugins.</li><li>Run the self-hosted infrastructure it lives on.</li></ul></div>
+    </details>
+    <details class="box" id="x-bricksmp" name="yard" data-color="navy" data-code="BRKU 000006 6"
+      data-label="brickSMP" data-sub="Owner" data-marks="[&quot;Owner&quot;,&quot;2024 – 2026&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000006</b> <i>6</i></span>
+        <span class="box__label">brickSMP <small>Owner</small></span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body">
+      <p class="when">2024 – 2026</p>
+      <h3 class="role">Owner <span>at brickSMP</span></h3>
+      <ul class="points"><li>Built and ran my first server; where I learned Minecraft development.</li></ul></div>
+    </details>
+    <details class="box" id="s-languages" name="yard" data-color="navy" data-code="BRKU 000007 1"
+      data-label="Languages" data-sub="Skills" data-marks="[&quot;Java&quot;,&quot;Python&quot;,&quot;Skript&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000007</b> <i>1</i></span>
+        <span class="box__label">Languages <small>Skills</small></span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body"><ul class="cargo"><li>Java</li><li>Python</li><li>Skript</li><li>JavaScript</li><li>TypeScript</li></ul></div>
+    </details>
+    <details class="box" id="s-minecraft" name="yard" data-color="orange" data-code="BRKU 000008 7"
+      data-label="Minecraft" data-sub="Skills" data-marks="[&quot;Paper&quot;,&quot;Folia&quot;,&quot;Velocity&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000008</b> <i>7</i></span>
+        <span class="box__label">Minecraft <small>Skills</small></span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body"><ul class="cargo"><li>Paper</li><li>Folia</li><li>Velocity</li><li>Minestom</li><li>Bedrock</li></ul></div>
+    </details>
+    <details class="box" id="s-infra" name="yard" data-color="rust" data-code="BRKU 000009 2"
+      data-label="Infra" data-sub="Skills" data-marks="[&quot;Linux&quot;,&quot;Docker&quot;,&quot;nginx&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000009</b> <i>2</i></span>
+        <span class="box__label">Infra <small>Skills</small></span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body"><ul class="cargo"><li>Linux</li><li>Docker</li><li>nginx</li><li>Tailscale</li><li>MariaDB</li></ul></div>
+    </details>
+    <details class="box" id="s-web" name="yard" data-color="navy" data-code="BRKU 000010 6"
+      data-label="Web" data-sub="Skills" data-marks="[&quot;HTML&quot;,&quot;CSS&quot;,&quot;Astro&quot;]">
+      <summary>
+        <span class="box__code" aria-hidden="true">BRKU <b>000010</b> <i>6</i></span>
+        <span class="box__label">Web <small>Skills</small></span>
+        <span class="box__type" aria-hidden="true">22G1</span>
+      </summary>
+      <div class="box__body"><ul class="cargo"><li>HTML</li><li>CSS</li><li>Astro</li></ul></div>
+    </details></div>
+      </section>
+
+      <section id="office" class="office" aria-labelledby="office-h">
+        <header class="sec-h"><h2 id="office-h">Yard office</h2><p>The hardware under the yard.</p></header>
+        <table class="machines">
+          <thead><tr><th scope="col">Box</th><th scope="col">CPU</th><th scope="col">Memory</th><th scope="col">Disk</th></tr></thead>
+          <tbody>
+    <tr><th scope="row">game</th><td>AMD Ryzen 9 9950X<br><span>16 cores</span></td><td>62.8 GiB</td><td>197 GiB <span>of 393 GiB</span></td></tr>
+    <tr><th scope="row">build</th><td>Intel Xeon E5-1620 v2<br><span>8 cores</span></td><td>31.3 GiB</td><td>54 GiB <span>of 109 GiB</span></td></tr>
+    <tr><th scope="row">storage</th><td>—</td><td>—</td><td>4 TB <span>of 16 TB</span></td></tr></tbody>
+        </table>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h" class="sr-only">Contact</h2>
+        <p class="pitch"><a href="mailto:brick_bbread@proton.me">Have a project? Hit me up!</a></p>
+        <ul class="contacts"><li><span>Email</span><a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a></li><li><span>Github</span><a href="https://github.com/Brick-Bread" rel="noopener">github.com/Brick-Bread</a></li><li><span>Discord</span><b>brick_bread</b></li></ul>
+      </section>
+
+      <footer class="foot">
+        <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
