@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>brick_bread — Holo Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #f6f1ff;
+    --dim: #c3b8e6;
+    --night: #120a2e;
+    --gold-1: #ffe9a8; --gold-2: #e7b74a; --gold-3: #9a6a1c;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "DM Sans", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); font: 16px/1.6 var(--body);
+    background: var(--night);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  /* rich layered background */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background:
+      radial-gradient(900px 600px at 12% 8%, rgba(255, 79, 163, .55), transparent 60%),
+      radial-gradient(800px 600px at 92% 18%, rgba(56, 214, 255, .45), transparent 60%),
+      radial-gradient(900px 700px at 70% 95%, rgba(255, 196, 61, .35), transparent 60%),
+      radial-gradient(700px 600px at 5% 85%, rgba(122, 92, 255, .6), transparent 60%),
+      linear-gradient(160deg, #1b0c45, #0d0726 60%, #170a35);
+  }
+  .bg::before { /* diamond lattice */
+    content: ""; position: absolute; inset: -50%;
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(-45deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+  .bg::after { /* sparkles */
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 20px 30px, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 140px 90px, rgba(255,255,255,.8), transparent),
+      radial-gradient(1.8px 1.8px at 260px 200px, #fff7c2, transparent),
+      radial-gradient(1.1px 1.1px at 80px 240px, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.4px 1.4px at 300px 40px, #c9f4ff, transparent);
+    background-size: 340px 280px;
+    opacity: .7;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { to { opacity: .25; } }
+
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 800 20px var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .logo i { width: 26px; height: 34px; border-radius: 5px; background: linear-gradient(135deg, #ff4fa3, #ffc43d 50%, #38d6ff); box-shadow: 0 0 0 2px rgba(255,255,255,.85) inset, 0 4px 14px rgba(255,79,163,.5); transform: rotate(-8deg); }
+  header.top nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  header.top nav a { text-decoration: none; font: 500 14px var(--body); padding: 7px 13px; border-radius: 999px; color: var(--dim); }
+  header.top nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding: 40px 0 90px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #ffe08a; }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+  .hero h1 {
+    font: 800 clamp(54px, 8.4vw, 112px)/.9 var(--display); letter-spacing: -.045em; margin: 18px 0 22px;
+    background: linear-gradient(100deg, #fff 10%, #ffd1ea 35%, #c6f3ff 60%, #fff3c4 85%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    word-break: break-word;
+  }
+  .intro p { margin: 0 0 14px; color: var(--dim); max-width: 34em; }
+  .intro p.lead { font-size: 20px; line-height: 1.5; color: var(--ink); }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 14px;
+    font: 700 17px var(--display); text-decoration: none; color: #1a0b3b;
+    padding: 14px 24px; border-radius: 14px;
+    background: linear-gradient(110deg, #ffe9a8, #ffc43d 30%, #ff8fc8 60%, #8fe8ff);
+    background-size: 200% 100%;
+    box-shadow: 0 10px 30px -8px rgba(255, 140, 200, .7), inset 0 0 0 2px rgba(255,255,255,.6);
+    transition: background-position .5s, transform .2s;
+  }
+  .cta:hover { background-position: 100% 0; transform: translateY(-2px); }
+  .hint { margin-top: 18px; font: 500 12.5px var(--mono); color: rgba(195,184,230,.7); letter-spacing: .04em; }
+
+  /* ---------- the big card ---------- */
+  .stage { perspective: 1200px; display: grid; place-items: center; }
+  .tcg {
+    --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --hyp: 0;
+    position: relative; width: min(370px, 100%); aspect-ratio: 63 / 88;
+    border-radius: 22px; padding: 12px;
+    background: linear-gradient(145deg, var(--gold-1), var(--gold-2) 30%, var(--gold-3) 55%, var(--gold-2) 75%, var(--gold-1));
+    box-shadow: 0 40px 80px -24px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.3) inset, 0 0 60px -10px rgba(255,120,200,.45);
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
+    will-change: transform;
+    touch-action: pan-y;
+  }
+  .tcg.active { transition: transform .08s linear; }
+  .tcg .face {
+    position: relative; height: 100%; border-radius: 12px; overflow: hidden;
+    background: linear-gradient(170deg, #2a1663, #1a0e44 55%, #26104f);
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: 0;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.4);
+  }
+  .tcg .bar { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px 8px; gap: 10px; }
+  .tcg .bar b { font: 800 26px/1 var(--display); letter-spacing: -.02em; }
+  .tcg .bar span { font: 500 10.5px var(--mono); color: #ffe08a; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .tcg .art {
+    margin: 0 12px; aspect-ratio: 16 / 10.5; border-radius: 6px; overflow: hidden; position: relative;
+    box-shadow: 0 0 0 2px var(--gold-2), 0 0 0 4px rgba(0,0,0,.35);
+    background: radial-gradient(circle at 50% 60%, #ffcf7a, #ff6aa8 45%, #5b2bd1 90%);
+  }
+  .tcg .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tcg .typeline { margin: 10px 12px 0; padding: 4px 10px; border-radius: 4px; background: linear-gradient(90deg, rgba(255,233,168,.22), rgba(255,233,168,.06)); font: 500 11.5px var(--mono); color: #ffe9a8; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tcg .stats { padding: 8px 14px 0; display: grid; gap: 0; align-content: start; overflow: hidden; }
+  .tcg .stats div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12.5px; line-height: 1.35; }
+  .tcg .stats dt { font: 500 10px/1.8 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #ff9fd0; }
+  .tcg .stats dd { margin: 0; color: #efe8ff; }
+  .tcg .foot { display: flex; justify-content: space-between; padding: 8px 14px 10px; font: 500 10px var(--mono); color: rgba(255,233,168,.75); letter-spacing: .1em; }
+  /* holo layers */
+  .holo, .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  .holo {
+    background:
+      repeating-linear-gradient(115deg, #ff4fa3 0%, #ffc43d 8%, #7bff8e 16%, #38d6ff 24%, #a86bff 32%, #ff4fa3 40%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.0) 0 6px, rgba(255,255,255,.35) 7px 8px);
+    background-size: 300% 300%, 100% 100%;
+    background-position: var(--mx) var(--my), 0 0;
+    mix-blend-mode: color-dodge;
+    opacity: calc(.18 + var(--hyp) * .32);
+    filter: saturate(1.2) brightness(.9);
+    transition: opacity .3s;
+  }
+  .glare {
+    background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.55), rgba(255,255,255,.08) 30%, transparent 55%);
+    mix-blend-mode: overlay;
+    opacity: calc(.4 + var(--hyp) * .6);
+  }
+  .tcg .frame-holo { border-radius: 22px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 30px 0 80px; scroll-margin-top: 10px; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+  .sec-head h2 { margin: 0; font: 800 clamp(36px, 5vw, 56px)/1 var(--display); letter-spacing: -.035em; }
+  .sec-head p { margin: 0; color: var(--dim); font-size: 15px; max-width: 30em; }
+  .kicker { display: block; font: 500 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #8fe8ff; margin-bottom: 10px; }
+
+  /* binder */
+  .binder {
+    position: relative; padding: 34px 34px 34px 64px; border-radius: 26px;
+    background:
+      radial-gradient(circle at 0 0, rgba(255,255,255,.07), transparent 40%),
+      linear-gradient(160deg, #241449, #170d34);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .binder::before { /* rings */
+    content: ""; position: absolute; left: 20px; top: 40px; bottom: 40px; width: 18px;
+    background: radial-gradient(circle at 9px 9px, #e9e2ff 5px, #8c7fbf 6.5px, rgba(0,0,0,.4) 8px, transparent 9px) 0 0 / 18px 120px repeat-y;
+  }
+  .pockets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .pocket { padding: 10px; border-radius: 16px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 18px 30px -20px rgba(255,255,255,.12); }
+
+  .mini { perspective: 1000px; cursor: pointer; border-radius: 14px; outline: none; height: 100%; }
+  .pocket.empty { display: grid; place-items: center; min-height: 200px; color: rgba(195,184,230,.35); font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; background: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 10px, transparent 10px 20px); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.08); }
+  .mini:focus-visible { box-shadow: 0 0 0 3px #8fe8ff; }
+  .mini .inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.3,.4,1); min-height: 100%; }
+  .mini.flipped .inner { transform: rotateY(180deg); }
+  .mini .side {
+    grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 14px; padding: 8px; position: relative; overflow: hidden;
+    background: linear-gradient(145deg, var(--c1), var(--c2) 45%, var(--c3));
+    box-shadow: 0 16px 30px -16px rgba(0,0,0,.8);
+    min-height: 390px;
+  }
+  .mini .back { transform: rotateY(180deg); }
+  .mini .in {
+    height: 100%; border-radius: 9px; display: flex; flex-direction: column;
+    background: linear-gradient(175deg, rgba(20,10,50,.94), rgba(30,14,70,.96));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+  }
+  .mini .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 11px 12px 8px; }
+  .mini .hd b { font: 800 21px/1.05 var(--display); letter-spacing: -.02em; }
+  .mini .hd span { font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c1); white-space: nowrap; }
+  .mini .pic { margin: 0 10px; aspect-ratio: 4 / 3; border-radius: 6px; position: relative; overflow: hidden; box-shadow: 0 0 0 2px var(--c2); background: radial-gradient(circle at 50% 55%, var(--c1), var(--c2) 55%, var(--c3)); }
+  .mini .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mini .tl { margin: 9px 10px 0; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,.07); font: 500 11px var(--mono); color: var(--c1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini .sub { padding: 10px 12px 0; font-size: 13.5px; color: #e4dcff; line-height: 1.45; }
+  .mini .sub em { color: var(--c1); font-style: normal; font-weight: 700; }
+  .mini .ft { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font: 500 10px var(--mono); color: rgba(255,255,255,.5); letter-spacing: .1em; }
+  .mini .ft .flip-hint { color: var(--c1); }
+  .mini .rare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: .22;
+    background: repeating-linear-gradient(115deg, #ff4fa3 0%, #ffc43d 8%, #7bff8e 16%, #38d6ff 24%, #a86bff 32%, #ff4fa3 40%);
+    background-size: 300% 300%; animation: sheen 7s linear infinite; }
+  @keyframes sheen { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+  .mini:hover .side { box-shadow: 0 22px 40px -16px rgba(0,0,0,.9), 0 0 30px -8px var(--c2); }
+
+  .back .body { padding: 4px 13px 0; font-size: 13.5px; line-height: 1.5; color: #ece6ff; }
+  .back .body p { margin: 0 0 10px; }
+  .back .body ul { margin: 0 0 10px; padding: 0; list-style: none; }
+  .back .body li { position: relative; padding-left: 18px; margin-bottom: 6px; }
+  .back .body li::before { content: "◆"; position: absolute; left: 0; top: 0; color: var(--c1); font-size: 10px; line-height: 2; }
+  .elements { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 13px; }
+  .elements span { font: 500 11px var(--mono); padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.09); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .back .addr { margin: 10px 13px 0; padding: 7px 10px; border-radius: 7px; background: rgba(0,0,0,.3); font: 500 12px var(--mono); color: var(--c1); word-break: break-all; }
+  .back .lnk { display: flex; gap: 10px; flex-wrap: wrap; padding: 10px 13px 0; }
+  .back .lnk a { font: 700 13px var(--display); color: #1a0b3b; background: var(--c1); padding: 5px 11px; border-radius: 8px; text-decoration: none; }
+
+  /* abilities */
+  .abilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .ability {
+    position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start;
+    padding: 22px; border-radius: 20px;
+    background: linear-gradient(150deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 20px 40px -24px rgba(0,0,0,.8);
+    overflow: hidden;
+  }
+  .ability::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, var(--c), transparent 65%); opacity: .35; }
+  .orb { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--c) 40%, color-mix(in srgb, var(--c) 50%, #000) 100%);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.25), 0 0 24px -2px var(--c); }
+  .orb svg { width: 30px; height: 30px; }
+  .ability h3 { margin: 2px 0 2px; font: 800 26px/1.1 var(--display); letter-spacing: -.02em; text-transform: capitalize; }
+  .ability .kind { font: 500 11px var(--mono); color: var(--dim); letter-spacing: .12em; text-transform: uppercase; }
+  .moves { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; position: relative; z-index: 1; }
+  .moves span { font: 500 14px var(--body); padding: 6px 12px; border-radius: 10px; background: rgba(10,5,30,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+
+  /* trade / contact */
+  .trade {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
+    padding: 44px; border-radius: 28px; position: relative; overflow: hidden;
+    background: linear-gradient(120deg, rgba(255,79,163,.35), rgba(122,92,255,.35) 50%, rgba(56,214,255,.3));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 30px 60px -30px rgba(0,0,0,.8);
+  }
+  .trade::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,.04) 22px 44px); pointer-events: none; }
+  .trade h2 { margin: 0 0 12px; font: 800 clamp(40px, 6vw, 72px)/.95 var(--display); letter-spacing: -.04em; position: relative; }
+  .trade p { margin: 0; color: #eee6ff; position: relative; }
+  .offers { display: grid; gap: 12px; position: relative; }
+  .offer { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; text-decoration: none; background: rgba(15,6,40,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); transition: transform .2s, background .2s; min-width: 0; }
+  a.offer:hover { transform: translateX(4px); background: rgba(15,6,40,.75); }
+  .offer .sym { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; font: 800 18px var(--display); color: #1a0b3b; background: linear-gradient(135deg, #ffe9a8, #ff8fc8); }
+  .offer .t { min-width: 0; }
+  .offer .t small { display: block; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .offer .t b { display: block; font: 600 16px var(--body); overflow-wrap: anywhere; }
+  .offer .go { margin-left: auto; color: #ffe08a; font: 700 18px var(--display); }
+
+  footer { padding: 10px 0 50px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 500 12px var(--mono); color: rgba(195,184,230,.6); letter-spacing: .06em; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-bottom: 60px; }
+    .stage { order: -1; }
+    .pockets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trade { grid-template-columns: 1fr; padding: 32px; }
+    .pocket.only-3 { display: none; }
+  }
+  @media (min-width: 981px) { .pocket.only-2 { display: none; } }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    header.top nav { display: none; }
+    .hero { padding-top: 10px; }
+    .tcg { width: min(330px, 100%); padding: 10px; }
+    .tcg .bar b { font-size: 22px; }
+    .tcg .stats div { font-size: 11.5px; grid-template-columns: 52px 1fr; padding: 4px 0; }
+    .intro p.lead { font-size: 18px; }
+    .binder { padding: 20px 14px 20px 40px; border-radius: 20px; }
+    .binder::before { left: 10px; }
+    .pockets { grid-template-columns: 1fr; gap: 16px; }
+    .pocket.empty { display: none; }
+    .mini .side { min-height: 0; }
+    .abilities { grid-template-columns: 1fr; }
+    .ability { grid-template-columns: 48px 1fr; padding: 18px; gap: 14px; }
+    .orb { width: 48px; height: 48px; } .orb svg { width: 24px; height: 24px; }
+    .trade { padding: 24px 18px; border-radius: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bg::after, .mini .rare { animation: none; }
+    .tcg, .mini .inner, .cta, .offer { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap" id="app"></div>
+
+<script src="../../data.js"></script>
+<script>
+(function () {
+  const P = window.PORTFOLIO;
+  const app = document.getElementById("app");
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const k in (attrs || {})) {
+      const v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "style") el.style.cssText = v;
+      else el.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) {
+      if (kid == null || kid === false) continue;
+      el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+  const SVG = (vb, inner, cls) => {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", vb); s.setAttribute("aria-hidden", "true");
+    if (cls) s.setAttribute("class", cls);
+    s.innerHTML = inner; return s;
+  };
+  const isLive = (w) => /present|now|current/i.test(w || "");
+
+  /* ---------- pixel sprites (original, hand-made) ---------- */
+  const sprites = {
+    pick: { pal: { C: "#9be8ff", c: "#4fb8db", b: "#c48a4a", d: "#7a5126" }, rows: [
+      "..cCCCCc....",
+      ".c.....CCc..",
+      "........bCc.",
+      ".......bd.Cc",
+      "......bd..Cc",
+      ".....bd....c",
+      "....bd......",
+      "...bd.......",
+      "..bd........",
+      ".bd.........",
+      "bd..........",
+      "............"] },
+    coin: { pal: { y: "#b77b12", Y: "#ffd34d", o: "#fff3b0" }, rows: [
+      "...yyyyyy...",
+      "..yYYYYYYy..",
+      ".yYYoooYYYy.",
+      "yYYoYYYYYYYy",
+      "yYYoYYYYYYYy",
+      "yYYYoooYYYYy",
+      "yYYYYYYoYYYy",
+      "yYYYYYYoYYYy",
+      ".yYYoooYYYy.",
+      "..yYYYYYYy..",
+      "...yyyyyy...",
+      "............"] },
+    crown: { pal: { y: "#ffcc33", Y: "#b8860b", r: "#ff4f7a", b: "#4fd1ff", w: "#fff7cc" }, rows: [
+      "............",
+      "w....w....w.",
+      "y....y....y.",
+      "yy..yyy..yy.",
+      "yyy.yyy.yyy.",
+      "yyyyyyyyyyy.",
+      "yyrYybYyrYy.",
+      "yyyyyyyyyyy.",
+      "YYYYYYYYYYY.",
+      "............",
+      "............",
+      "............"] },
+    block: { pal: { g: "#62d36b", G: "#3aa64a", d: "#9a6a3a", D: "#6f4824", s: "#7d7d8a" }, rows: [
+      "gggggggggggg",
+      "gGggGgggGggg",
+      "GdgGdgGdGgdG",
+      "ddDddddDdddd",
+      "dddddsdddDdd",
+      "dDdddddddddd",
+      "dddddDddsddd",
+      "ddsddddddddD",
+      "dddDdddDdddd",
+      "dddddddddsdd",
+      "dDddsddddddd",
+      "ddddddDddddd"] },
+    sapling: { pal: { g: "#62d36b", G: "#2f9a45", b: "#9a6a3a", D: "#6f4824", m: "#8a5a2c" }, rows: [
+      "....gg......",
+      "...gGGg.gg..",
+      "..gGgGGgGGg.",
+      "...gGGgGGg..",
+      "....gGGGg...",
+      ".....bb.....",
+      "..gg.bb.....",
+      ".gGGgbb.....",
+      "..gGGbb.....",
+      ".....bb.....",
+      "..mmmmmmmm..",
+      "..DDDDDDDD.."] },
+    star: { pal: { y: "#fff3b0", Y: "#ffc43d" }, rows: [
+      ".....y......",
+      ".....Y......",
+      "....yYy.....",
+      "yYYYYYYYYYy.",
+      ".yYYYYYYYy..",
+      "..yYYYYYy...",
+      "..YYY.YYY...",
+      ".YY.....YY..",
+      "............",
+      "............",
+      "............",
+      "............"] },
+  };
+  // pickaxe is generated: an arched head (ring segment) + a diagonal handle
+  (function () {
+    const N = 12, rows = [];
+    for (let y = 0; y < N; y++) {
+      let r = "";
+      for (let x = 0; x < N; x++) {
+        const dx = x - 1, dy = 11 - y, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx) * 180 / Math.PI;
+        let ch = ".";
+        if (d >= 9.2 && d < 11.2 && a > 8 && a < 82) ch = d < 10.2 ? "c" : "C";
+        if (x + y === 11 && x <= 8) ch = "b";
+        else if (x + y === 12 && x >= 1 && x <= 8 && ch === ".") ch = "d";
+        r += ch;
+      }
+      rows.push(r);
+    }
+    sprites.pick.rows = rows;
+  })();
+  function sprite(name, x, y, px) {
+    const sp = sprites[name]; let out = "";
+    sp.rows.forEach((row, ry) => [...row].forEach((ch, rx) => {
+      const col = sp.pal[ch]; if (!col) return;
+      out += `<rect x="${x + rx * px}" y="${y + ry * px}" width="${px + .3}" height="${px + .3}" fill="${col}"/>`;
+    }));
+    return out;
+  }
+  function rays(cx, cy, n, col) {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const a1 = (i / n) * Math.PI * 2, a2 = a1 + Math.PI / n;
+      s += `<path d="M${cx} ${cy} L${cx + Math.cos(a1) * 400} ${cy + Math.sin(a1) * 400} L${cx + Math.cos(a2) * 400} ${cy + Math.sin(a2) * 400}Z" fill="${col}"/>`;
+    }
+    return s;
+  }
+  function artFor(name) {
+    return SVG("0 0 160 120", `${rays(80, 64, 14, "rgba(255,255,255,.13)")}
+      <ellipse cx="80" cy="104" rx="40" ry="7" fill="rgba(0,0,0,.25)"/>
+      <g shape-rendering="crispEdges">${sprite(name, 44, 26, 6)}</g>`);
+  }
+
+  /* hero art: an isometric brick block with a pickaxe */
+  function heroArt() {
+    const brickRows = (x0, y0, w, h, skew, flip) => {
+      // draw mortar lines across an iso face defined by origin + axes
+      let s = "";
+      const rows = 5;
+      for (let r = 1; r < rows; r++) {
+        const t = r / rows;
+        s += `<path d="M${x0} ${y0 + h * t} l${w} ${skew}" stroke="rgba(60,10,10,.55)" stroke-width="1.6"/>`;
+      }
+      for (let r = 0; r < rows; r++) {
+        const off = r % 2 ? .25 : .5;
+        for (let k = off; k < 1; k += .5) {
+          const x = x0 + w * k, y = y0 + h * r / rows + skew * k;
+          s += `<path d="M${x} ${y} l0 ${h / rows}" stroke="rgba(60,10,10,.55)" stroke-width="1.6"/>`;
+        }
+      }
+      return s;
+    };
+    return SVG("0 0 300 197", `
+      <defs>
+        <radialGradient id="hb" cx="50%" cy="58%" r="70%"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#ff9ac9"/><stop offset=".75" stop-color="#7b4cff"/><stop offset="1" stop-color="#2a1270"/></radialGradient>
+      </defs>
+      <rect width="300" height="197" fill="url(#hb)"/>
+      ${rays(150, 110, 18, "rgba(255,255,255,.12)")}
+      <ellipse cx="150" cy="172" rx="78" ry="12" fill="rgba(30,0,60,.35)"/>
+      <g stroke-linejoin="round">
+        <path d="M150 40 L214 72 L150 104 L86 72Z" fill="#ef7a5c"/>
+        <path d="M86 72 L150 104 L150 170 L86 138Z" fill="#c4442f"/>
+        <path d="M214 72 L150 104 L150 170 L214 138Z" fill="#9b2f22"/>
+        ${brickRows(86, 72, 64, 66, 32)}
+        ${brickRows(150, 104, 64, 66, -32)}
+        <path d="M118 56 L182 88 M182 56 L118 88" stroke="rgba(120,30,20,.35)" stroke-width="1.4"/>
+        <path d="M150 40 L214 72 L150 104 L86 72Z M86 72 L150 104 L150 170 L86 138Z M214 72 L150 104 L150 170 L214 138Z" fill="none" stroke="#3b0d12" stroke-width="2.2"/>
+      </g>
+      <g shape-rendering="crispEdges" transform="translate(196 22)">${sprite("pick", 0, 0, 6)}</g>
+      <g fill="#fff">
+        <path d="M54 46 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z" opacity=".9"/>
+        <path d="M250 140 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" opacity=".8"/>
+        <path d="M70 150 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5z" opacity=".7"/>
+      </g>`);
+  }
+
+  /* ---------- counting cards for collector numbers ---------- */
+  const total = 1 + P.projects.length + P.experience.length + (P.education ? P.education.length : 0);
+  const pad = (n) => String(n).padStart(3, "0");
+  const totalStr = pad(total);
+  let serial = 1;
+
+  /* ---------- header ---------- */
+  const navs = [["collection", "Binder"], ["abilities", "Abilities"], ["trade", "Contact"]];
+  app.append(h("header", { class: "top" },
+    h("a", { class: "logo", href: "#top" }, h("i"), P.name),
+    h("nav", { "aria-label": "Sections" }, navs.map(([id, l]) => h("a", { href: "#" + id }, l)))
+  ));
+
+  /* ---------- hero ---------- */
+  const about = P.about || [];
+  const card = h("div", { class: "tcg", role: "img", "aria-label": `Profile card for ${P.name}` },
+    h("div", { class: "face" },
+      h("div", { class: "bar" }, h("b", null, P.name), h("span", null, "★ holo rare")),
+      h("div", { class: "art" }, heroArt()),
+      h("div", { class: "typeline" }, (P.info[0] || ["", ""])[1]),
+      h("dl", { class: "stats" }, P.info.slice(1).map(([k, v]) => h("div", null, h("dt", null, k), h("dd", null, v)))),
+      h("div", { class: "foot" }, h("span", null, `${pad(serial++)}/${totalStr}`), h("span", null, "series 01"))
+    ),
+    h("div", { class: "holo frame-holo" }),
+    h("div", { class: "glare frame-holo" })
+  );
+  app.append(h("section", { class: "hero", id: "top", style: "padding-top:40px" },
+    h("div", { class: "intro" },
+      h("span", { class: "eyebrow" }, "Series 01 · first edition"),
+      h("h1", null, P.name),
+      about[0] ? h("p", { class: "lead" }, about[0]) : null,
+      about.slice(1).map((p) => h("p", null, p)),
+      h("a", { class: "cta", href: "#trade" }, P.pitch, h("span", { "aria-hidden": "true" }, "→")),
+      h("div", { class: "hint", "aria-hidden": "true" }, "↗ move over the card · tap binder cards to flip")
+    ),
+    h("div", { class: "stage" }, card)
+  ));
+
+  /* ---------- binder ---------- */
+  const palettes = {
+    project: ["#8fe8ff", "#2fa7d6", "#1b3f8f"],
+    projectRetired: ["#b6f5b0", "#3aa66a", "#164c3a"],
+    job: ["#ffd98a", "#ff8a3d", "#8a2a4a"],
+    jobLive: ["#ffb3dc", "#ff4fa3", "#5b1b8f"],
+    edu: ["#d9c8ff", "#8c6bff", "#2d1b6b"],
+  };
+  function spriteForJob(e) {
+    const t = (e.title + " " + e.place).toLowerCase();
+    if (/sales|sell/.test(t)) return "coin";
+    if (/develop|engineer/.test(t)) return "pick";
+    if (/owner|founder|lead/.test(t)) return "crown";
+    return "star";
+  }
+  function mini({ title, kind, when, art, pal, rare, summary, back }) {
+    const num = `${pad(serial++)}/${totalStr}`;
+    const front = h("div", { class: "side front" },
+      rare ? h("div", { class: "rare" }) : null,
+      h("div", { class: "in" },
+        h("div", { class: "hd" }, h("b", null, title), h("span", null, kind)),
+        h("div", { class: "pic" }, artFor(art)),
+        when ? h("div", { class: "tl" }, when) : null,
+        h("div", { class: "sub" }, summary),
+        h("div", { class: "ft" }, h("span", null, num), h("span", { class: "flip-hint" }, "flip ↻"))));
+    const backSide = h("div", { class: "side back" },
+      h("div", { class: "in" },
+        h("div", { class: "hd" }, h("b", null, title), h("span", null, "details")),
+        back,
+        h("div", { class: "ft" }, h("span", null, num), h("span", { class: "flip-hint" }, "↺ back"))));
+    const el = h("div", { class: "mini", tabindex: "0", role: "button", "aria-pressed": "false", "aria-label": `${title}, ${kind}. Flip card for details`,
+      style: `--c1:${pal[0]};--c2:${pal[1]};--c3:${pal[2]}` },
+      h("div", { class: "inner" }, front, backSide));
+    backSide.setAttribute("aria-hidden", "true");
+    const toggle = () => {
+      const f = el.classList.toggle("flipped");
+      el.setAttribute("aria-pressed", String(f));
+      backSide.setAttribute("aria-hidden", String(!f));
+      front.setAttribute("aria-hidden", String(f));
+    };
+    el.addEventListener("click", (ev) => { if (ev.target.closest("a")) return; toggle(); });
+    el.addEventListener("keydown", (ev) => { if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("a")) { ev.preventDefault(); toggle(); } });
+    return h("div", { class: "pocket" }, el);
+  }
+
+  const pockets = h("div", { class: "pockets" });
+  const projSprites = ["block", "sapling", "star"];
+  P.projects.forEach((p, i) => {
+    const live = isLive(p.when);
+    pockets.append(mini({
+      title: p.name, kind: "project", when: p.when,
+      art: projSprites[i % projSprites.length],
+      pal: live ? palettes.project : palettes.projectRetired, rare: live,
+      summary: h("span", null, (p.tags || []).length ? h("em", null, "Elements: ") : null, (p.tags || []).join(" · ")),
+      back: [
+        h("div", { class: "body" }, h("p", null, p.description)),
+        (p.tags || []).length ? h("div", { class: "elements" }, p.tags.map((t) => h("span", null, t))) : null,
+        p.address ? h("div", { class: "addr" }, p.address) : null,
+        p.links && p.links.length ? h("div", { class: "lnk" }, p.links.map(([l, u]) => h("a", { href: u, target: "_blank", rel: "noopener" }, l + " ↗"))) : null,
+      ],
+    }));
+  });
+  const jobCard = (e, kind, palLive, pal) => {
+    const live = isLive(e.when);
+    return mini({
+      title: e.title, kind, when: e.when,
+      art: kind === "education" ? "star" : spriteForJob(e),
+      pal: live ? palLive : pal, rare: live,
+      summary: h("span", null, h("em", null, "@ "), e.place),
+      back: [h("div", { class: "body" }, h("p", { style: "font-weight:700;color:var(--c1)" }, "@ " + e.place),
+        e.points && e.points.length ? h("ul", null, e.points.map((pt) => h("li", null, pt))) : null)],
+    });
+  };
+  P.experience.forEach((e) => pockets.append(jobCard(e, "role", palettes.jobLive, palettes.job)));
+  (P.education || []).forEach((e) => pockets.append(jobCard(e, "education", palettes.edu, palettes.edu)));
+  // fill the last binder row with empty sleeves (desktop 3-up / tablet 2-up)
+  const nCards = pockets.children.length;
+  const fill3 = (3 - nCards % 3) % 3, fill2 = (2 - nCards % 2) % 2;
+  for (let i = 0; i < Math.max(fill3, fill2); i++) {
+    const e = h("div", { class: "pocket empty", "aria-hidden": "true" }, "empty sleeve");
+    if (i >= fill3) e.classList.add("only-2");
+    if (i >= fill2) e.classList.add("only-3");
+    pockets.append(e);
+  }
+
+  app.append(h("section", { id: "collection" },
+    h("div", { class: "sec-head" },
+      h("div", null, h("span", { class: "kicker" }, `${total - 1} cards · projects & roles`), h("h2", null, "The binder")),
+      h("p", null, "Every project and role, sleeved. Tap or click a card to flip it over for the details.")),
+    h("div", { class: "binder" }, pockets)
+  ));
+
+  /* ---------- abilities (skills) ---------- */
+  const orbs = [
+    ["#38d6ff", '<path d="M9 7l-5 5 5 5M15 7l5 5-5 5" stroke="#08223a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+    ["#62d36b", '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5" stroke="#0b2a12" stroke-width="2.2" fill="none" stroke-linejoin="round"/>'],
+    ["#ff8a3d", '<rect x="4" y="4" width="16" height="6" rx="1.5" stroke="#3a1300" stroke-width="2.2" fill="none"/><rect x="4" y="14" width="16" height="6" rx="1.5" stroke="#3a1300" stroke-width="2.2" fill="none"/><path d="M8 7h.01M8 17h.01" stroke="#3a1300" stroke-width="3" stroke-linecap="round"/>'],
+    ["#ff4fa3", '<circle cx="12" cy="12" r="8.5" stroke="#3b0020" stroke-width="2.2" fill="none"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" stroke="#3b0020" stroke-width="2" fill="none"/>'],
+    ["#a86bff", '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" stroke="#1d0840" stroke-width="2" fill="none" stroke-linejoin="round"/>'],
+  ];
+  app.append(h("section", { id: "abilities" },
+    h("div", { class: "sec-head" },
+      h("div", null, h("span", { class: "kicker" }, "skills"), h("h2", null, "Abilities")),
+      h("p", null, "The tools in the deck, grouped by type.")),
+    h("div", { class: "abilities" }, P.skills.map(([g, items], i) => {
+      const [c, ico] = orbs[i % orbs.length];
+      return h("div", { class: "ability", style: `--c:${c}` },
+        h("div", { class: "orb" }, SVG("0 0 24 24", ico)),
+        h("div", null, h("span", { class: "kind" }, "ability"), h("h3", null, g),
+          h("div", { class: "moves" }, items.map((s) => h("span", null, s)))));
+    }))
+  ));
+
+  /* ---------- trade / contact ---------- */
+  app.append(h("section", { id: "trade" },
+    h("div", { class: "trade" },
+      h("div", null, h("span", { class: "kicker", style: "color:#fff3b0" }, "open to trades"), h("h2", null, P.pitch)),
+      h("div", { class: "offers" }, P.contact.map(([label, text, href]) => {
+        const inner = [h("span", { class: "sym", "aria-hidden": "true" }, label[0].toUpperCase()),
+          h("span", { class: "t" }, h("small", null, label), h("b", null, text)),
+          href ? h("span", { class: "go", "aria-hidden": "true" }, "→") : null];
+        const ext = href && href.startsWith("http");
+        return href ? h("a", { class: "offer", href, target: ext ? "_blank" : null, rel: ext ? "noopener" : null }, inner) : h("div", { class: "offer" }, inner);
+      }))
+    )
+  ));
+  app.append(h("footer", null, h("span", null, `${P.name} · series 01`), h("span", null, `${total} cards in this set`)));
+
+  /* ---------- tilt + holo ---------- */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    const stage = card.parentElement;
+    let raf = 0;
+    const set = (px, py) => {
+      // px/py in 0..1
+      card.style.setProperty("--rx", ((.5 - py) * 22).toFixed(2) + "deg");
+      card.style.setProperty("--ry", ((px - .5) * 26).toFixed(2) + "deg");
+      card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      card.style.setProperty("--hyp", Math.min(1, Math.hypot(px - .5, py - .5) * 2).toFixed(3));
+    };
+    const onMove = (ev) => {
+      const r = card.getBoundingClientRect();
+      const px = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      const py = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => set(px, py));
+    };
+    stage.addEventListener("pointerenter", () => card.classList.add("active"));
+    stage.addEventListener("pointermove", onMove);
+    stage.addEventListener("pointerleave", () => { card.classList.remove("active"); set(.5, .5); idle = true; });
+    stage.addEventListener("pointerdown", () => (idle = false));
+    // gentle idle sway until the user touches it, so phones see the foil too
+    let idle = true, t0 = performance.now();
+    stage.addEventListener("pointerenter", () => (idle = false));
+    const loop = (t) => {
+      if (idle) {
+        const a = (t - t0) / 2600;
+        set(.5 + Math.sin(a) * .28, .5 + Math.cos(a * .8) * .2);
+      }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
