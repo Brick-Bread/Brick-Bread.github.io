@@ -1,0 +1,22 @@
+{
+  "name": "design-crossplay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "node ../shared/gen-data.mjs && vite build"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.60.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/hubot-sans": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "gsap": "^3.15.1"
+  }
+}

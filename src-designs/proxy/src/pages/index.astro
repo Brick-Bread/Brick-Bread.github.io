@@ -1,0 +1,48 @@
+---
+import Shell from "../layouts/Shell.astro";
+import Address from "../components/Address.astro";
+import { P, href, servers, unstable } from "../data";
+const info = Object.fromEntries(P.info) as Record<string, string>;
+---
+<Shell slug="hub">
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <p class="eyebrow">lobby · you joined the hub</p>
+    <h1 id="hub-title" class="hub-hero__name" data-hero-name>{P.name}</h1>
+    <div class="motd motd--hero">
+      <p>{info.Role} <span class="motd__sep">/</span> {info.Work}</p>
+      <p>{P.about[0]}</p>
+    </div>
+  </section>
+
+  <section class="hub-list" aria-labelledby="list-title">
+    <div class="hub-list__head">
+      <h2 id="list-title" class="label">Servers on this proxy <span class="count">{servers.length}</span></h2>
+      <p class="label label--muted">pick one to transfer</p>
+    </div>
+    <ol class="rows">
+      {servers.map((s, i) => (
+        <li class="row">
+          <a class="row__link" href={href(s.slug)} data-row>
+            <span class="row__idx">{String(i + 1).padStart(2, "0")}</span>
+            <span class="row__name" style={`view-transition-name: srv-${s.slug}`}>{s.slug}</span>
+            <span class="row__motd motd">
+              <span>{s.motd[0]}</span>
+              <span>{s.motd[1]}</span>
+            </span>
+            <span class="row__go" aria-hidden="true">
+              <span class="row__connect">connect</span>
+              <span class="row__arrow">→</span>
+            </span>
+            <span class="row__shake" aria-hidden="true">Connecting to {s.slug}<i></i><i></i><i></i><i></i></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="hub-join" aria-labelledby="join-title">
+    <h2 id="join-title" class="label">The real network</h2>
+    <p class="hub-join__lead">This site only pretends to be a network. {unstable.name} is the real one, open to Java, Bedrock and console players.</p>
+    <Address />
+  </section>
+</Shell>

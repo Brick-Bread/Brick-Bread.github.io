@@ -1,0 +1,17 @@
+{
+  "name": "design-fitting-room",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node ../shared/gen-data.mjs && astro build"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.6",
+    "@fontsource-variable/funnel-display": "^5.3.1",
+    "@fontsource-variable/funnel-sans": "^5.3.1",
+    "astro": "^7.4.14",
+    "gsap": "^3.15.1",
+    "svelte": "^5.60.2"
+  }
+}

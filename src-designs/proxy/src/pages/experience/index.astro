@@ -1,0 +1,23 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import Backend from "../../components/Backend.astro";
+import { P } from "../../data";
+---
+<Shell slug="experience">
+  <Backend slug="experience">
+    <ol class="jobs">
+      {P.experience.map((e) => (
+        <li class="job">
+          <p class="job__when">{e.when}</p>
+          <div class="job__main">
+            <h2 class="job__title">{e.title}</h2>
+            <p class="job__place">{e.place}</p>
+          </div>
+          <ul class="job__points">
+            {e.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </Backend>
+</Shell>

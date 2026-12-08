@@ -1,0 +1,19 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import Backend from "../../components/Backend.astro";
+import { P } from "../../data";
+---
+<Shell slug="contact">
+  <Backend slug="contact">
+    <p class="contact__pitch">{P.pitch}</p>
+    <ul class="contacts">
+      {P.contact.map(([k, v, u]) => (
+        <li class="contact">
+          <span class="label">{k}</span>
+          {u ? <a href={u} rel={u.startsWith("http") ? "noopener" : undefined}>{v}</a> : <span class="contact__plain">{v}</span>}
+          {!u && <button type="button" class="contact__copy" data-copy={v} aria-label={`Copy ${k} username ${v}`}><span data-copy-label>copy</span></button>}
+        </li>
+      ))}
+    </ul>
+  </Backend>
+</Shell>

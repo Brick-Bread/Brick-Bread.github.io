@@ -1,0 +1,24 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import Backend from "../../components/Backend.astro";
+import { P } from "../../data";
+const total = P.skills.reduce((n, [, l]) => n + l.length, 0);
+---
+<Shell slug="skills">
+  <Backend slug="skills">
+    <p class="plugins__cmd" aria-hidden="true"><span class="prompt">&gt;</span> plugins</p>
+    <p class="plugins__total">Plugins ({total}):</p>
+    <dl class="plugins">
+      {P.skills.map(([group, list]) => (
+        <div class="plugins__group">
+          <dt>{group} <span class="count">{list.length}</span></dt>
+          <dd>
+            <ul>
+              {list.map((s, i) => <li>{s}{i < list.length - 1 && <span aria-hidden="true">,</span>}</li>)}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </Backend>
+</Shell>

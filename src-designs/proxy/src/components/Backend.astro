@@ -1,0 +1,29 @@
+---
+import { href, servers } from "../data";
+interface Props { slug: (typeof servers)[number]["slug"] }
+const { slug } = Astro.props;
+const i = servers.findIndex((s) => s.slug === slug);
+const s = servers[i];
+const next = servers[(i + 1) % servers.length];
+---
+<article class="backend">
+  <header class="backend__head">
+    <a class="back" href={href("hub")}><span aria-hidden="true">←</span> /hub</a>
+    <p class="backend__idx label">server {String(i + 1).padStart(2, "0")} of {String(servers.length).padStart(2, "0")}</p>
+    <h1 class="backend__title" style={`view-transition-name: srv-${slug}; --len: ${slug.length}`}>{slug}</h1>
+    <div class="motd motd--page">
+      <p>{s.motd[0]}</p>
+      <p>{s.motd[1]}</p>
+    </div>
+  </header>
+  <div class="backend__body">
+    <slot />
+  </div>
+  <nav class="backend__next" aria-label="Next server">
+    <a href={href(next.slug)} data-row>
+      <span class="label">next server</span>
+      <span class="backend__nextname">{next.slug}</span>
+      <span class="row__shake" aria-hidden="true">Connecting to {next.slug}<i></i><i></i><i></i><i></i></span>
+    </a>
+  </nav>
+</article>

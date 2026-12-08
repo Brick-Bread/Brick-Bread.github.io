@@ -1,0 +1,38 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import Backend from "../../components/Backend.astro";
+import { P } from "../../data";
+const gib = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(1)} TB` : `${n} GiB`);
+---
+<Shell slug="about">
+  <Backend slug="about">
+    <div class="about">
+      <div class="about__text prose">
+        {P.about.map((t) => <p>{t}</p>)}
+      </div>
+      <dl class="facts">
+        {P.info.map(([k, v]) => (
+          <div><dt>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+    </div>
+
+    <section class="machines" aria-labelledby="machines-title">
+      <h2 id="machines-title" class="label">The machines underneath</h2>
+      <ul class="machines__list">
+        {P.servers.map((m) => (
+          <li class="machine">
+            <h3 class="machine__name">{m.name}</h3>
+            <p class="machine__spec">
+              {"cpu" in m && m.cpu ? <>{m.cpu}<br />{m.cores} cores · {m.memGiB} GiB RAM</> : <>bulk storage</>}
+            </p>
+            <p class="machine__disk">
+              <span class="disk" style={`--used:${(m.diskUsedGiB / m.diskGiB) * 100}%`} aria-hidden="true"></span>
+              <span>{gib(m.diskUsedGiB)} of {gib(m.diskGiB)} used</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </Backend>
+</Shell>
