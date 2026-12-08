@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>brick_bread — Stitch</title>
+    <meta name="description" content="brick_bread builds and runs Minecraft servers. A portfolio knitted from a chart, row by row." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23e8dcc6'/%3E%3Cpath d='M1 2h6v3H1zM9 2h6v3H9zM1 6h2v3H1zM5 6h6v3H5zM13 6h2v3h-2zM1 10h6v3H1zM9 10h6v3H9z' fill='%23a3412b'/%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        var m = "system";
+        try { m = localStorage.getItem("stitch-motion") || "system"; } catch (e) {}
+        var r = document.documentElement;
+        r.dataset.motion = m;
+        r.classList.add("js");
+        if (m === "off" || (m === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches)) r.classList.add("reduce");
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a class="mark" href="#main">brick_bread</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="motion js-only" role="group" aria-label="Motion">
+        <span aria-hidden="true">Motion</span>
+        <button type="button" data-motion-set="system" aria-pressed="true">System</button>
+        <button type="button" data-motion-set="on" aria-pressed="false">On</button>
+        <button type="button" data-motion-set="off" aria-pressed="false">Off</button>
+      </div>
+    </header>
+    <main id="main">
+<!--CONTENT-->
+    </main>
+    <footer class="foot">
+      <p>Every motif on this page was charted by hand, stitch by stitch.</p>
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </footer>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
