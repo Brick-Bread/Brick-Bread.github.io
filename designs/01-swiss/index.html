@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>brick_bread — Swiss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f2ed;
+    --ink: #111;
+    --grey: #6d6c67;
+    --line: #111;
+    --red: #e4250f;
+    --gut: 24px;
+    --pad: 48px;
+    --cols: 12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    font-feature-settings: "ss01", "tnum";
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--red); color: var(--paper); }
+
+  /* visible modular grid */
+  .gridlines {
+    position: fixed; inset: 0 var(--pad); pointer-events: none; z-index: 0;
+    display: grid; grid-template-columns: repeat(var(--cols), 1fr); column-gap: var(--gut);
+  }
+  .gridlines span { border-left: 1px solid rgba(17,17,17,.07); border-right: 1px solid rgba(17,17,17,.07); }
+
+  .wrap { position: relative; z-index: 1; padding: 0 var(--pad); }
+  .g { display: grid; grid-template-columns: repeat(var(--cols), 1fr); column-gap: var(--gut); }
+
+  /* top bar */
+  .bar { padding: 22px 0 18px; border-bottom: 2px solid var(--line); font-size: 13px; font-weight: 500; letter-spacing: .01em; }
+  .bar > * { align-self: end; }
+  .bar .mark { grid-column: 1 / 4; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .bar .mark i { width: 14px; height: 14px; background: var(--red); display: inline-block; }
+  .bar nav { grid-column: 7 / 13; display: flex; justify-content: space-between; gap: 12px; }
+  .bar nav a { display: flex; gap: 6px; }
+  .bar nav a b { color: var(--red); font-weight: 600; }
+  .bar nav a:hover { color: var(--red); }
+
+  /* hero */
+  .hero { padding-top: 64px; }
+  .hero h1 {
+    grid-column: 1 / -1;
+    font-size: min(22vw, 300px);
+    font-weight: 800;
+    line-height: .82;
+    letter-spacing: -.035em;
+    margin-left: -.05em;
+    white-space: nowrap; justify-self: start; width: max-content;
+  }
+  .hero h1 .u { color: var(--red); }
+  .hero-meta { margin-top: 56px; padding-top: 14px; border-top: 2px solid var(--line); row-gap: 28px; }
+  .hero-meta .idx { grid-column: 1 / 3; font-size: 13px; font-weight: 600; }
+  .hero-meta .lead {
+    grid-column: 3 / 8; font-size: clamp(22px, 2.15vw, 30px); line-height: 1.15; font-weight: 500; letter-spacing: -.02em;
+  }
+  .hero-meta dl { grid-column: 9 / 13; font-size: 14px; }
+  .hero-meta dl div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(17,17,17,.25); }
+  .hero-meta dl div:first-child { border-top: 1px solid rgba(17,17,17,.25); }
+  .hero-meta dt { color: var(--grey); }
+  .hero-meta dd { font-weight: 500; }
+
+  /* sections */
+  section { padding: 120px 0 0; }
+  .sec-head { border-top: 2px solid var(--line); padding-top: 14px; margin-bottom: 48px; align-items: start; }
+  .sec-head .num { grid-column: 1 / 3; font-size: clamp(64px, 7.5vw, 104px); font-weight: 800; line-height: .8; letter-spacing: -.05em; color: var(--red); }
+  .sec-head h2 { grid-column: 3 / 7; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding-top: 4px; }
+  .sec-head .note { grid-column: 9 / 13; font-size: 13px; color: var(--grey); padding-top: 4px; }
+
+  .about .body { grid-column: 3 / 13; }
+  .about .body > p:first-child { font-size: clamp(26px, 3vw, 42px); line-height: 1.1; font-weight: 600; letter-spacing: -.025em; margin-bottom: 44px; max-width: 20ch; }
+  .about .rest { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 760px; column-gap: var(--gut); row-gap: 20px; }
+  .about .rest p { font-size: 16px; }
+  .about .rest p::before { content: counter(par, decimal-leading-zero); counter-increment: par; display: block; font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 8px; }
+  .about .rest { counter-reset: par; }
+
+  /* projects */
+  .proj { border-top: 1px solid var(--line); padding: 26px 0 44px; align-items: start; }
+  .proj:last-child { border-bottom: 1px solid var(--line); }
+  .proj .pn { grid-column: 1 / 3; font-size: 13px; font-weight: 700; }
+  .proj .pn span { display: block; color: var(--grey); font-weight: 500; margin-top: 4px; }
+  .proj h3 { grid-column: 3 / 8; font-size: clamp(40px, 5.2vw, 76px); line-height: .9; font-weight: 800; letter-spacing: -.045em; }
+  .proj .pd { grid-column: 8 / 13; font-size: 16px; }
+  .proj .pd p { margin-bottom: 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tags span { font-size: 12px; font-weight: 600; padding: 3px 8px 4px; border: 1px solid var(--ink); }
+  .plinks { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; font-weight: 600; }
+  .plinks .addr { font-weight: 500; }
+  .plinks .addr b { color: var(--red); font-weight: 600; margin-right: 6px; }
+  .plinks a { border-bottom: 2px solid var(--red); }
+  .plinks a:hover { color: var(--red); }
+
+  /* experience */
+  .exp-row { border-top: 1px solid var(--line); padding: 20px 0 28px; align-items: start; }
+  .exp-row:last-child { border-bottom: 1px solid var(--line); }
+  .exp-row .when { grid-column: 1 / 3; font-size: 13px; font-weight: 600; }
+  .exp-row .place { grid-column: 3 / 6; font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .exp-row .title { grid-column: 6 / 9; font-size: 16px; font-weight: 600; padding-top: 4px; }
+  .exp-row ul { grid-column: 9 / 13; list-style: none; font-size: 15px; padding-top: 4px; }
+  .exp-row li { padding-left: 18px; position: relative; margin-bottom: 8px; }
+  .exp-row li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 2px; background: var(--red); }
+
+  /* skills */
+  .skills .cols { grid-column: 3 / 13; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gut); row-gap: 36px; }
+  .skills h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-top: 6px solid var(--red); padding-top: 10px; margin-bottom: 14px; }
+  .skills ul { list-style: none; }
+  .skills li { font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+
+  /* hardware */
+  .hw .tbl { grid-column: 3 / 13; font-size: 15px; }
+  .hw .tr { display: grid; grid-template-columns: 1.1fr 2.2fr .8fr 1fr 1.4fr; gap: var(--gut); padding: 11px 0; border-bottom: 1px solid rgba(17,17,17,.25); align-items: baseline; }
+  .hw .tr.th { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-bottom: 2px solid var(--line); }
+  .hw .tr .nm { font-weight: 700; }
+  .hw .tr .r { text-align: right; }
+  .hw .meter { height: 6px; background: rgba(17,17,17,.12); margin-top: 6px; }
+  .hw .meter i { display: block; height: 100%; background: var(--red); }
+
+  /* contact */
+  .contact { padding-bottom: 0; }
+  .contact-block { background: var(--red); color: var(--paper); margin: 0 calc(var(--pad) * -1); padding: 28px var(--pad) 40px; }
+  .contact-block .top { border-top: 2px solid var(--paper); padding-top: 14px; align-items: start; }
+  .contact-block .num { grid-column: 1 / 3; font-size: clamp(64px, 7.5vw, 104px); font-weight: 800; line-height: .8; letter-spacing: -.05em; }
+  .contact-block .lbl { grid-column: 3 / 7; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding-top: 4px; }
+  .contact-block .pitch {
+    grid-column: 1 / -1; margin-top: 80px;
+    font-size: clamp(46px, 9.4vw, 136px); font-weight: 800; line-height: .86; letter-spacing: -.05em;
+  }
+  .contact-block .list { grid-column: 3 / 13; margin-top: 64px; }
+  .contact-block .ci { display: grid; grid-template-columns: 1fr 3fr auto; gap: var(--gut); padding: 16px 0; border-top: 1px solid rgba(243,242,237,.5); align-items: baseline; }
+  .contact-block .ci:last-child { border-bottom: 1px solid rgba(243,242,237,.5); }
+  .contact-block .ci .k { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  .contact-block .ci .v { font-size: clamp(20px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .contact-block .ci .arr { font-size: 22px; font-weight: 600; transition: transform .2s; }
+  .contact-block a.ci:hover .arr { transform: translateX(6px); }
+  .contact-block a.ci:hover .v { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  footer { margin-top: 90px; font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1; transform: none; transition: none; }
+    .contact-block .ci .arr { transition: none; }
+  }
+
+  /* tablet */
+  @media (max-width: 960px) {
+    :root { --pad: 32px; --gut: 18px; }
+    .hero-meta .lead { grid-column: 3 / 13; }
+    .hero-meta dl { grid-column: 3 / 13; }
+    .about .rest { grid-template-columns: 1fr 1fr; }
+    .proj h3 { grid-column: 3 / 13; margin-bottom: 20px; }
+    .proj .pd { grid-column: 3 / 13; }
+    .exp-row .place { grid-column: 3 / 8; }
+    .exp-row .title { grid-column: 8 / 13; }
+    .exp-row ul { grid-column: 3 / 13; margin-top: 14px; }
+    .skills .cols { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* phone: 4-column grid */
+  @media (max-width: 640px) {
+    :root { --pad: 18px; --gut: 12px; --cols: 4; }
+    body { font-size: 16px; }
+    .bar { font-size: 12px; }
+    .bar .mark { grid-column: 1 / -1; margin-bottom: 12px; }
+    .bar nav { grid-column: 1 / -1; }
+    .bar nav a b { display: none; }
+    .hero { padding-top: 48px; }
+    .hero h1 { font-size: 21.6vw; }
+    .hero-meta { margin-top: 32px; }
+    .hero-meta .idx { grid-column: 1 / -1; }
+    .hero-meta .lead, .hero-meta dl { grid-column: 1 / -1; }
+    section { padding-top: 80px; }
+    .sec-head { margin-bottom: 30px; }
+    .sec-head .num { grid-column: 1 / 2; font-size: 56px; }
+    .sec-head h2 { grid-column: 2 / -1; }
+    .sec-head .note { grid-column: 2 / -1; margin-top: 6px; }
+    .about .body { grid-column: 1 / -1; }
+    .about .rest { grid-template-columns: 1fr; }
+    .proj .pn { grid-column: 1 / -1; margin-bottom: 14px; display: flex; gap: 12px; }
+    .proj .pn span { margin: 0; }
+    .proj h3, .proj .pd { grid-column: 1 / -1; }
+    .exp-row .when { grid-column: 1 / -1; margin-bottom: 10px; }
+    .exp-row .place { grid-column: 1 / -1; }
+    .exp-row .title { grid-column: 1 / -1; margin-top: 6px; }
+    .exp-row ul { grid-column: 1 / -1; }
+    .skills .cols { grid-column: 1 / -1; row-gap: 28px; }
+    .hw .tbl { grid-column: 1 / -1; font-size: 14px; }
+    .hw .tr { grid-template-columns: 1fr 1fr 1fr; row-gap: 10px; padding: 14px 0; }
+    .hw .tr.th { display: none; }
+    .hw .tr .empty { display: none; }
+    .hw .tr .nm { grid-column: 1 / -1; font-size: 18px; }
+    .hw .tr .cpu { grid-column: 1 / -1; }
+    .hw .tr .r { text-align: left; }
+    .hw .tr [data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); margin-bottom: 2px; }
+    .contact-block .num { grid-column: 1 / 2; font-size: 56px; }
+    .contact-block .lbl { grid-column: 2 / -1; }
+    .contact-block .pitch { margin-top: 48px; font-size: 13.5vw; }
+    .contact-block .list { grid-column: 1 / -1; margin-top: 40px; }
+    .contact-block .ci { grid-template-columns: 1fr auto; row-gap: 4px; }
+    .contact-block .ci .k { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<div class="gridlines" aria-hidden="true"></div>
+<div class="wrap" id="app"></div>
+
+<script src="../../data.js"></script>
+<script>
+(function () {
+  const P = window.PORTFOLIO;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = n => String(n).padStart(2, "0");
+
+  // grid overlay columns
+  const gl = document.querySelector(".gridlines");
+  const setCols = () => {
+    const n = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--cols"), 10) || 12;
+    gl.innerHTML = "<span></span>".repeat(n);
+  };
+  setCols();
+  window.addEventListener("resize", setCols);
+
+  // name: colour underscores red
+  const nameHtml = esc(P.name).replace(/_/g, '<span class="u">_</span>');
+
+  const sections = [];
+  let n = 0;
+  const head = (title, note) => {
+    n++;
+    return `<div class="g sec-head rv"><div class="num">${pad(n)}</div><h2>${esc(title)}</h2>${note ? `<div class="note">${esc(note)}</div>` : ""}</div>`;
+  };
+
+  const ids = [["about", "About"], ["work", "Projects"], ["experience", "Experience"], ["skills", "Skills"], ["contact", "Contact"]];
+
+  let html = `
+  <header class="g bar">
+    <div class="mark"><i></i>${esc(P.name)}</div>
+    <nav>${ids.map(([id, t], i) => `<a href="#${id}"><b>${pad(i + 1)}</b>${t}</a>`).join("")}</nav>
+  </header>
+  <div class="hero">
+    <div class="g"><h1>${nameHtml}</h1></div>
+    <div class="g hero-meta">
+      <div class="idx">Portfolio</div>
+      <p class="lead">${esc(P.about[0])}</p>
+      <dl>${P.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    </div>
+  </div>`;
+
+  // about
+  html += `<section class="about" id="about">${head("About")}
+    <div class="g"><div class="body rv">
+      <p>${esc(P.about[1] || "")}</p>
+      <div class="rest">${P.about.filter((_, i) => i !== 1 && i !== 0).map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    </div></div></section>`;
+
+  // projects
+  html += `<section id="work">${head("Projects", `${P.projects.length} entries`)}
+    <div>${P.projects.map((p, i) => `
+      <article class="g proj rv">
+        <div class="pn">${pad(i + 1)}${p.when ? `<span>${esc(p.when)}</span>` : ""}</div>
+        <h3>${esc(p.name)}</h3>
+        <div class="pd">
+          <p>${esc(p.description)}</p>
+          <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+          ${(p.address || (p.links && p.links.length)) ? `<div class="plinks">
+            ${p.address ? `<span class="addr"><b>IP</b>${esc(p.address)}</span>` : ""}
+            ${(p.links || []).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}
+          </div>` : ""}
+        </div>
+      </article>`).join("")}</div></section>`;
+
+  // experience
+  const expBlock = (list, id, title) => list && list.length ? `<section id="${id}">${head(title)}
+    <div>${list.map(e => `
+      <div class="g exp-row rv">
+        <div class="when">${esc(e.when)}</div>
+        <div class="place">${esc(e.place)}</div>
+        <div class="title">${esc(e.title)}</div>
+        <ul>${(e.points || []).map(pt => `<li>${esc(pt)}</li>`).join("")}</ul>
+      </div>`).join("")}</div></section>` : "";
+  html += expBlock(P.experience, "experience", "Experience");
+  html += expBlock(P.education, "education", "Education");
+
+  // skills
+  html += `<section class="skills" id="skills">${head("Skills")}
+    <div class="g"><div class="cols rv">${P.skills.map(([g, items]) => `
+      <div><h4>${esc(g)}</h4><ul>${items.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("")}
+    </div></div></section>`;
+
+  // hardware
+  if (P.servers && P.servers.length) {
+    const fmtDisk = g => g >= 1000 ? `${+(g / 1000).toFixed(1)} TB` : `${g} GB`;
+    html += `<section class="hw">${head("Hardware", "Machines behind the work")}
+      <div class="g"><div class="tbl rv">
+        <div class="tr th"><div>Name</div><div>CPU</div><div class="r">Cores</div><div class="r">Memory</div><div>Disk</div></div>
+        ${P.servers.map(s => {
+          const pct = s.diskGiB && s.diskUsedGiB != null ? Math.round(s.diskUsedGiB / s.diskGiB * 100) : null;
+          const cell = (cls, label, val) => val ? `<div class="${cls}" data-l="${label}">${val}</div>` : `<div class="${cls} empty">—</div>`;
+          return `<div class="tr">
+            <div class="nm">${esc(s.name)}</div>
+            ${cell("cpu", "CPU", s.cpu ? esc(s.cpu) : "")}
+            ${cell("r", "Cores", s.cores ? esc(s.cores) : "")}
+            ${cell("r", "Memory", s.memGiB ? esc(s.memGiB) + " GB" : "")}
+            ${cell("dk", "Disk", s.diskGiB ? `${esc(s.diskUsedGiB != null ? fmtDisk(s.diskUsedGiB) + " / " : "")}${esc(fmtDisk(s.diskGiB))}${pct != null ? `<div class="meter"><i style="width:${pct}%"></i></div>` : ""}` : "")}
+          </div>`;
+        }).join("")}
+      </div></div></section>`;
+  }
+
+  // contact
+  n++;
+  html += `<section class="contact" id="contact"><div class="contact-block">
+    <div class="g top"><div class="num">${pad(n)}</div><div class="lbl">Contact</div></div>
+    <div class="g"><p class="pitch rv">${esc(P.pitch)}</p></div>
+    <div class="g"><div class="list rv">${P.contact.map(([k, t, h]) => h
+      ? `<a class="ci" href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}><span class="k">${esc(k)}</span><span class="v">${esc(t)}</span><span class="arr">→</span></a>`
+      : `<div class="ci"><span class="k">${esc(k)}</span><span class="v">${esc(t)}</span><span></span></div>`).join("")}
+    </div></div>
+    <footer><span>${esc(P.name)}</span><span>${esc(P.info[0] ? P.info[0][1] : "")}</span></footer>
+  </div></section>`;
+
+  document.getElementById("app").innerHTML = html;
+
+  // fit the name to the full grid width
+  const h1 = document.querySelector(".hero h1");
+  const fit = () => {
+    h1.style.fontSize = "100px";
+    const w = h1.parentElement.clientWidth;
+    const sw = h1.getBoundingClientRect().width;
+    h1.style.fontSize = Math.min(340, 100 * w / sw * 0.995) + "px";
+  };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  window.addEventListener("resize", fit);
+
+  // reveal on scroll
+  const els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.webdriver) {
+    els.forEach(e => e.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(e => io.observe(e));
+  }
+})();
+</script>
+</body>
+</html>
