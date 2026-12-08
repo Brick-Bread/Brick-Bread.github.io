@@ -1,0 +1,157 @@
+---
+import data from "../../../shared/portfolio.json";
+import { loadHistory, SECTIONS } from "../lib/history.mjs";
+import { rowHTML, plain, keyOf } from "../lib/render.mjs";
+import "@fontsource-variable/spline-sans-mono";
+import "@fontsource-variable/spline-sans";
+import "../styles/site.css";
+
+const { versions, client } = loadHistory();
+const latest = versions.at(-1)!;
+const latestLines = latest.lines.map((l) => [l.s, l.k, l.t, l.h ?? ""] as [string, string, string, string]);
+const liveKeys = new Set(latestLines.map(keyOf));
+
+let n = 0;
+const sections = SECTIONS.map(([id, label]) => ({
+  id, label,
+  rows: latestLines.filter((l) => l[0] === id).map((l) => rowHTML(l, true, ++n)).join(""),
+}));
+
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const fmtShort = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const arr = (l: any) => [l.s, l.k, l.t, l.h ?? ""] as [string, string, string, string];
+const secLabel = Object.fromEntries(SECTIONS);
+const clientJSON = JSON.stringify({ ...client, live: [...liveKeys] }).replace(/</g, "\\u003c");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={data.about[0]} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%23dfe2e5%22/%3E%3Crect x=%221%22 y=%222%22 width=%226%22 height=%221%22 fill=%22%232d6a3e%22/%3E%3Crect x=%221%22 y=%225%22 width=%224%22 height=%221%22 fill=%22%23a3372b%22/%3E%3C/svg%3E" />
+    <title>{data.name} — Patch Notes</title>
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, q = new URLSearchParams(location.search).get("motion");
+        var pref = q || localStorage.getItem("pn-motion") || "system";
+        if (q) try { localStorage.setItem("pn-motion", q); } catch (e) {}
+        d.classList.add("js");
+        d.dataset.motionPref = pref;
+        d.dataset.motion = pref === "off" || (pref === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches) ? "off" : "on";
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#doc">Skip to content</a>
+
+    <header class="bar">
+      <p class="bar__id"><span class="bar__name">{data.name}</span> <span class="bar__file">/ data.js</span></p>
+      <p class="bar__hint">Drag the scrubber or press <kbd>←</kbd> <kbd>→</kbd> to rewrite this page at any version.</p>
+      <fieldset class="motion">
+        <legend>Motion</legend>
+        {["system", "on", "off"].map((v) => (
+          <label><input type="radio" name="motion" value={v} /><span>{v === "system" ? "System" : v === "on" ? "On" : "Off"}</span></label>
+        ))}
+      </fieldset>
+    </header>
+
+    <nav class="scrub" aria-label="Versions">
+      <div class="scrub__inner">
+        <div class="scrub__track" aria-hidden="true">
+          <span class="scrub__fill"></span>
+        </div>
+        <button class="scrub__handle" type="button" role="slider" aria-label="Version"
+          aria-valuemin="0" aria-valuemax={versions.length - 1} aria-valuenow={versions.length - 1}
+          aria-valuetext={`v${latest.version}, ${fmtDate(latest.date)}`} hidden></button>
+        <ol class="scrub__stops" style={`--n:${versions.length}`}>
+          {versions.map((v, i) => (
+            <li style={`--p:${versions.length > 1 ? i / (versions.length - 1) : 1}`}>
+              <a href={`#v${v.version}`} data-i={i} aria-current={i === versions.length - 1 ? "true" : undefined}>
+                <span class="stop__v">v{v.version}</span>
+                <span class="stop__d">{fmtShort(v.date)}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </nav>
+
+    <main id="main">
+      <div class="layout">
+        <aside class="ver" aria-live="polite" aria-atomic="true">
+          <p class="ver__ch"><span class="ver__chan">{latest.channel}</span> · build #<span class="ver__b">{latest.build}</span></p>
+          <p class="ver__num">v<span class="ver__v">{latest.version}</span></p>
+          <p class="ver__msg">{latest.subject}</p>
+          <p class="ver__meta"><span class="ver__h">{latest.short}</span> · <time class="ver__d" datetime={latest.date}>{fmtDate(latest.date)}</time></p>
+          <p class="ver__stats"><span class="add">+<span class="ver__a">{latest.changes.stats.add}</span></span> <span class="del">−<span class="ver__r">{latest.changes.stats.del}</span></span> <span class="ver__vs">lines vs. previous</span></p>
+          <p class="ver__note">{latest.note}</p>
+          <p class="ver__latest"><a href="#" data-latest hidden>Back to latest (v{latest.version})</a></p>
+        </aside>
+
+        <article class="doc" id="doc" tabindex="-1" aria-label={`${data.name}, portfolio`}>
+          {sections.map((s) => (
+            <section class={`sec sec--${s.id}`} id={s.id} aria-labelledby={s.id === "intro" ? "name" : `${s.id}-h`}>
+              {s.id !== "intro" && <h2 class="sec__h" id={`${s.id}-h`}><span class="sec__hash" aria-hidden="true">##</span> {s.label}</h2>}
+              <div class="rows" data-sec={s.id} set:html={s.rows} />
+            </section>
+          ))}
+        </article>
+      </div>
+
+      <section class="log" id="changelog" aria-labelledby="changelog-h">
+        <h2 id="changelog-h" class="log__h">Changelog</h2>
+        <p class="log__intro">Built from the real <code>git log</code> of this site's <code>data.js</code>. Every entry is a commit; the lines are what it changed on the page.</p>
+        <ol class="log__list" reversed>
+          {[...versions].reverse().map((v) => {
+            const items = [
+              ...v.changes.added.map((l: any) => ({ op: "+", l })),
+              ...v.changes.removed.map((l: any) => ({ op: "−", l })),
+            ];
+            const long = items.length > 8;
+            const list = (
+              <ul class="chg">
+                {items.map(({ op, l }) => (
+                  <li class={op === "+" ? "chg--add" : "chg--del"}>
+                    <span class="chg__op" aria-label={op === "+" ? "added" : "removed"}>{op}</span>
+                    <span class="chg__s">{secLabel[l.s]}</span>
+                    <span class="chg__t">{plain(arr(l))}</span>
+                  </li>
+                ))}
+              </ul>
+            );
+            return (
+              <li class="rel" id={`v${v.version}`}>
+                <div class="rel__head">
+                  <h3 class="rel__v">v{v.version}</h3>
+                  <p class="rel__meta">{v.channel} · build #{v.build} · <time datetime={v.date}>{fmtDate(v.date)}</time> · <code>{v.short}</code></p>
+                </div>
+                <div class="rel__body">
+                  <p class="rel__msg">{v.subject}</p>
+                  {v.note && <p class="rel__note">{v.note}</p>}
+                  {long ? (
+                    <details>
+                      <summary>{v.changes.stats.add} lines added, {v.changes.stats.del} removed</summary>
+                      {list}
+                    </details>
+                  ) : list}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="application/json" id="history" set:html={clientJSON}></script>
+    <script>
+      import "../scripts/notes.ts";
+    </script>
+  </body>
+</html>

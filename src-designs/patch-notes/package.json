@@ -1,0 +1,16 @@
+{
+  "name": "design-patch-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node ../shared/gen-data.mjs && astro build"
+  },
+  "dependencies": {
+    "@fontsource-variable/spline-sans": "^5.3.1",
+    "@fontsource-variable/spline-sans-mono": "^5.3.1",
+    "astro": "^7.4.14",
+    "diff": "^9.0.0",
+    "gsap": "^3.15.1"
+  }
+}

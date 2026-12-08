@@ -1,0 +1,257 @@
+---
+import data from "../../../shared/portfolio.json";
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/big-shoulders/standard.css";
+import "../styles/site.css";
+
+type Contact = [string, string, string?];
+const [unstable, bricksmp] = data.projects;
+const xpBy = (place: string) => data.experience.filter((x) => x.place === place);
+const sylant = data.experience.find((x) => x.place !== unstable.name && x.place !== bricksmp.name)!;
+const [lede, aboutUnstable, origin, aboutSylant] = data.about;
+
+// "2024 – 2026" → ["2024", "2026"]; "2026 – present" → ["2026", ""]
+const years = (w: string) => {
+  const [a, b] = w.split(/\s*[–-]\s*/);
+  return [a, /present/i.test(b ?? "") ? "" : b ?? ""];
+};
+const [b0, b1] = years(bricksmp.when);
+const [u0] = years(unstable.when);
+
+// The prologue transcript. A dramatisation of the day the old server closed:
+// the player names are roles, not real accounts. `t` = seconds into the intro.
+const log = [
+  { k: "sys", who: "[Server]", text: "Restarting for the final time in 10…", t: 0 },
+  { k: "player", who: "<friend>", text: "gg everyone", t: 1.55 },
+  { k: "player", who: `<${data.name}>`, text: "where do we all play now?", t: 1.9 },
+  { k: "sys", who: "[Server]", text: "3… 2… 1…", t: 2.3 },
+  { k: "player", who: "<regular>", text: "o7", t: 2.85 },
+  { k: "sys", who: "[Server]", text: "Thanks for playing.", t: 3.1 },
+  { k: "event", who: "", text: "Disconnected: server closed", t: 4.05 },
+];
+
+const acts = [
+  { id: "act-1", n: "I", title: "The last day", when: [`–${b0}`, ""] },
+  { id: "act-2", n: "II", title: bricksmp.name, when: [b0, b1] },
+  { id: "act-3", n: "III", title: `${unstable.name} & ${sylant.place}`, when: [u0, ""] },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={lede} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%230d0e10%22/%3E%3Crect x=%222%22 y=%223%22 width=%224%22 height=%222%22 fill=%22%23f0b44c%22/%3E%3C/svg%3E" />
+    <title>{data.name} — Last Day Online</title>
+    <script is:inline>
+      // Before first paint: motion preference, and whether the intro plays.
+      (function () {
+        var d = document.documentElement, q = new URLSearchParams(location.search);
+        var pref = q.get("motion") || localStorage.getItem("ldo-motion") || "system";
+        if (q.get("motion")) try { localStorage.setItem("ldo-motion", pref); } catch (e) {}
+        var reduce = pref === "off" || (pref === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+        d.classList.add("js");
+        d.dataset.motionPref = pref;
+        d.dataset.motion = reduce ? "off" : "on";
+        var skip = q.get("intro") === "0" || !!localStorage.getItem("ldo-intro");
+        if (q.get("intro") === "1") skip = false;
+        if (!reduce && !skip && !location.hash) d.classList.add("intro-on");
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- The last day, played as the preloader. Visual only: the same transcript is in Act I. -->
+    <div class="intro" id="intro">
+      <button class="intro__skip" type="button" data-skip>Skip intro <span aria-hidden="true">→</span></button>
+      <div class="intro__stage" aria-hidden="true">
+        <ol class="intro__chat"></ol>
+        <p class="intro__lost"><span>Connection lost</span><small>The server has closed.</small></p>
+        <div class="intro__title">
+          <p class="intro__made">I made my own.</p>
+          <p class="intro__name"><span>{bricksmp.name}</span><span class="intro__year">{b0}</span></p>
+        </div>
+      </div>
+    </div>
+
+    <header class="top">
+      <a class="top__name" href="#main">{data.name}</a>
+      <nav aria-label="Acts">
+        <ol class="top__nav">
+          {acts.map((a) => <li><a href={`#${a.id}`}><span class="top__n">{a.n}</span>{a.title}</a></li>)}
+          <li><a href="#contact"><span class="top__n">→</span>Contact</a></li>
+        </ol>
+      </nav>
+      <div class="top__tools">
+        <fieldset class="motion">
+          <legend>Motion</legend>
+          {["system", "on", "off"].map((v) => (
+            <label><input type="radio" name="motion" value={v} /><span>{v === "system" ? "System" : v === "on" ? "On" : "Off"}</span></label>
+          ))}
+        </fieldset>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="cover" aria-labelledby="name">
+        <p class="cover__kicker">A story in three acts</p>
+        <h1 id="name" class="cover__name">{data.name}</h1>
+        <p class="cover__lede">{lede}</p>
+        <ol class="cover__acts" aria-label="Acts">
+          {acts.map((a) => (
+            <li>
+              <a href={`#${a.id}`}>
+                <span class="cover__n">{a.n}</span>
+                <span class="cover__t">{a.title}</span>
+                <span class="cover__w">{a.when[0]}{a.when[1] ? `–${a.when[1]}` : a.n === "III" ? "–" : ""}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- ACT I -->
+      <section id="act-1" class="act act--1" aria-labelledby="act-1-h">
+        <header class="act__head">
+          <p class="act__n" aria-hidden="true">{acts[0].n}</p>
+          <div class="act__meta">
+            <p class="act__label">Act I</p>
+            <h2 id="act-1-h" class="act__title">{acts[0].title}</h2>
+          </div>
+          <p class="act__years" aria-label="Before 2024"><span>{acts[0].when[0]}</span></p>
+        </header>
+        <div class="act__body">
+          <figure class="transcript">
+            <figcaption>
+              <span>Prologue · dramatised</span>
+              <button class="replay" type="button" data-replay hidden>Replay the last day</button>
+            </figcaption>
+            <ol class="log">
+              {log.map((l) => (
+                <li class={`log__l log__l--${l.k}`} data-t={l.t}>
+                  {l.who && <span class="log__who">{l.who}</span>} <span class="log__text">{l.text}</span>
+                </li>
+              ))}
+            </ol>
+          </figure>
+          <p class="act__story rv">{origin}</p>
+        </div>
+      </section>
+
+      <!-- ACT II -->
+      <section id="act-2" class="act act--2" aria-labelledby="act-2-h">
+        <header class="act__head">
+          <p class="act__n" aria-hidden="true">{acts[1].n}</p>
+          <div class="act__meta">
+            <p class="act__label">Act II</p>
+            <h2 id="act-2-h" class="act__title">{acts[1].title}</h2>
+          </div>
+          <p class="act__years"><span>{b0}</span><span class="act__dash">–</span><span>{b1}</span></p>
+        </header>
+        <div class="act__body">
+          <article class="work rv" aria-labelledby="p-bricksmp">
+            <p class="work__k">Project · {bricksmp.when}</p>
+            <h3 id="p-bricksmp" class="work__name sr-only">{bricksmp.name}</h3>
+            <p class="work__desc">{bricksmp.description}</p>
+            <ul class="tags">{bricksmp.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+          {xpBy(bricksmp.name).map((x) => (
+            <article class="role rv">
+              <p class="role__when">{x.when}</p>
+              <h3 class="role__title">{x.title}, {x.place}</h3>
+              <ul class="role__pts">{x.points.map((p) => <li>{p}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ACT III -->
+      <section id="act-3" class="act act--3" aria-labelledby="act-3-h">
+        <header class="act__head">
+          <p class="act__n" aria-hidden="true">{acts[2].n}</p>
+          <div class="act__meta">
+            <p class="act__label">Act III</p>
+            <h2 id="act-3-h" class="act__title">{acts[2].title}</h2>
+          </div>
+          <p class="act__years"><span>{u0}</span><span class="act__dash">–</span></p>
+        </header>
+        <div class="act__body">
+          <p class="act__story rv">{aboutUnstable}</p>
+          <article class="work work--lead rv" aria-labelledby="p-unstable">
+            <p class="work__k">Project · {unstable.when}</p>
+            <h3 id="p-unstable" class="work__name">{unstable.name}</h3>
+            <p class="work__desc">{unstable.description}</p>
+            {unstable.address && (
+              <div class="join">
+                <p class="join__line"><span class="log__who">[Server]</span> Join at</p>
+                <button class="join__ip" type="button" data-copy={unstable.address}>
+                  <span class="join__addr">{unstable.address}</span>
+                  <span class="join__act" aria-hidden="true">Copy</span>
+                  <span class="sr-only">, copy address</span>
+                </button>
+                <p class="join__status" data-status hidden><i aria-hidden="true"></i><span></span></p>
+              </div>
+            )}
+            <ul class="work__links">
+              {unstable.links?.map(([label, href]) => (
+                <li><a class="cta" href={href} target="_blank" rel="noopener">Join the {label[0].toUpperCase() + label.slice(1)} <span aria-hidden="true">↗</span></a></li>
+              ))}
+            </ul>
+            <ul class="tags">{unstable.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+          {xpBy(unstable.name).map((x) => (
+            <article class="role rv">
+              <p class="role__when">{x.when}</p>
+              <h3 class="role__title">{x.title}, {x.place}</h3>
+              <ul class="role__pts">{x.points.map((p) => <li>{p}</li>)}</ul>
+            </article>
+          ))}
+          <p class="act__story rv">{aboutSylant}</p>
+          <article class="role rv">
+            <p class="role__when">{sylant.when}</p>
+            <h3 class="role__title">{sylant.title}, {sylant.place}</h3>
+            <ul class="role__pts">{sylant.points.map((p) => <li>{p}</li>)}</ul>
+          </article>
+
+          <section class="skills rv" aria-labelledby="skills-h">
+            <h3 id="skills-h" class="skills__h">What I work with</h3>
+            <dl>
+              {data.skills.map(([g, items]) => (
+                <div><dt>{g}</dt><dd>{(items as string[]).join(" · ")}</dd></div>
+              ))}
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <!-- EPILOGUE -->
+      <section id="contact" class="act act--4" aria-labelledby="contact-h">
+        <h2 id="contact-h" class="sr-only">Contact</h2>
+        <p class="epi__line rv"><span class="log__who">&lt;{data.name}&gt;</span></p>
+        <p class="pitch rv">{data.pitch}</p>
+        <ul class="contact rv">
+          {(data.contact as Contact[]).map(([k, v, href]) => (
+            <li>
+              <span class="contact__k">{k}</span>
+              {href ? <a href={href} rel={href.startsWith("http") ? "noopener" : undefined}>{v}</a> : <span class="contact__v">{v}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+      <p class="foot__intro"><a href="?intro=1">Watch the intro again</a></p>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      import "../scripts/story.ts";
+    </script>
+  </body>
+</html>
