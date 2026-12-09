@@ -20,7 +20,7 @@ tags); unknown commits become a patch bump. Rebuild after committing to `data.js
 
 Real material used (copied into `public/`): `web-unstablemc-site-fold.webp` (the UnstableMC site
 brick_bread built, before launch) and `stats-discord-members-1065-2026-11-09.webp`. Plugin facts
-(lively-npcs, unstableenvoys) come from the public GitHub via `/root/portfolio-assets/MANIFEST.md`.
+(lively-npcs; unstableenvoys is our fork of AxEnvoys) come from the public GitHub via `/root/portfolio-assets/MANIFEST.md`.
 
 Type: Source Serif 4 (prose), IBM Plex Mono (diffs only). Colours: #FFFFFF / #1F2328, diff green
 #1A7F37 on #DAFBE1, red #CF222E on #FFEBE9.
