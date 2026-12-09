@@ -1,27 +1,22 @@
 <!doctype html>
-<html lang="en" data-edition="pointer" data-motion="system">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%23121417%22/%3E%3Crect x=%223%22 y=%223%22 width=%224%22 height=%2210%22 fill=%22%232f5bff%22/%3E%3Crect x=%229%22 y=%223%22 width=%224%22 height=%224%22 fill=%22%23ff4f1a%22/%3E%3Crect x=%229%22 y=%229%22 width=%224%22 height=%224%22 fill=%22%23ffb000%22/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%231E2127%22/%3E%3Crect x=%223%22 y=%223%22 width=%2210%22 height=%2210%22 fill=%22none%22 stroke=%22%23FFB000%22 stroke-width=%222%22/%3E%3C/svg%3E" />
     <script>
-      // Edition + motion before first paint. Saved choice wins; else coarse pointers get the touch edition.
+      // Pick the edition before first paint. Without JS, CSS media queries pick pointer or touch.
       (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        try {
-          var q = new URLSearchParams(location.search).get("edition");
-          var e = /^(pointer|touch|controller)$/.test(q || "") ? q : localStorage.getItem("xp-edition");
-          if (!e) e = matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches ? "touch" : "pointer";
-          d.dataset.edition = e;
-          d.dataset.motion = localStorage.getItem("xp-motion") || "system";
-        } catch (err) {}
+        var q = new URLSearchParams(location.search).get("edition");
+        var e = /^(pointer|touch|controller)$/.test(q || "") ? q : location.hash === "#record" ? "pointer"
+          : matchMedia("(hover: hover) and (pointer: fine)").matches ? "pointer" : "touch";
+        document.documentElement.dataset.edition = e;
       })();
     </script>
     %sveltekit.head%
   </head>
-  <body data-sveltekit-preload-data="hover">
+  <body>
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>

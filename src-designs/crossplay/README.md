@@ -1,23 +1,23 @@
-# Crossplay
+# Crossplay (remake)
 
-UnstableMC lets Java, Bedrock and console players share one network. This page does the same for
-mice, thumbs and gamepads: one semantic document, three editions of its layout.
+Three editions that carry different content, picked by the device:
 
-- **Pointer**: dense index, Mona Sans condensed (wdth 75). Hovering a skill, project or job lights up
-  everything it connects to (tags from the data) and a hint trails the cursor (lerp 0.1).
-- **Touch**: thumb-sized cards in swipe rows (scroll-snap, no JS), regular width (wdth 100).
-- **Controller**: extended type (wdth 125) on dark tiles; a chunky ring snaps between tiles
-  (0.18 s power3.out). Arrow keys / d-pad / left stick move, Enter / south button selects,
-  Esc / east button goes back to the switch, `[` `]` / shoulder buttons jump sections. Entered from the
-  switch, by pressing an arrow key (once per session, until you pick an edition yourself) or when the
-  Gamepad API sees a pad. The pad is polled only while one is connected. Prompts use original, generic glyphs.
+- **Pointer** (`hover: hover` and `pointer: fine`): the full record on one dense screen: every job, every
+  server, the code on GitHub, and each skill attached to where it was used. Other designs link here as the CV
+  (`?edition=pointer`, or `#record` without JS).
+- **Touch** (everything else): six things, one per screen: the address with a copy button, the Discord,
+  one paragraph, the latest news (November 2026), email, and a link to the full record.
+- **Controller** (a gamepad connects, or chosen by hand): a four-item menu (Play, Who I am, Work with me,
+  Contact) on #1E2127. Arrow keys or the d-pad move an amber ring that snaps in 0.18 s; Enter or the bottom
+  face button picks. The pad is polled only while one is connected.
 
-Switching re-lays the same DOM with GSAP Flip (0.6 s expo.out, `easeReverse: "power2.in"`) while the
-`--wdth` font axis tweens alongside. Motion Off (or System + reduced motion) applies the layout instantly.
-`?edition=pointer|touch|controller` forces an edition. The default follows `(pointer: coarse)`.
+Each edition ends with "Also available for …" linking the other two. Switching by hand runs one GSAP Flip
+(0.6 s) between the elements the editions share (name, address, email). Nothing animates on load, and
+reduced motion makes the switch instant.
 
-- Stack: SvelteKit 3 (adapter-static, `paths.base = /designs/crossplay`, fully prerendered) + Svelte 5 + GSAP Flip.
+- Stack: SvelteKit 3 (adapter-static, `paths.base = /designs/crossplay`, prerendered) + Svelte 5 + GSAP Flip.
+- Type: Encode Sans only, width 75 / 100 / 125 per edition.
+- Real material: the UnstableMC Discord card by ezals (touch edition), public GitHub repos, the 11 Nov 2026
+  Folia stress test and the 7 Nov 2026 Discord member count (as text).
+- Gap: Part 3 asks for a capture of UnstableMC on a phone and on a console; none was in the material.
 - Build: `npm install && npm run build` → `../../designs/crossplay/`.
-- Content: `../shared/portfolio.json`.
-- Live status for play.unstablemc.gg: public `https://api.mcsrvstat.us/3/` (cached 60 s, hidden on failure).
-  A custom endpoint only needs `{ "online": true, "players": { "online": 8 } }`.

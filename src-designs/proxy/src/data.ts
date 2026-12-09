@@ -3,17 +3,19 @@ import data from "../../shared/portfolio.json";
 export const P = data;
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const href = (slug: string) => (slug === "hub" ? BASE : `${BASE}${slug}/`);
+export const media = (f: string) => `${BASE}media/${f}`;
+export const PAGES = ["projects", "work", "contact"] as const;
+export type Slug = "hub" | (typeof PAGES)[number];
 
-const info = Object.fromEntries(P.info) as Record<string, string>;
-
-/** The backends behind the proxy. Line one of each MOTD is decorative; line two comes from the data. */
-export const servers = [
-  { slug: "about", motd: ["the person behind the proxy", info.Role] },
-  { slug: "projects", motd: ["servers I built and run", P.projects.map((p) => p.name).join(" · ")] },
-  { slug: "experience", motd: ["where I've been online", [...new Set(P.experience.map((e) => e.place))].join(" · ")] },
-  { slug: "skills", motd: ["loaded plugins", P.skills.map(([g]) => g).join(" · ")] },
-  { slug: "contact", motd: ["open for transfers", P.contact.map(([k]) => k).join(" · ")] },
-] as const;
-
-export type Slug = "hub" | (typeof servers)[number]["slug"];
 export const unstable = P.projects.find((p) => p.address)!;
+export const smp = P.projects.find((p) => !p.address)!;
+export const job = (place: string) => P.experience.find((e) => e.place === place)!;
+export const discord = unstable.links?.find(([k]) => k === "discord")?.[1];
+
+/** Public repos (from the GitHub profile, collected 2026-12-09). Descriptions are the repo's own. */
+export const repos = [
+  { name: "lively-npcs", when: "Oct 2026", what: "Paper 26.3 NPCs that look at you, wave, beckon and talk, with a web animation editor." },
+  { name: "unstableenvoys", when: "Oct 2026", what: "Envoy supply drops for UnstableMC." },
+  { name: "Brick-MapProtect", when: "Jul 2026", what: "Stops players who aren't opped from breaking a map's original blocks." },
+];
+export const gh = (repo: string) => `https://github.com/Brick-Bread/${repo}`;

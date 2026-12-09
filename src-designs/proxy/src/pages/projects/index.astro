@@ -1,24 +1,42 @@
 ---
 import Shell from "../../layouts/Shell.astro";
-import Backend from "../../components/Backend.astro";
-import Address from "../../components/Address.astro";
-import { P } from "../../data";
+import { href, media, unstable, smp, job, discord, repos, gh } from "../../data";
+const u = job("UnstableMC"), b = job("brickSMP");
 ---
-<Shell slug="projects">
-  <Backend slug="projects">
-    <ol class="projects">
-      {P.projects.map((p, i) => (
-        <li class="project">
-          <p class="project__when label">{p.when}</p>
-          <h2 class="project__name">{p.name}</h2>
-          <div class="project__body">
-            <p class="project__desc">{p.description}</p>
-            <p class="project__tags"><span class="visually-hidden">Built with: </span>{p.tags.join(" / ")}</p>
-            {p.address && <Address />}
-            {!p.address && p.links?.map(([k, u]) => <a class="ext" href={u} rel="noopener">{k} ↗</a>)}
-          </div>
-        </li>
-      ))}
-    </ol>
-  </Backend>
+<Shell slug="projects" description="UnstableMC and brickSMP, side by side, and the plugins on my GitHub.">
+  <article class="page page--projects">
+    <h1 class="page__title" style="view-transition-name: page-projects">Projects</h1>
+    <p class="page__first">Two servers so far. One of them I started on my own, and the other I run with a team.</p>
+
+    <table class="compare">
+      <caption class="visually-hidden">{unstable.name} and {smp.name} compared</caption>
+      <thead>
+        <tr><td></td><th scope="col">{unstable.name}</th><th scope="col">{smp.name}</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Me</th><td data-col={unstable.name}>{u.title}, {u.when}</td><td data-col={smp.name}>{b.title}, {b.when}</td></tr>
+        <tr><th scope="row">What it is</th><td data-col={unstable.name}>{unstable.description}</td><td data-col={smp.name}>{smp.description}</td></tr>
+        <tr><th scope="row">Built with</th><td data-col={unstable.name}>{unstable.tags.join(", ")}</td><td data-col={smp.name}>{smp.tags.join(", ")}</td></tr>
+        <tr><th scope="row">Where</th>
+          <td data-col={unstable.name}><span class="addr">{unstable.address}</span>{discord && <> and the <a href={discord} rel="noopener">Discord</a></>}</td>
+          <td data-col={smp.name}>It ran until 2026. The old site is on <a href={gh("brickworks-site")} rel="noopener">GitHub</a>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure class="shot">
+      <img src={media("web-unstablemc-status-fold.webp")} width="1440" height="900" loading="lazy" alt="The status page on unstablemc.gg: 'All servers online', then a row of green uptime bars for the Network and Lobby servers." />
+      <figcaption>The status page I built for unstablemc.gg.</figcaption>
+    </figure>
+
+    <section class="repos" aria-labelledby="repos-title">
+      <h2 id="repos-title">Plugins on my GitHub</h2>
+      <ul>
+        {repos.map((r) => (
+          <li><a href={gh(r.name)} rel="noopener">{r.name}</a> <span class="repos__when">{r.when}</span><br />{r.what}</li>
+        ))}
+      </ul>
+    </section>
+    <p class="page__back"><a href={href("hub")}>Back to the hub</a></p>
+  </article>
 </Shell>

@@ -1,19 +1,16 @@
 ---
 import Shell from "../../layouts/Shell.astro";
-import Backend from "../../components/Backend.astro";
 import { P } from "../../data";
+const c = Object.fromEntries(P.contact.map(([k, v, u]) => [k, { v, u }])) as Record<string, { v: string; u?: string }>;
 ---
-<Shell slug="contact">
-  <Backend slug="contact">
-    <p class="contact__pitch">{P.pitch}</p>
-    <ul class="contacts">
-      {P.contact.map(([k, v, u]) => (
-        <li class="contact">
-          <span class="label">{k}</span>
-          {u ? <a href={u} rel={u.startsWith("http") ? "noopener" : undefined}>{v}</a> : <span class="contact__plain">{v}</span>}
-          {!u && <button type="button" class="contact__copy" data-copy={v} aria-label={`Copy ${k} username ${v}`}><span data-copy-label>copy</span></button>}
-        </li>
-      ))}
+<Shell slug="contact" description="Email, Discord or GitHub.">
+  <article class="page page--contact">
+    <h1 class="page__title" style="view-transition-name: page-contact">Contact</h1>
+    <p class="page__first">For a plugin, a server, or hosting through Sylant, any of these reaches me.</p>
+    <ul class="lines">
+      <li>Email me at <a href={c.email.u}>{c.email.v}</a></li>
+      <li>On Discord I'm <strong>{c.discord.v}</strong></li>
+      <li>My code is at <a href={c.github.u} rel="noopener">{c.github.v}</a></li>
     </ul>
-  </Backend>
+  </article>
 </Shell>

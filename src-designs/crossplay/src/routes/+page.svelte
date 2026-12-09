@@ -1,206 +1,164 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import Glyph from "../lib/Glyph.svelte";
-  import { P, info, unstable, discord, projectKeys, jobKeys, skillKey, skillHint, projectHint, jobHint, gib } from "../lib/content";
-  import { start, type Edition, type Motion } from "../lib/editions";
+  import { asset } from "$app/paths";
+  import { P, unstable, smp, discordUrl, contact, job, repos, usedFor, alsoUsed, gh } from "../lib/content";
+  import { start, type Edition } from "../lib/run";
 
-  const EDITIONS: { id: Edition; label: string; note: string }[] = [
-    { id: "pointer", label: "Pointer", note: "Dense. Hover anything for where it's used." },
-    { id: "touch", label: "Touch", note: "Thumb-sized cards. Swipe each row." },
-    { id: "controller", label: "Controller", note: "Arrow keys or a gamepad. The ring follows." },
-  ];
-  const MOTIONS: Motion[] = ["system", "on", "off"];
-
-  let edition: Edition = $state("pointer");
-  let motion: Motion = $state("system");
-  let padName = $state("");
+  const NAMES: Record<Edition, string> = { pointer: "pointer", touch: "touch", controller: "controller" };
+  let edition: Edition | null = $state(null);
+  let hasPad = $state(false);
   let api: ReturnType<typeof start> | null = null;
-
   onMount(() => {
-    api = start({
-      onEdition: (e) => (edition = e),
-      onMotion: (m) => (motion = m),
-      onPad: (n) => (padName = n),
-    });
+    api = start({ onEdition: (e) => (edition = e), onPad: (p) => (hasPad = p) });
     return () => api?.destroy();
   });
 
-  const note = $derived(EDITIONS.find((e) => e.id === edition)!.note);
+  const sylant = job("Sylant"), um = job("UnstableMC"), bs = job("brickSMP");
+  const servers = P.servers;
+  const game = servers.find((s) => s.name === "game")!, build = servers.find((s) => s.name === "build")!, store = servers.find((s) => s.name === "storage")!;
+  const others = (e: Edition) => (["pointer", "touch", "controller"] as Edition[]).filter((x) => x !== e);
 </script>
 
 <svelte:head>
   <title>brick_bread — Crossplay</title>
-  <meta name="description" content={P.about[0]} />
+  <meta name="description" content="brick_bread: Minecraft server developer. UnstableMC, brickSMP, Sylant." />
 </svelte:head>
 
-<a class="skip" href="#main">Skip to content</a>
+{#snippet switcher(e: Edition)}
+  <p class="also">
+    Also available for
+    <a href="?edition={others(e)[0]}" data-edition-set={others(e)[0]} onclick={(ev) => { ev.preventDefault(); api?.choose(others(e)[0]); }}>{NAMES[others(e)[0]]}</a>
+    and
+    <a href="?edition={others(e)[1]}" data-edition-set={others(e)[1]} onclick={(ev) => { ev.preventDefault(); api?.choose(others(e)[1]); }}>{NAMES[others(e)[1]]}</a>.
+  </p>
+  <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+{/snippet}
 
-<header class="bar" data-flip="bar">
-  <a class="bar__name" href="#main">{P.name}</a>
-  <div class="bar__controls">
-    <div class="switch" role="radiogroup" aria-label="Edition">
-      {#each EDITIONS as e}
-        <button
-          type="button"
-          role="radio"
-          class="switch__btn"
-          aria-checked={edition === e.id}
-          data-edition-set={e.id}
-          onclick={() => api?.setEdition(e.id)}
-        >
-          <Glyph name={e.id} />
-          <span>{e.label}</span>
-        </button>
-      {/each}
-    </div>
-    <div class="motion" role="group" aria-label="Motion">
-      <span class="motion__label" aria-hidden="true">Motion</span>
-      {#each MOTIONS as m}
-        <button type="button" aria-pressed={motion === m} onclick={() => api?.setMotion(m)}>{m[0].toUpperCase() + m.slice(1)}</button>
-      {/each}
-    </div>
-  </div>
-</header>
+<!-- ═════════ POINTER: the full record on one screen ═════════ -->
+<div class="ed ed--pointer" id="record" data-ed="pointer">
+  <a class="skip" href="#rec-work">Skip to work</a>
+  <header class="rec-head">
+    <h1 class="rec-name" data-flip-id="name">{P.name}</h1>
+    <p class="rec-lead">Minecraft server developer. Co-owner and lead developer of {unstable.name} since {um.when.split(" –")[0]}, in sales at {sylant.place} since {sylant.when.split(" –")[0]}.</p>
+    <p class="rec-contact"><a href={contact.email.u} data-flip-id="email">{contact.email.v}</a><a href={contact.github.u} rel="noopener">{contact.github.v}</a><span>Discord {contact.discord.v}</span></p>
+  </header>
 
-<main id="main" tabindex="-1">
-  <section class="hero" aria-labelledby="hero-name">
-    <p class="hero__edition label" data-flip="ed"><span class="hero__ed">{edition} edition</span> <span class="hero__note">{note}</span></p>
-    <h1 id="hero-name" class="hero__name" data-flip="name">{P.name}</h1>
-    <div class="hero__meta" data-flip="meta">
-      <p class="hero__role">{info.Role}<br />{info.Work}</p>
-      <p class="hero__about">{P.about[0]}</p>
-    </div>
-    <div class="tile tile--join" data-nav data-flip="join" tabindex="-1">
-      <p class="label">Join {unstable.name} from Java, Bedrock or console</p>
-      <button type="button" class="ip" data-primary data-copy={unstable.address} aria-label={`Copy server address ${unstable.address}`}>
-        <span class="ip__text">{unstable.address}</span>
-        <span class="ip__act" data-copy-label>Copy</span>
-      </button>
-      <div class="join__row">
-        {#if discord}<a class="link" href={discord[1]} rel="noopener">Discord ↗</a>{/if}
-        <p class="status" data-status hidden><span class="status__dot" aria-hidden="true"></span><span data-status-text></span></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" class="sec" aria-labelledby="h-about">
-    <h2 id="h-about" class="sec__head" data-flip="h-about"><span class="sec__n">01</span> About</h2>
-    <div class="row">
-      {#each P.about.slice(1) as para, i}
-        <article class="tile tile--text" data-nav data-flip={`about-${i}`} tabindex="-1">
-          <p class="tile__kicker label">{String(i + 1).padStart(2, "0")} / {String(P.about.length - 1).padStart(2, "0")}</p>
-          <p class="tile__text">{para}</p>
-        </article>
-      {/each}
-      <article class="tile tile--facts" data-nav data-flip="facts" tabindex="-1">
-        <h3 class="tile__title">At a glance</h3>
-        <dl class="facts">
-          {#each P.info as [k, v]}<div><dt>{k}</dt><dd>{v}</dd></div>{/each}
-        </dl>
-      </article>
-      <article class="tile tile--machines" data-nav data-flip="machines" tabindex="-1">
-        <h3 class="tile__title">Machines</h3>
-        <ul class="machines">
-          {#each P.servers as m}
-            <li>
-              <span class="machines__name">{m.name}</span>
-              <span class="machines__spec">{"cpu" in m && m.cpu ? `${m.cpu} · ${m.cores} cores · ${m.memGiB} GiB` : "storage"}</span>
-              <span class="machines__disk"><span class="bar-meter" style={`--v:${(m.diskUsedGiB / m.diskGiB) * 100}%`} aria-hidden="true"></span>{gib(m.diskUsedGiB)} / {gib(m.diskGiB)}</span>
-            </li>
-          {/each}
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="projects" class="sec" aria-labelledby="h-projects">
-    <h2 id="h-projects" class="sec__head" data-flip="h-projects"><span class="sec__n">02</span> Projects</h2>
-    <div class="row">
-      {#each P.projects as p}
-        <article class="tile tile--project" data-nav data-flip={`p-${p.name}`} data-keys={projectKeys(p)} data-hint={projectHint(p)} tabindex="-1">
-          <p class="tile__kicker label">{p.when}</p>
-          <h3 class="tile__title tile__title--big">{p.name}</h3>
-          <p class="tile__text">{p.description}</p>
-          <ul class="chips">{#each p.tags as t}<li>{t}</li>{/each}</ul>
-          {#if p.address}
-            <p class="tile__actions">
-              <button type="button" class="link" data-copy={p.address} aria-label={`Copy ${p.address}`}><span data-copy-label>Copy</span> {p.address}</button>
-              {#each p.links ?? [] as [k, u]}<a class="link" href={u} rel="noopener" data-primary>{k} ↗</a>{/each}
-            </p>
-          {/if}
-        </article>
-      {/each}
-    </div>
-  </section>
-
-  <section id="experience" class="sec" aria-labelledby="h-experience">
-    <h2 id="h-experience" class="sec__head" data-flip="h-experience"><span class="sec__n">03</span> Experience</h2>
-    <div class="row">
+  <div class="rec-grid">
+    <section id="rec-work" aria-labelledby="h-work">
+      <h2 id="h-work">Work</h2>
       {#each P.experience as e}
-        <article class="tile tile--job" data-nav data-flip={`e-${e.place}`} data-keys={jobKeys(e)} data-hint={jobHint(e)} tabindex="-1">
-          <p class="tile__kicker label">{e.when}</p>
-          <h3 class="tile__title">{e.title}</h3>
-          <p class="tile__place">{e.place}</p>
-          <ul class="points">{#each e.points as pt}<li>{pt}</li>{/each}</ul>
-        </article>
+        <div class="rec-item">
+          <h3>{e.title}, {e.place}</h3>
+          <p class="when">{e.when}</p>
+          {#if e.place === sylant.place}{#each e.points as pt}<p>{pt}</p>{/each}{/if}
+        </div>
       {/each}
-    </div>
-  </section>
+    </section>
 
-  <section id="skills" class="sec" aria-labelledby="h-skills">
-    <h2 id="h-skills" class="sec__head" data-flip="h-skills"><span class="sec__n">04</span> Skills</h2>
-    <div class="row">
-      {#each P.skills as [group, list]}
-        <article class="tile tile--skills" data-nav data-flip={`s-${group}`} tabindex="-1">
-          <h3 class="tile__kicker label">{group}</h3>
-          <ul class="skills">
-            {#each list as s}
-              <li data-keys={skillKey(s)} data-hint={skillHint(s) || undefined}>{s}</li>
-            {/each}
-          </ul>
-        </article>
-      {/each}
-    </div>
-  </section>
+    <section aria-labelledby="h-servers">
+      <h2 id="h-servers">Servers</h2>
+      <div class="rec-item">
+        <h3>{unstable.name}</h3>
+        <p class="when">{unstable.when}</p>
+        <p>{unstable.description}</p>
+        <p>Join at <strong data-flip-id="addr">{unstable.address}</strong>, or on console add PlayUnstableMC as a friend. <a href={discordUrl} rel="noopener">Discord</a>.</p>
+      </div>
+      <div class="rec-item">
+        <h3>{smp.name}</h3>
+        <p class="when">{smp.when}</p>
+        <p>{smp.description}</p>
+      </div>
+      <div class="rec-item">
+        <h3>Hardware</h3>
+        <p>Game box: {game.cpu}, {game.cores} cores, {game.memGiB} GiB RAM. Build box: {build.cpu}, {build.cores} cores, {build.memGiB} GiB. Storage: {store.diskUsedGiB / 1000} TB used of {store.diskGiB / 1000} TB.</p>
+      </div>
+    </section>
 
-  <section id="contact" class="sec sec--contact" aria-labelledby="h-contact">
-    <h2 id="h-contact" class="sec__head" data-flip="h-contact"><span class="sec__n">05</span> Contact</h2>
-    <p class="pitch" data-flip="pitch">{P.pitch}</p>
-    <div class="row">
-      {#each P.contact as [k, v, u]}
-        <article class="tile tile--contact" data-nav data-flip={`c-${k}`} tabindex="-1">
-          <p class="tile__kicker label">{k}</p>
-          {#if u}
-            <a class="tile__contact" href={u} data-primary rel={u.startsWith("http") ? "noopener" : undefined}>{v}</a>
-          {:else}
-            <p class="tile__contact">{v}</p>
-            <button type="button" class="link" data-primary data-copy={v} aria-label={`Copy ${k} username ${v}`}><span data-copy-label>Copy</span></button>
-          {/if}
-        </article>
-      {/each}
-    </div>
-  </section>
-</main>
+    <section aria-labelledby="h-code">
+      <h2 id="h-code">Code on GitHub</h2>
+      <ul class="repos">
+        {#each repos as r}
+          <li><a href={gh(r.name)} rel="noopener">{r.name}</a>, {r.what}. <span class="when">{r.lang}{r.when ? `, ${r.when}` : ""}</span></li>
+        {/each}
+      </ul>
+    </section>
 
-<footer class="foot">
-  <p>{info.Role}. Built with SvelteKit and GSAP Flip.</p>
-  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-</footer>
-
-<!-- controller edition furniture -->
-<div class="ring" aria-hidden="true"></div>
-<div class="prompts" aria-hidden="true">
-  {#if padName}
-    <span><Glyph name="dpad" /> Move</span>
-    <span><Glyph name="face" lit="south" /> Select</span>
-    <span><Glyph name="face" lit="east" /> Back</span>
-    <span><Glyph name="shoulder" /> Section</span>
-  {:else}
-    <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move</span>
-    <span><kbd>Enter</kbd> Select</span>
-    <span><kbd>Esc</kbd> Back</span>
-    <span><kbd>[</kbd><kbd>]</kbd> Section</span>
-  {/if}
+    <section aria-labelledby="h-skills">
+      <h2 id="h-skills">What I've used, and where</h2>
+      <dl class="used">
+        {#each usedFor as [k, v]}<div><dt>{k}</dt><dd>{v}</dd></div>{/each}
+      </dl>
+      <p class="also-used">Also: {alsoUsed.join(", ")}.</p>
+    </section>
+  </div>
+  <footer class="ed-foot">{@render switcher("pointer")}</footer>
 </div>
-<div class="hint" aria-hidden="true"></div>
-<p class="toast" role="status" aria-live="polite"></p>
+
+<!-- ═════════ TOUCH: six things, one per screen ═════════ -->
+<div class="ed ed--touch" data-ed="touch">
+  <section class="screen screen--addr" aria-labelledby="t-addr">
+    <h1 class="visually-hidden">{P.name}</h1>
+    <h2 id="t-addr" class="t-big" data-flip-id="addr">{unstable.address}</h2>
+    <button type="button" class="t-btn" data-copy={unstable.address}><span data-copy-label>Copy address</span></button>
+    <p class="t-text t-text--small">On console, add PlayUnstableMC as a friend.</p>
+  </section>
+  <section class="screen" aria-labelledby="t-discord">
+    <h2 id="t-discord" class="t-mid">The Discord</h2>
+    <a class="t-btn t-btn--solid" href={discordUrl} rel="noopener">Join discord.gg/joinunstable</a>
+    <figure class="t-card">
+      <img src={asset("/media/promo-discord-card.webp")} width="1080" height="1080" alt="UnstableMC promo card: the UnstableMC logo, discord.gg/joinunstable, Join the Discord!" loading="lazy" />
+      <figcaption>Card by ezals / UnstableMC.</figcaption>
+    </figure>
+  </section>
+  <section class="screen" aria-labelledby="t-me">
+    <h2 id="t-me" class="t-mid" data-flip-id="name">{P.name}</h2>
+    <p class="t-text">I make the plugins for {unstable.name} and keep its servers running. Since December I also sell hosting at {sylant.place}.</p>
+  </section>
+  <section class="screen" aria-labelledby="t-news">
+    <h2 id="t-news" class="t-mid">November 2026</h2>
+    <p class="t-text">{unstable.name} moved to new hosting, and the Discord reached 1,065 members on the 7th.</p>
+  </section>
+  <section class="screen" aria-labelledby="t-mail">
+    <h2 id="t-mail" class="t-mid">Email</h2>
+    <a class="t-big t-link t-mail" href={contact.email.u} data-flip-id="email">{contact.email.v}</a>
+  </section>
+  <section class="screen screen--last" aria-labelledby="t-all">
+    <h2 id="t-all" class="t-mid">Everything else</h2>
+    <a class="t-btn" href="?edition=pointer#record" data-edition-set="pointer" onclick={(ev) => { ev.preventDefault(); api?.choose("pointer"); }}>Open the full record</a>
+    <footer class="ed-foot">{@render switcher("touch")}</footer>
+  </section>
+</div>
+
+<!-- ═════════ CONTROLLER: four items ═════════ -->
+<div class="ed ed--controller" data-ed="controller">
+  <h1 class="c-name" data-flip-id="name">{P.name}</h1>
+  <ul class="c-menu" role="menu" aria-label="Menu">
+    <li role="none">
+      <button type="button" role="menuitem" class="c-item" data-c="play" aria-describedby="c-play">
+        <span class="c-label">Play</span>
+        <span class="c-line" id="c-play"><span data-flip-id="addr">{unstable.address}</span>, or add PlayUnstableMC as a friend on console. <span class="c-act" data-copy-label>Pick it to copy the address.</span></span>
+      </button>
+    </li>
+    <li role="none">
+      <button type="button" role="menuitem" class="c-item" data-c="who" aria-describedby="c-who">
+        <span class="c-label">Who I am</span>
+        <span class="c-line" id="c-who">Lead developer on {unstable.name}. My first server was {smp.name}.</span>
+      </button>
+    </li>
+    <li role="none">
+      <button type="button" role="menuitem" class="c-item" data-c="work" aria-describedby="c-work">
+        <span class="c-label">Work with me</span>
+        <span class="c-line" id="c-work">Plugins in Java or Skript, or a hosting plan through {sylant.place}.</span>
+      </button>
+    </li>
+    <li role="none">
+      <button type="button" role="menuitem" class="c-item" data-c="contact" aria-describedby="c-contact">
+        <span class="c-label">Contact</span>
+        <span class="c-line" id="c-contact"><span data-flip-id="email">{contact.email.v}</span>, or {contact.discord.v} on Discord.</span>
+      </button>
+    </li>
+  </ul>
+  <p class="c-hint">{hasPad ? "D-pad to move, bottom face button to pick." : "Arrow keys to move, Enter to pick."}</p>
+  <footer class="ed-foot">{@render switcher("controller")}</footer>
+  <div class="c-ring" aria-hidden="true"></div>
+</div>

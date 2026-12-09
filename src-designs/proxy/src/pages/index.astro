@@ -1,48 +1,44 @@
 ---
 import Shell from "../layouts/Shell.astro";
-import Address from "../components/Address.astro";
-import { P, href, servers, unstable } from "../data";
-const info = Object.fromEntries(P.info) as Record<string, string>;
+import { P, href, media, unstable, job, PAGES } from "../data";
 ---
-<Shell slug="hub">
-  <section class="hub-hero" aria-labelledby="hub-title">
-    <p class="eyebrow">lobby · you joined the hub</p>
-    <h1 id="hub-title" class="hub-hero__name" data-hero-name>{P.name}</h1>
-    <div class="motd motd--hero">
-      <p>{info.Role} <span class="motd__sep">/</span> {info.Work}</p>
-      <p>{P.about[0]}</p>
-    </div>
-  </section>
+<Shell slug="hub" description="brick_bread: plugins and servers for UnstableMC, sales at Sylant.">
+  <div class="hub">
+    <figure class="config">
+      <figcaption>The <code>[servers]</code> block from a Velocity config, with this site's pages where the backend servers would go.</figcaption>
+      <pre class="config__file" aria-label="velocity.toml excerpt"><code><span class="t-sec">[servers]</span>
+<span class="t-com"># Configure your servers here. Each key represents the server's name, and the value
+# represents the IP address of the server to connect to.</span>
+{PAGES.map((p) => (
+  <span class="t-row"><a class="t-key" href={href(p)} style={`view-transition-name: page-${p}`}>{p}</a> = <span class="t-str">"{href(p)}"</span>{"\n"}</span>
+))}
+<span class="t-com"># In what order we should try servers when a player logs in or is kicked from a server.</span>
+try = [
+    <span class="t-str">"projects"</span>
+]</code></pre>
+    </figure>
 
-  <section class="hub-list" aria-labelledby="list-title">
-    <div class="hub-list__head">
-      <h2 id="list-title" class="label">Servers on this proxy <span class="count">{servers.length}</span></h2>
-      <p class="label label--muted">pick one to transfer</p>
-    </div>
-    <ol class="rows">
-      {servers.map((s, i) => (
-        <li class="row">
-          <a class="row__link" href={href(s.slug)} data-row>
-            <span class="row__idx">{String(i + 1).padStart(2, "0")}</span>
-            <span class="row__name" style={`view-transition-name: srv-${s.slug}`}>{s.slug}</span>
-            <span class="row__motd motd">
-              <span>{s.motd[0]}</span>
-              <span>{s.motd[1]}</span>
-            </span>
-            <span class="row__go" aria-hidden="true">
-              <span class="row__connect">connect</span>
-              <span class="row__arrow">→</span>
-            </span>
-            <span class="row__shake" aria-hidden="true">Connecting to {s.slug}<i></i><i></i><i></i><i></i></span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
+    <p class="hub__intro">
+      I co-own <strong>{unstable.name}</strong> and write its plugins. Since December I've also
+      been selling hosting at {job("Sylant").place}.
+    </p>
 
-  <section class="hub-join" aria-labelledby="join-title">
-    <h2 id="join-title" class="label">The real network</h2>
-    <p class="hub-join__lead">This site only pretends to be a network. {unstable.name} is the real one, open to Java, Bedrock and console players.</p>
-    <Address />
-  </section>
+    <section class="real" aria-labelledby="real-title">
+      <h2 id="real-title" class="real__line">This site only pretends to be a network. {unstable.name} is the real one.</h2>
+      <div class="real__body">
+        <figure class="real__clip">
+          <img src={media("clip-serverlist-poster.webp")} width="1280" height="720" loading="lazy" alt="A Minecraft multiplayer server list with Unstable SMP among other servers, its MOTD pointing to discord.gg/joinunstable." />
+          <figcaption>{unstable.name} in the multiplayer server list.</figcaption>
+        </figure>
+        <div class="real__text">
+          <p>The address is <strong class="addr">{unstable.address}</strong>. On console you add <strong>PlayUnstableMC</strong> as a friend instead.</p>
+          <p class="status" data-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import "../scripts/hub.ts";
+  </script>
 </Shell>

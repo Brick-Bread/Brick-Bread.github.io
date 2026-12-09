@@ -8,8 +8,7 @@
     "build": "node ../shared/gen-data.mjs && astro build"
   },
   "dependencies": {
-    "@fontsource-variable/golos-text": "^5.3.1",
-    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource-variable/recursive": "^5.3.1",
     "astro": "^7.4.14"
   }
 }

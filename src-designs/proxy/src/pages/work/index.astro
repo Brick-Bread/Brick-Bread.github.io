@@ -1,0 +1,22 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import { P, href } from "../../data";
+---
+<Shell slug="work" description="Where I've worked: Sylant, UnstableMC and brickSMP.">
+  <article class="page page--work">
+    <h1 class="page__title" style="view-transition-name: page-work">Work</h1>
+    <p class="page__first">All of it is Minecraft, newest first.</p>
+    <ol class="jobs">
+      {P.experience.map((e) => (
+        <li>
+          <p class="jobs__when">{e.when}</p>
+          <div>
+            <h2 class="jobs__what">{e.title}, {e.place}</h2>
+            {e.points.map((pt) => <p>{pt}</p>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="page__back"><a href={href("hub")}>Back to the hub</a></p>
+  </article>
+</Shell>

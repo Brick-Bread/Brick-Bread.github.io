@@ -1,26 +1,33 @@
 import data from "../../../shared/portfolio.json";
 
 export const P = data;
-export const info = Object.fromEntries(P.info) as Record<string, string>;
 export const unstable = P.projects.find((p) => p.address)!;
-export const discord = unstable.links?.find(([k]) => k === "discord");
+export const smp = P.projects.find((p) => !p.address)!;
+export const discordUrl = unstable.links?.find(([k]) => k === "discord")?.[1] ?? "";
+export const contact = Object.fromEntries(P.contact.map(([k, v, u]) => [k, { v, u }])) as Record<string, { v: string; u?: string }>;
+export const job = (place: string) => P.experience.find((e) => e.place === place)!;
+const skills = Object.fromEntries(P.skills) as Record<string, string[]>;
+export const gh = (repo: string) => `https://github.com/Brick-Bread/${repo}`;
 
-const norm = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
+/** Public repos on github.com/Brick-Bread (collected 2026-12-09). The descriptions paraphrase each repo's own. */
+export const repos = [
+  { name: "lively-npcs", when: "Oct 2026", lang: "Java", what: "Paper 26.3 NPCs that look at you, wave, beckon and talk, with a web animation editor" },
+  { name: "unstableenvoys", when: "Oct 2026", lang: "Java", what: "envoy supply drops for UnstableMC" },
+  { name: "Plan", when: "Oct 2026", lang: "Java", what: "a fork of Player Analytics for the RaiseAMob server" },
+  { name: "Brick-MapProtect", when: "Jul 2026", lang: "Java", what: "Paper/Spigot plugin that stops players who aren't opped from breaking a map's original blocks" },
+  { name: "WNotch", when: "", lang: "C#", what: "a dynamic notch for Windows 11, with plugins for store purchase alerts and panel server monitoring" },
+  { name: "RE-DITTY", when: "", lang: "Python", what: "a text-to-song web app" },
+  { name: "MaterialTV", when: "", lang: "Java", what: "a Material 3 launcher for Fire TV" },
+];
 
-/** Keys tie the same thing together across sections (a skill, the project that uses it, the job there). */
-export const projectKeys = (p: (typeof P.projects)[number]) => [p.name, ...p.tags].map(norm).join(" ");
-export const jobKeys = (e: (typeof P.experience)[number]) => norm(e.place);
-export const skillKey = (s: string) => norm(s);
-
-/** Pointer-edition hover hints, built only from the data. */
-export function skillHint(s: string) {
-  const used = P.projects.filter((p) => p.tags.some((t) => norm(t) === norm(s))).map((p) => p.name);
-  return used.length ? `${s}: in ${used.join(", ")}` : "";
-}
-export const projectHint = (p: (typeof P.projects)[number]) => `${p.name}: ${p.tags.join(", ")}`;
-export function jobHint(e: (typeof P.experience)[number]) {
-  const proj = P.projects.find((p) => p.name === e.place);
-  return proj ? `${e.place}: ${proj.when}` : `${e.place}: ${e.when}`;
-}
-
-export const gib = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(1)} TB` : `${n} GiB`);
+/** Skills, each attached to where it was used. Anything without a story goes in the last line. */
+export const usedFor: [string, string][] = [
+  ["Java", "lively-npcs, unstableenvoys, Brick-MapProtect, the Plan fork, MaterialTV, and UnstableMC's plugins"],
+  ["Skript", "UnstableMC's plugins, alongside Java"],
+  ["Paper", "lively-npcs (Paper 26.3) and Brick-MapProtect"],
+  ["Folia", "a stress test on 11 Nov 2026: 200 simulated players across 200 regions held a median of 20 TPS"],
+  ["Docker and Linux", "UnstableMC, where every game server runs in its own container"],
+  ["Python", "RE-DITTY"],
+];
+const named = new Set(["Java", "Skript", "Paper", "Folia", "Docker", "Linux", "Python"]);
+export const alsoUsed = Object.values(skills).flat().filter((s) => !named.has(s));
