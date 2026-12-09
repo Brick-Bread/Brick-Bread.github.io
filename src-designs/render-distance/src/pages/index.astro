@@ -3,21 +3,27 @@ import "@fontsource/tiny5/latin-400.css";
 import "@fontsource-variable/public-sans/wght.css";
 import "../styles/site.css";
 import data from "../../../shared/portfolio.json";
-import { words, chars } from "../lib/words";
+import { words } from "../lib/words";
 
 const d = data as any;
-const [lead, ...about] = d.about as string[];
-const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1);
-const gib = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(1)} TB` : `${n} GiB`);
-const discord = (p: any) => (p.links || []).find((l: string[]) => l[0] === "discord");
-const email = (d.contact as any[]).find((c) => c[0] === "email");
-const nav = [
-  ["about", "About"],
-  ["projects", "Projects"],
-  ["experience", "Experience"],
-  ["skills", "Skills"],
-  ["contact", "Contact"],
-];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const unstable = d.projects.find((p: any) => p.address);
+const discord = unstable.links.find((l: string[]) => l[0] === "discord")[1];
+const email = d.contact.find((c: string[]) => c[0] === "email");
+const github = d.contact.find((c: string[]) => c[0] === "github");
+const discordUser = d.contact.find((c: string[]) => c[0] === "discord");
+const gh = (repo: string) => `${github[2]}/${repo}`;
+
+// A picture that has a coarse far-away version and a resolved one.
+const pic = (name: string, alt: string, w: number, h: number) => ({ name, alt, w, h });
+const towers = pic("build-spawn-towers", "UnstableMC spawn: tall towers, trees and a parade balloon over the plaza", 1100, 578);
+const site = pic("web-unstablemc-site-fold", "The UnstableMC website home page, with the join address and a Copy the IP button", 1100, 688);
+const tps = pic("stats-tps-bar-2026-10-28", "In-game status bar reading RAM 1.3G of 13.6G, TPS 20.00, MSPT 0.63, ping 30 ms", 420, 96);
+const members = pic("stats-discord-members-1065-2026-11-09", "Graph of Discord members climbing from about 20 in late October to 1,065", 958, 450);
+const tiles = pic("stats-folia-bench-200p-tiles-2026-11-11", "Benchmark tiles: 200 players online, 200 regions ticking, median TPS 20, lowest region TPS 20, worst MSPT 0.97", 1100, 240);
+const grid = pic("stats-folia-region-grid-2026-11-11", "A grid of green, red and yellow dots, one per Folia region", 687, 584);
+
+const W = (s: string) => words(s);
 ---
 <!doctype html>
 <html lang="en">
@@ -25,199 +31,119 @@ const nav = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <meta name="color-scheme" content="light" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 4%22%3E%3Crect width=%224%22 height=%224%22 fill=%22%230e3b3d%22/%3E%3Crect x=%221%22 y=%221%22 width=%222%22 height=%222%22 fill=%22%23d8dbd6%22/%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#d8dbd6" />
+  <meta name="theme-color" content="#c9ced1" />
   <title>brick_bread — Render Distance</title>
-  <meta name="description" content={lead} />
-  <script is:inline>
-    // Before first paint: decide whether the chunk layer runs at all.
-    (function () {
-      var h = document.documentElement, m = "system";
-      try { m = localStorage.getItem("rd-motion") || "system"; } catch (e) {}
-      var reduce = m === "off" || (m === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-      h.dataset.motion = m;
-      h.classList.add("js");
-      if (!reduce) h.classList.add("rd-intro");
-      // Safety net: if the module never boots, show plain text.
-      setTimeout(function () { if (!window.__rd) h.classList.remove("rd-intro", "rd-on"); }, 4000);
-    })();
-  </script>
+  <meta name="description" content="brick_bread writes the plugins for UnstableMC and sells hosting at Sylant." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 4%22%3E%3Crect width=%224%22 height=%224%22 fill=%22%23c9ced1%22/%3E%3Crect x=%221%22 y=%221%22 width=%222%22 height=%222%22 fill=%22%230e3b43%22/%3E%3C/svg%3E" />
+  <script is:inline>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <main class="world" id="world">
 
-  <header class="hud" id="hud">
-    <a class="hud__name" href="#top" aria-label={`${d.name}, back to top`}>{d.name}</a>
-    <nav class="hud__nav" aria-label="Sections">
-      {nav.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}
-    </nav>
-    <div class="hud__controls">
-      <label class="rdist" for="rdist">
-        <span class="rdist__label">Render distance</span>
-        <input id="rdist" type="range" min="2" max="32" step="1" value="32" aria-describedby="rdist-help" />
-        <output id="rdist-out" for="rdist">32</output>
-      </label>
-      <p id="rdist-help" class="sr-only">Sets how far around your pointer the text resolves. 32 resolves the whole page.</p>
-      <div class="motion" role="group" aria-label="Motion">
-        <span class="motion__label" aria-hidden="true">Motion</span>
-        <button type="button" data-m="system" aria-pressed="true">System</button>
-        <button type="button" data-m="on" aria-pressed="false">On</button>
-        <button type="button" data-m="off" aria-pressed="false">Off</button>
-      </div>
-    </div>
-  </header>
-
-  <canvas class="fog" id="fog" aria-hidden="true"></canvas>
-  <p class="status" id="status" aria-hidden="true"></p>
-
-  <main id="main" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="hero-name">
-      <p class="tag" aria-hidden="true">Spawn chunk <span data-coord="hero-name">0, 0</span></p>
-      <h1 class="hero__name" id="hero-name" aria-label={d.name}><span aria-hidden="true" set:html={chars(d.name)} /></h1>
-      <p class="hero__lead" set:html={words(lead)} />
-      <dl class="facts">
-        {d.info.map(([k, v]: string[]) => (
-          <div class="facts__row">
-            <dt>{k}</dt>
-            <dd set:html={words(v)} />
-          </div>
-        ))}
-      </dl>
+    <section class="region spawn" id="spawn" aria-labelledby="spawn-h" style="--c:2;--r:2;--w:5;--h:2;--o:0">
+      <h1 id="spawn-h" class="spawn__name" set:html={W(d.name)} />
+      <p class="spawn__line" set:html={W("You're at spawn. I write the plugins for UnstableMC, which is the big area to the east, and I sell hosting at Sylant.")} />
+      <nav class="spawn__nav" aria-label="Places on this page">
+        <a href="#unstable" set:html={W("UnstableMC")} />
+        <a href="#folia" set:html={W("Folia test")} />
+        <a href="#sylant" set:html={W("Sylant")} />
+        <a href="#bricksmp" set:html={W("brickSMP")} />
+        <a href="#elsewhere" set:html={W("other projects")} />
+        <a href="#contact" set:html={W("contact")} />
+      </nav>
     </section>
 
-    <section class="sec" id="about" aria-labelledby="about-h">
-      <div class="sec__side">
-        <h2 id="about-h" class="sec__h" set:html={words("About")} />
-        <p class="tag" aria-hidden="true">Chunk <span data-coord="about-h">–</span></p>
-      </div>
-      <div class="sec__body prose">
-        {about.map((p) => <p set:html={words(p)} />)}
-      </div>
+    <section class="region contact" id="contact" aria-labelledby="contact-h" style="--c:2;--r:4;--w:5;--h:1;--o:1">
+      <h2 id="contact-h" class="sr-only">Contact</h2>
+      <p class="contact__mail"><span set:html={W("Email me at")} /> <a href={email[2]} set:html={W(email[1])} /></p>
+      <p class="contact__more">
+        <span set:html={W("or find me on Discord as")} /> <b set:html={W(discordUser[1])} />,
+        <span set:html={W("code at")} /> <a href={github[2]} rel="noopener" set:html={W(github[1])} />
+      </p>
     </section>
 
-    <section class="sec" id="projects" aria-labelledby="projects-h">
-      <div class="sec__side">
-        <h2 id="projects-h" class="sec__h" set:html={words("Projects")} />
-        <p class="tag" aria-hidden="true">Chunk <span data-coord="projects-h">–</span></p>
-      </div>
-      <div class="sec__body">
-        {d.projects.map((p: any) => {
-          const dc = discord(p);
-          return (
-            <article class="proj">
-              <header class="proj__head">
-                <h3 class="proj__name" set:html={words(p.name)} />
-                <p class="proj__when" set:html={words(p.when)} />
-              </header>
-              <p class="proj__desc" set:html={words(p.description)} />
-              {p.address && (
-                <div class="join">
-                  <span class="join__k">Server address</span>
-                  <code class="join__addr" id="addr">{p.address}</code>
-                  <button type="button" class="join__copy" data-copy={p.address} aria-describedby="addr">Copy address</button>
-                  {dc && <a class="join__link" href={dc[1]} rel="noopener">Join the {p.name} Discord</a>}
-                  <span class="join__toast" role="status" aria-live="polite"></span>
-                </div>
-              )}
-              <ul class="tags" aria-label="Built with">
-                {p.tags.map((t: string) => <li set:html={words(t)} />)}
-              </ul>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-
-    <section class="sec" id="experience" aria-labelledby="experience-h">
-      <div class="sec__side">
-        <h2 id="experience-h" class="sec__h" set:html={words("Experience")} />
-        <p class="tag" aria-hidden="true">Chunk <span data-coord="experience-h">–</span></p>
-      </div>
-      <ol class="sec__body jobs">
-        {d.experience.map((e: any) => (
-          <li class="job">
-            <p class="job__when" set:html={words(e.when)} />
-            <div>
-              <h3 class="job__title"><span set:html={words(e.title)} /> <span class="job__at" set:html={words("· " + e.place)} /></h3>
-              <ul class="job__points">
-                {e.points.map((pt: string) => <li set:html={words(pt)} />)}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="sec" id="skills" aria-labelledby="skills-h">
-      <div class="sec__side">
-        <h2 id="skills-h" class="sec__h" set:html={words("Skills")} />
-        <p class="tag" aria-hidden="true">Chunk <span data-coord="skills-h">–</span></p>
-      </div>
-      <div class="sec__body skills">
-        {d.skills.map(([k, items]: [string, string[]]) => (
-          <div class="skill">
-            <h3 class="skill__k">{label(k)}</h3>
-            <ul>{items.map((s) => <li set:html={words(s)} />)}</ul>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="sec" id="machines" aria-labelledby="machines-h">
-      <div class="sec__side">
-        <h2 id="machines-h" class="sec__h" set:html={words("Hardware")} />
-        <p class="tag" aria-hidden="true">Chunk <span data-coord="machines-h">–</span></p>
-      </div>
-      <div class="sec__body">
-        <table class="machines">
-          <caption class="sr-only">The machines UnstableMC runs on</caption>
-          <thead><tr><th scope="col">Box</th><th scope="col">CPU</th><th scope="col">Memory</th><th scope="col">Disk used</th></tr></thead>
-          <tbody>
-            {d.servers.map((s: any) => (
-              <tr>
-                <th scope="row" set:html={words(s.name)} />
-                <td set:html={words(s.cpu ? `${s.cpu} · ${s.cores} cores` : "—")} />
-                <td set:html={words(s.memGiB ? `${s.memGiB} GiB` : "—")} />
-                <td>
-                  <span set:html={words(`${gib(s.diskUsedGiB)} of ${gib(s.diskGiB)}`)} />
-                  <span class="bar" aria-hidden="true"><span style={`--v:${(s.diskUsedGiB / s.diskGiB) * 100}%`}></span></span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="sec contact" id="contact" aria-labelledby="contact-h">
-      <div class="sec__side">
-        <h2 id="contact-h" class="sec__h" set:html={words("Contact")} />
-        <p class="tag" aria-hidden="true">Chunk <span data-coord="contact-h">–</span></p>
-      </div>
-      <div class="sec__body">
-        <p class="pitch">
-          {email ? <a href={email[2]} set:html={words(d.pitch)} /> : <span set:html={words(d.pitch)} />}
+    <section class="region unstable" id="unstable" aria-labelledby="unstable-h" style="--c:7;--r:1;--w:9;--h:7;--o:2">
+      <div class="unstable__text">
+        <h2 id="unstable-h" class="big" set:html={W("UnstableMC")} />
+        <p class="when" set:html={W(`${unstable.when.replace("present", "now")}, co-owner and lead developer`)} />
+        <p set:html={W("A network for Java, Bedrock and console players. I write its custom plugins in Java and Skript and run the machine underneath. Every game server is its own Docker container, managed through a panel.")} />
+        <p class="join">
+          <span set:html={W("Join at")} /> <b class="addr" set:html={W(unstable.address)} />.
+          <span set:html={W("On console, add PlayUnstableMC as a friend. The Discord is")} /> <a href={discord} rel="noopener" set:html={W("discord.gg/joinunstable")} />.
         </p>
-        <ul class="contacts">
-          {d.contact.map(([k, v, href]: string[]) => (
-            <li>
-              <span class="contacts__k">{label(k)}</span>
-              {href ? <a href={href} rel={href.startsWith("http") ? "noopener" : undefined} set:html={words(v)} /> : <span set:html={words(v)} />}
-            </li>
-          ))}
+        <h3 class="small-h" set:html={W("Something I made this autumn")} />
+        <ul class="plugins">
+          <li><a href={gh("lively-npcs")} rel="noopener" set:html={W("lively-npcs")} /> <span set:html={W("NPCs on Paper that look at you, wave, beckon and talk. It has a web editor for their animations.")} /></li>
         </ul>
+        <figure class="fig fig--site">
+          <span class="pic"><img class="lo" src={`${base}img/${site.name}-lod.webp`} alt="" width={site.w} height={site.h} /><img class="hi" src={`${base}img/${site.name}.webp`} alt={site.alt} width={site.w} height={site.h} loading="lazy" decoding="async" /></span>
+          <figcaption set:html={W("I built the website as well.")} />
+        </figure>
+      </div>
+      <div class="unstable__media">
+        <figure class="fig fig--towers">
+          <span class="pic"><img class="lo" src={`${base}img/${towers.name}-lod.webp`} alt="" width={towers.w} height={towers.h} /><img class="hi" src={`${base}img/${towers.name}.webp`} alt={towers.alt} width={towers.w} height={towers.h} loading="lazy" decoding="async" /></span>
+          <figcaption set:html={W("Spawn.")} />
+        </figure>
+        <div class="proof">
+          <figure class="fig fig--tps">
+            <span class="pic"><img class="lo" src={`${base}img/${tps.name}-lod.webp`} alt="" width={tps.w} height={tps.h} /><img class="hi" src={`${base}img/${tps.name}.webp`} alt={tps.alt} width={tps.w} height={tps.h} loading="lazy" decoding="async" /></span>
+            <figcaption set:html={W("20.00 TPS, 0.63 MSPT on 28 Oct 2026.")} />
+          </figure>
+          <figure class="fig fig--members">
+            <span class="pic"><img class="lo" src={`${base}img/${members.name}-lod.webp`} alt="" width={members.w} height={members.h} /><img class="hi" src={`${base}img/${members.name}.webp`} alt={members.alt} width={members.w} height={members.h} loading="lazy" decoding="async" /></span>
+            <figcaption set:html={W("1,065 people in the Discord when I took this, 9 Nov 2026. Most of them joined in two weeks.")} />
+          </figure>
+        </div>
       </div>
     </section>
+
+    <section class="region folia" id="folia" aria-labelledby="folia-h" style="--c:2;--r:6;--w:4;--h:4;--o:3">
+      <h2 id="folia-h" class="mid" set:html={W("Folia test")} />
+      <p set:html={W("On 11 Nov 2026 I put Folia under 200 bots, one per region. Median TPS stayed at 20 and the worst region took 0.97 ms a tick. These were bots, not players.")} />
+      <figure class="fig fig--grid">
+        <span class="pic"><img class="lo" src={`${base}img/${grid.name}-lod.webp`} alt="" width={grid.w} height={grid.h} /><img class="hi" src={`${base}img/${grid.name}.webp`} alt={grid.alt} width={grid.w} height={grid.h} loading="lazy" decoding="async" /></span>
+      </figure>
+      <figure class="fig fig--tiles">
+        <span class="pic"><img class="lo" src={`${base}img/${tiles.name}-lod.webp`} alt="" width={tiles.w} height={tiles.h} /><img class="hi" src={`${base}img/${tiles.name}.webp`} alt={tiles.alt} width={tiles.w} height={tiles.h} loading="lazy" decoding="async" /></span>
+      </figure>
+    </section>
+
+    <section class="region sylant" id="sylant" aria-labelledby="sylant-h" style="--c:7;--r:9;--w:10;--h:1;--o:4">
+      <h2 id="sylant-h" class="mid" set:html={W("Sylant")} />
+      <p set:html={W("Since December 2026 I've worked in sales at Sylant, a Minecraft and VPS host. Owners tell me what they run and I help them pick the plan that fits.")} />
+    </section>
+
+    <section class="region bricksmp" id="bricksmp" aria-labelledby="bricksmp-h" style="--c:12;--r:11;--w:4;--h:3;--o:6">
+      <h2 id="bricksmp-h" class="mid" set:html={W("brickSMP")} />
+      <p class="when" set:html={W("2024 to 2026")} />
+      <p set:html={W("A server I used to play on shut down, so I made my own to replace it. brickSMP was my first server and the reason I started writing plugins.")} />
+    </section>
+
+    <section class="region elsewhere" id="elsewhere" aria-labelledby="elsewhere-h" style="--c:2;--r:11;--w:7;--h:3;--o:5">
+      <h2 id="elsewhere-h" class="mid" set:html={W("Other things on my GitHub")} />
+      <ul class="repos">
+        <li><a href={gh("Brick-MapProtect")} rel="noopener" set:html={W("Brick-MapProtect")} /> <span set:html={W("stops players who aren't opped from breaking a map's original blocks. Paper and Spigot.")} /></li>
+        <li><a href={gh("WNotch")} rel="noopener" set:html={W("WNotch")} /> <span set:html={W("a dynamic notch for Windows 11, in C#, with plugins for things like store purchase alerts.")} /></li>
+        <li><a href={gh("MaterialTV")} rel="noopener" set:html={W("MaterialTV")} /> <span set:html={W("a Material 3 launcher for Fire TV.")} /></li>
+        <li><a href={gh("RE-DITTY")} rel="noopener" set:html={W("RE-DITTY")} /> <span set:html={W("turns text into a song. Python.")} /></li>
+      </ul>
+    </section>
+
+    <footer class="region edge" style="--c:10;--r:13;--w:6;--h:1;--o:7">
+      <p set:html={W("Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.")} />
+      <p><span set:html={W("Same things in one plain column:")} /> <a href="https://brick-bread.me" set:html={W("brick-bread.me")} /></p>
+    </footer>
   </main>
 
-  <footer class="foot">
-    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    <p class="foot__hint">Text resolves in 64&#8239;px chunks around your pointer. Set render distance to 32 to load everything.</p>
-  </footer>
+  <div class="distance" id="distance" hidden>
+    <label for="rd">Render distance</label>
+    <input id="rd" type="range" min="2" max="32" step="1" value="32" />
+    <output id="rd-out" for="rd">32</output>
+  </div>
 
   <script>
-    import "../scripts/rd.ts";
+    import "../scripts/world.ts";
   </script>
 </body>
 </html>

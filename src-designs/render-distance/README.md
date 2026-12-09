@@ -1,28 +1,23 @@
-# Render Distance
+# Render Distance (remake)
 
-Direction 15 from `reports/Animated portfolio design patterns.md`.
+Part 3 brief #15 of `reports/AI design tells and how to avoid them.md`.
 
-The page is cut into 64 px chunks anchored to the document origin (48 px under 760 px wide).
-Words in chunks near the "player" resolve from Tiny5 pixel placeholders into Public Sans;
-chunks further out stay in fog. The player is the pointer, lerped at 0.08, or the focused
-element, or the viewport centre. Each chunk resolves over 300 ms after `distance × 40 ms`.
+The page is a two-dimensional map on 128 px chunks (17 × 14). You pan it with the scrollbars,
+trackpad, arrow keys, or by dragging empty ground. Spawn is top-left; UnstableMC is the big region
+to the east; the Folia test, Sylant, other projects and brickSMP sit further out.
 
-- Astro, static output, one vanilla TS module (`src/scripts/rd.ts`), no libraries.
-- Real text is always in the DOM. Each word is a `.w` span (wrapped at build time by
-  `src/lib/words.ts`); the pixel placeholder is a CSS `::after` with `content: attr(data-p) / ""`
-  so screen readers don't read it twice.
-- The light ground behind loaded chunks is a 2D canvas that redraws only while the player
-  moves or tiles are fading in.
-- Render distance slider: 2–32, persisted (`rd-r`). 32 loads everything.
-  Defaults: 6 with a mouse, 32 on touch or with reduced motion.
-- Motion toggle: System / On / Off, persisted (`rd-motion`). Off = no lerp, no fades.
-- Without JS everything is plain resolved text and the controls are hidden.
+- Everything on screen is always rendered. The default render distance is computed so it covers the
+  whole viewport; only chunks off-screen are coarse (Tiny5 placeholders, 20 px images scaled up
+  pixelated) and they resolve in 0.3 s as they come into range.
+- The slider (bottom-left) is the only control. Turning it down brings fog onto what you can see;
+  32 renders the whole map. Touch, reduced motion and phones use the maximum.
+- Below 760 px the map folds into one column, ordered by distance from spawn.
+- No JS: all text is plain HTML, all images full resolution, slider hidden.
+- Real material (copied into `public/img/`, from the owner's Nextcloud/GitHub): UnstableMC spawn
+  screenshot, the UnstableMC website he built, TPS bar (28 Oct 2026), Discord member graph
+  (9 Nov 2026), Folia stress-test tiles and region grid (11 Nov 2026).
+- Not used, because only the owner can supply it: the real `view-distance` / `simulation-distance`
+  from `server.properties` (the brief wants it quoted next to the slider).
 
-## Build
-
-```
-npm install
-npm run build   # regenerates ../shared/portfolio.json, writes ../../designs/render-distance/
-```
-
-`public/preview.png` is the gallery thumbnail (1280×800); it is copied into the build.
+Build: `npm install && npm run build` → `../../designs/render-distance/`. `public/preview.png` is the
+gallery thumbnail.

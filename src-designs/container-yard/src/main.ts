@@ -3,170 +3,101 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./style.css";
 import { bus, type BoxInfo } from "./bus";
 
-const html = document.documentElement;
-const boxes = Array.from(document.querySelectorAll<HTMLDetailsElement>("details.box"));
-const ends = Array.from(document.querySelectorAll<HTMLButtonElement>(".end"));
-const toast = document.getElementById("toast")!;
-const prefersReduce = matchMedia("(prefers-reduced-motion: reduce)");
-const small = matchMedia("(max-width: 900px)");
+const sections = Array.from(document.querySelectorAll<HTMLElement>(".dock .c"));
+const links = Array.from(document.querySelectorAll<SVGAElement>(".plan a.box"));
+const dock = document.getElementById("dock")!;
+const frame = document.getElementById("frame")!;
+const craneBtn = document.getElementById("crane") as HTMLButtonElement;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const narrow = matchMedia("(max-width: 900px)");
 
-const store = {
-  get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
-};
-
-// ---------- container metadata for the scene ----------
-bus.boxes = boxes.map<BoxInfo>((d) => ({
-  id: d.id,
-  label: d.dataset.label || "",
-  sub: d.dataset.sub || "",
-  code: d.dataset.code || "",
-  color: (d.dataset.color as BoxInfo["color"]) || "orange",
-  marks: JSON.parse(d.dataset.marks || "[]"),
-  live: d.hasAttribute("data-live-box"),
-}));
-
-// ---------- motion ----------
-function readMotion() {
-  const m = store.get("cy-motion") || "system";
-  html.dataset.motion = m;
-  bus.reduce = m === "off" || (m === "system" && prefersReduce.matches);
-  html.classList.toggle("still", bus.reduce);
-  setPressed("motion", m);
-  bus.emit("motion");
-}
-function setPressed(ctl: string, v: string) {
-  document.querySelectorAll<HTMLButtonElement>(`[data-ctl="${ctl}"] button`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
-}
-document.querySelectorAll<HTMLButtonElement>('[data-ctl="motion"] button').forEach((b) =>
-  b.addEventListener("click", () => { store.set("cy-motion", b.dataset.v!); readMotion(); }),
-);
-prefersReduce.addEventListener("change", readMotion);
-readMotion();
-
-// ---------- selection: details <-> yard ----------
-let current: string | null = null;
-function sync() {
-  const open = boxes.find((b) => b.open);
-  const id = open ? open.id : null;
-  ends.forEach((e) => {
-    const on = e.dataset.for === id;
-    e.classList.toggle("open", on);
-    e.setAttribute("aria-expanded", String(on));
+bus.boxes = sections
+  .filter((s) => s.dataset.box !== "gate")
+  .map<BoxInfo>((s) => {
+    const roof = document.querySelector<SVGRectElement>(`.plan--land a[data-box="${s.dataset.box}"] .roof`)!;
+    return {
+      id: s.dataset.box!,
+      label: s.querySelector("h2")!.textContent!.trim(),
+      color: roof.getAttribute("fill") || "#7e8489",
+      long: Number(roof.getAttribute("width")) > 300,
+      x: Number(roof.getAttribute("x")) + Number(roof.getAttribute("width")) / 2,
+      y: Number(roof.getAttribute("y")) + Number(roof.getAttribute("height")) / 2,
+    };
   });
-  if (id !== current) {
-    current = id;
-    bus.select(id);
-  }
-}
-boxes.forEach((b) => b.addEventListener("toggle", () => queueMicrotask(sync)));
 
-function openBox(id: string | null, reveal = true) {
-  const el = id ? (document.getElementById(id) as HTMLDetailsElement | null) : null;
-  if (!el) { boxes.forEach((b) => (b.open = false)); sync(); return; }
-  el.open = true;
-  sync();
-  if (reveal) {
-    const r = el.getBoundingClientRect();
-    const out = r.top < 70 || r.top > innerHeight - 120;
-    if (out) el.scrollIntoView({ block: small.matches ? "nearest" : "center", behavior: bus.reduce ? "auto" : "smooth" });
-  }
+function select(id: string, opts: { focus?: boolean; scroll?: boolean } = {}) {
+  const target = sections.find((s) => s.dataset.box === id) || sections[0];
+  sections.forEach((s) => s.classList.toggle("open", s === target));
+  links.forEach((a) => a.setAttribute("aria-current", String(a.dataset.box === target.dataset.box)));
+  bus.select(target.dataset.box === "gate" ? null : target.dataset.box!);
+  if (opts.scroll && narrow.matches) dock.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+  if (opts.focus) target.querySelector<HTMLElement>("h2")?.setAttribute("tabindex", "-1"), target.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
 }
-bus.openFromScene = (id) => openBox(id);
 
-ends.forEach((e) =>
-  e.addEventListener("click", () => {
-    const d = document.getElementById(e.dataset.for!) as HTMLDetailsElement;
-    d.open = !d.open;
-    sync();
-    if (d.open && !small.matches) openBox(d.id);
+document.querySelectorAll<SVGAElement>(".plan a").forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const id = (a.getAttribute("href") || "").replace("#c-", "");
+    history.replaceState(null, "", `#c-${id}`);
+    select(id, { focus: true, scroll: true });
   }),
 );
+bus.pick = (id) => { history.replaceState(null, "", `#c-${id}`); select(id, { scroll: true }); };
+addEventListener("hashchange", () => select(location.hash.replace("#c-", "")));
+select(location.hash.startsWith("#c-") ? location.hash.slice(3) : "me");
 
-// ---------- copy address ----------
-let tt = 0;
-document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) =>
-  btn.addEventListener("click", async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(btn.dataset.copy!); ok = true; } catch { /* no clipboard */ }
-    toast.textContent = ok ? `Copied ${btn.dataset.copy}` : `Address: ${btn.dataset.copy}`;
-    toast.classList.add("on");
-    clearTimeout(tt);
-    tt = window.setTimeout(() => toast.classList.remove("on"), 2200);
-  }),
-);
-
-// ---------- live status (public API, optional, never blocks) ----------
-const liveEl = document.querySelector<HTMLElement>("[data-live]");
-const addr = document.querySelector<HTMLElement>("[data-copy]")?.dataset.copy;
-if (liveEl && addr) {
-  const key = "cy-status";
-  const show = (s: { online: boolean; players?: number }) => {
-    liveEl.hidden = false;
-    liveEl.classList.toggle("off", !s.online);
-    liveEl.textContent = s.online ? `Online now${typeof s.players === "number" ? ` · ${s.players} playing` : ""}` : "Offline right now";
-    bus.live = s.online;
-    bus.emit("live");
-  };
+// ---------- the lamp on Network: real or absent ----------
+const lampEls = Array.from(document.querySelectorAll<SVGCircleElement>('[data-lamp="network"]'));
+const live = document.querySelector<HTMLElement>("[data-live]");
+const ago = (t: number) => {
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? "just now" : m === 1 ? "a minute ago" : `${m} minutes ago`;
+};
+function showStatus(s: { online: boolean; players?: number; t: number }) {
+  lampEls.forEach((l) => { l.classList.toggle("on", s.online); l.classList.toggle("off", !s.online); });
+  if (!live) return;
+  live.hidden = false;
+  live.textContent = s.online
+    ? `Up when this page checked ${ago(s.t)}${typeof s.players === "number" ? `, with ${s.players} ${s.players === 1 ? "person" : "people"} on` : ""}.`
+    : `It didn't answer when this page checked ${ago(s.t)}.`;
+}
+(async () => {
+  const key = "cy-status-v2";
   try {
     const c = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (c && Date.now() - c.t < 60_000) show(c.s);
+    if (c && Date.now() - c.t < 120_000) return showStatus(c);
   } catch { /* ignore */ }
   const ctl = new AbortController();
-  setTimeout(() => ctl.abort(), 6000);
-  fetch(`https://api.mcsrvstat.us/3/${addr}`, { signal: ctl.signal })
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((j) => {
-      const s = { online: !!j.online, players: j.players?.online };
-      show(s);
-      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), s })); } catch { /* ignore */ }
-    })
-    .catch(() => { /* stays hidden */ });
-}
-
-// ---------- 3D layer: loaded after content, only where it makes sense ----------
-function webgl() {
+  const timer = setTimeout(() => ctl.abort(), 6000);
   try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch { return false; }
-}
-const canGL = webgl();
-const saveData = (navigator as any).connection?.saveData === true;
-let unmount: null | (() => void) = null;
-let loading = false;
+    const r = await fetch("https://api.mcsrvstat.us/3/play.unstablemc.gg", { signal: ctl.signal });
+    if (!r.ok) return;
+    const j = await r.json();
+    const s = { online: !!j.online, players: j.players?.online, t: Date.now() };
+    showStatus(s);
+    sessionStorage.setItem(key, JSON.stringify(s));
+  } catch { /* no reading, no lamp */ } finally { clearTimeout(timer); }
+})();
 
-function want3D() {
-  const s = store.get("cy-3d");
-  if (!canGL) return false;
-  if (s) return s === "on";
-  return !small.matches && !saveData;
+// ---------- the crane, only when asked ----------
+function canGL() {
+  try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; }
 }
-const hint = document.getElementById("hint")!;
-async function apply3D() {
-  const on = want3D();
-  if (!on) hint.textContent = "Pick a container to open its doors.";
-  setPressed("three", on ? "on" : "off");
-  const threeCtl = document.querySelector<HTMLElement>('[data-ctl="three"]')!;
-  if (!canGL) threeCtl.hidden = true;
-  if (on && !unmount && !loading) {
-    loading = true;
-    const { mount } = await import("./scene/mount");
-    unmount = mount(document.getElementById("stage")!);
-    loading = false;
-    html.classList.add("three");
-    hint.textContent = "Pick a container. The crane brings it to the bay.";
-  } else if (!on && unmount) {
-    html.classList.remove("three");
+let unmount: null | (() => void) = null;
+if (canGL()) craneBtn.hidden = false;
+craneBtn.addEventListener("click", async () => {
+  if (unmount) {
     unmount();
     unmount = null;
+    frame.classList.remove("crane-on");
+    craneBtn.textContent = "Watch the crane";
+    return;
   }
-}
-document.querySelectorAll<HTMLButtonElement>('[data-ctl="three"] button').forEach((b) =>
-  b.addEventListener("click", () => { store.set("cy-3d", b.dataset.v!); apply3D(); }),
-);
-small.addEventListener("change", () => { if (!store.get("cy-3d")) apply3D(); });
-
-const idle = (cb: () => void) => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 300));
-if (document.readyState === "complete") idle(apply3D);
-else addEventListener("load", () => idle(apply3D), { once: true });
+  craneBtn.disabled = true;
+  bus.reduce = still.matches;
+  const { mount } = await import("./scene/mount");
+  frame.classList.add("crane-on");
+  unmount = mount(document.getElementById("stage")!);
+  craneBtn.disabled = false;
+  craneBtn.textContent = "Back to the plan";
+});

@@ -1,53 +1,32 @@
-# Container Yard
+# Container Yard (remake)
 
-Direction 5 from `reports/Animated portfolio design patterns.md`: every server on UnstableMC
-runs in its own Docker container, so every part of the page sits in its own box.
+Part 3 brief #5 of `reports/AI design tells and how to avoid them.md`.
 
-## How it's put together
+A top-down plan of the UnstableMC yard, drawn as SVG at build time (`content.mjs`), next to a dock
+that shows one container's text at a time.
 
-- **Content first.** `content.mjs` renders `../shared/portfolio.json` into `index.html` at build
-  time (Vite `transformIndexHtml`). Each container is a native `<details name="yard">` in the
-  "Manifest" list, so the page works with no JS and one box is open at a time.
-- **3D yard** (`src/scene/`): Vite + React Three Fiber + drei. Orthographic iso camera, clamped
-  orbit (±18°), `frameloop="demand"` so it renders only while something moves. The stack is one
-  `InstancedMesh` for bodies plus three instanced decal meshes (side markings, roof markings,
-  door ends) sampling a single canvas-painted atlas, so the yard is a handful of draw calls.
-- **Crane timeline** (GSAP): traverse 0.9 s `power3.inOut` → lower 0.35 s → lift 0.4 s
-  `power2.out` with a 2° `CustomWiggle` swing → traverse to the bay → set down → doors
-  0.6 s `back.out(1.1)`. Choosing another box reverses the timeline at `timeScale(1.5)`.
-- Markings: ISO 6346-valid codes (`BRKU 000001 9`, check digit computed), `22G1` size-type,
-  `:25565` / `:19132` and image names on the UnstableMC box. The office billboard lists
-  `data.servers`.
-- **Low tier** (no WebGL, small screens, Save-Data, or 3D switched off): the yard becomes CSS
-  container ends whose doors swing open in CSS 3D. On phones it's one horizontal row.
-- **Motion toggle** (System/On/Off, `cy-motion`): reduced motion skips the crane and opens the
-  doors instantly. **3D toggle** (`cy-3d`) follows Henry Lõiv's "Turn on 3D".
+- Containers are the public server names from unstablemc.gg/status: **Network** (the proxy),
+  **Lobby**, **Main** (the survival SMP), **Bedrock**. Plus **infra** (the machine they sit on) and
+  **brick_bread** (about). The gate at the yard's edge is contact. 20 ft and 40 ft boxes are drawn
+  to scale (30 plan px = 1 m).
+- Selecting a container opens its text in the dock, which slides in from the gate side (0.3 s, off
+  under reduced motion). Without JS the plan links jump to the sections, which are all visible.
+- Real material in `public/img/`: brick_bread's skin portrait, the status page he built, the spawn
+  screenshot, an in-game Main screenshot (29 Oct 2026), the Discord card by ezals, the Folia
+  stress-test tiles (11 Nov 2026) and a btop capture of the earlier 7950X box (9 Nov 2026).
+- **Lamp**: only Network has one. It lights from a public status query of `play.unstablemc.gg`
+  (cached 2 min, timestamped in words, absent on failure). Per-container lamps are left out because
+  there is no per-server data this page can read.
+  - The owner's own endpoint `https://unstablemc.gg/api/status.json`
+    (`{"online":true,"players":{"online":10,"max":10000},"checkedAt":"…"}`) would be better, but it
+    sends no CORS header. Adding `add_header Access-Control-Allow-Origin https://brick-bread.me;` in
+    nginx would let `src/main.ts` read it instead. For per-container lamps, extend it with
+    `"servers":[{"id":"network","up":true},{"id":"lobby","up":true},…]` (ids match `data-box`).
+- **Watch the crane** (top-right of the plan, only if WebGL exists) lazy-loads the R3F scene
+  (~350 KB gzip). It mirrors the plan's coordinates; the gantry fetches the selected container,
+  sets it down by the lane and opens the doors (0.9 s traverse `power3.inOut`, 0.4 s lift with a
+  2° wiggle, 0.6 s doors `back.out(1.1)`, reverse at 1.5×). Clicking a 3D container selects it.
+  Reduced motion places it instantly.
 
-## Live data
-
-Today the page calls the public `https://api.mcsrvstat.us/3/play.unstablemc.gg` client-side,
-caches it for 60 s in sessionStorage and, if it answers, shows "Online now · N playing" plus a
-lit lamp on the UnstableMC container. If it fails, nothing is shown.
-
-A self-hosted endpoint can replace it later. Expected shape (aggregated, nothing identifying):
-
-```json
-{
-  "online": true,
-  "players": 7,
-  "modes": [{ "id": "survival", "up": true }, { "id": "lobby", "up": true }],
-  "updated": "2026-12-08T22:00:00Z"
-}
-```
-
-`modes[].up` would light a lamp per running container; swap the URL in `src/main.ts`.
-
-## Build
-
-```
-npm install
-npm run build   # regenerates ../shared/portfolio.json, writes ../../designs/container-yard/
-```
-
-Built size: ~6 KB JS + 15 KB CSS up front; the 3D chunk (~354 KB gzip, three + R3F) loads
-after the page is idle, only when 3D is on. `public/preview.png` is the gallery thumbnail.
+Build: `npm install && npm run build` → `../../designs/container-yard/`. `public/preview.png` is the
+gallery thumbnail.

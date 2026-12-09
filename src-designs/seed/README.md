@@ -1,38 +1,27 @@
-# Seed
+# Seed (remake)
 
-Direction 7 from `reports/Animated portfolio design patterns.md`: worlds grow from a seed.
-The page's background is a contour map generated from `fnv1a("brick_bread:<UTC date>")`, so the map
-changes every day but is the same for everyone. Projects are pinned to summits, skills are
-"biomes", and the corner shows the seed plus X/Z/elevation under the pointer.
+Part 3 brief #7 of `reports/AI design tells and how to avoid them.md`: a printed map plate and its
+gazetteer.
 
-## How it's put together
+- The plate (≈62% width, neat line, A–H / 1–6 grid references) shows terrain generated from the seed
+  `fnv1a("brick_bread")`. Places push the land up or down where they sit (`shaping()` in
+  `src/noise.ts`), so the lake, the hill, the ridge and the island survive any seed.
+- `scripts/gen-fallback.ts` prints the plate for the name seed to `public/plate.svg` at build time
+  (marching squares, water tint as an embedded 1-px-per-cell PNG). That SVG is what everyone sees
+  first, with or without JS.
+- **Reroll** (below the plate) draws the same terrain function on a 2D canvas and tweens between
+  the two height fields over 2 s (sine in/out); labels and symbols don't move. "Back to
+  brick_bread's seed" returns. Reduced motion swaps instantly. Nothing else moves.
+- The gazetteer is alphabetical, with grid references computed from each place's position:
+  Brickhill (brickSMP), Folia Ridge (Folia stress test, 11 Nov 2026), Lively Wood (lively-npcs),
+  Map Keep (Brick-MapProtect), Notch Island (WNotch), Post (contact), Sylant, Unstable Water
+  (UnstableMC). Forks (AxEnvoys, Plan, BrickSMP repo) are deliberately not shown.
+- Overpass throughout; Overpass Italic only for the water feature, as on printed maps.
+- Real material: the "great sea" b-roll still by ezals (`public/img/great-sea.webp`), Discord count
+  from the 9 Nov 2026 screenshot, Folia numbers from the 11 Nov 2026 benchmark.
+- Not done: a second plate of the real brickSMP seed (the seed isn't available).
+- No three.js any more: the old WebGPU/TSL renderer was replaced by a 2D canvas because the plate is
+  small and bounded, which drops ~220 KB gzip and keeps the reroll identical to the printed SVG.
 
-- **One terrain function, three runtimes.** `src/noise.ts` (2D simplex, Ashima/Gustavson, 4-octave
-  fbm) runs in the browser for summit finding and the coordinate readout, and in Node at build time
-  (`scripts/gen-fallback.ts`, uses Node's built-in TS type stripping). `src/map.ts` is its TSL twin.
-- **Live map** (`src/map.ts`): Three.js 0.187 `WebGPURenderer` with a fullscreen TSL node shader
-  (`QuadMesh` + `MeshBasicNodeMaterial`). WebGPU where available, WebGL 2 backend otherwise
-  (automatic). Contours from `fract(h / interval)` with `fwidth` anti-aliasing, index contour every 5th,
-  shoreline, screen-space relief shading, survey grid, paper grain. Renders only on scroll, resize,
-  pointer lift (lerp 0.07) and tweens. No continuous loop.
-- **Leaders** (`src/leaders.ts`): every `[data-pin]` label finds the best nearby peak that isn't
-  under text, and a leader line draws to it with GSAP DrawSVG (0.8 s `expo.out`). Unclaimed peaks get
-  spot heights. Elevations are map units derived from the noise, not measurements.
-- **Reroll**: tweens `uSeedMix` between two seeds over 2 s `sine.inOut`; labels stay put, leaders
-  retract and redraw to the new peaks. "Today's seed" goes back.
-- **Intro**: land rises out of the sea over 2 s, then the leaders draw.
-- **Fallback**: `public/fallback.svg` (marching squares over the default `brick_bread` seed,
-  ~99 KB gzip) is the CSS background. It's used without JS, without WebGL/WebGPU, under Save-Data,
-  and with reduced motion or Motion: Off; reroll and coordinates are hidden then.
-- Motion toggle: System / On / Off, persisted as `seed-motion`.
-
-## Build
-
-```
-npm install
-npm run build   # portfolio.json → fallback.svg → ../../designs/seed/
-```
-
-Up front: ~34 KB gzip JS (GSAP + DrawSVG + noise) and 3 KB CSS. The renderer chunk
-(three/webgpu + TSL, ~221 KB gzip) loads only when the live map is used.
-`public/preview.png` is the gallery thumbnail.
+Build: `npm install && npm run build` (regenerates portfolio.json and plate.svg) →
+`../../designs/seed/`. `public/preview.png` is the gallery thumbnail.

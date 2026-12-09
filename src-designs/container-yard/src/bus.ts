@@ -1,14 +1,13 @@
-// Tiny bridge between the HTML manifest and the 3D yard.
-export type BoxInfo = { id: string; label: string; sub: string; code: string; color: "orange" | "navy" | "rust"; marks: string[]; live: boolean };
-type Ev = "select" | "motion" | "live";
+// Bridge between the plan and the optional 3D crane.
+export type BoxInfo = { id: string; label: string; color: string; long: boolean; x: number; y: number };
+type Ev = "select";
 
 const subs = new Map<Ev, Set<() => void>>();
 export const bus = {
   boxes: [] as BoxInfo[],
   selected: null as string | null,
   reduce: false,
-  live: null as boolean | null,
-  openFromScene: (_id: string | null) => {},
+  pick: (_id: string) => {},
   select(id: string | null) {
     this.selected = id;
     this.emit("select");
