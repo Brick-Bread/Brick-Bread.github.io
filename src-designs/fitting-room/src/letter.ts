@@ -37,7 +37,7 @@ const facts = {
   "open.plugin": `Writing plugins is most of what I do for ${unstable.name}, in Java and Skript.`,
   origin: `My first was ${smp.name}. I started it in ${smpStart}, after a server I used to play on shut down, and it's how I got into Minecraft development.`,
   unstable: `These days I run ${unstable.name} with a team. It's open to Java, Bedrock and console players, and every game server on it runs in its own Docker container, managed through a panel.`,
-  plugins: "Some of my plugins are public. lively-npcs gives Paper servers NPCs that look at you, wave and talk, with a web editor for their animations. unstableenvoys runs our supply drops, and Brick-MapProtect stops players who aren't opped from breaking a map's original blocks.",
+  plugins: "Some of my plugins are public. lively-npcs gives Paper servers NPCs that look at you, wave and talk, with a web editor for their animations, and Brick-MapProtect stops players who aren't opped from breaking a map's original blocks. Our supply drops run on unstableenvoys, our fork of AxEnvoys.",
   hardware: `The game box is an ${game.cpu} with ${game.cores} cores and ${game.memGiB} GiB of RAM, running Debian 13.`,
   sylant: `Since December 2026 I've also worked in sales at ${sylant.place}, a Minecraft and VPS hosting company. My job there is helping owners pick the plan that fits what they're running, and I lean on what I've learned keeping ${unstable.name} up.`,
   discord: `The ${unstable.name} Discord had 1,065 members by 7 November 2026.`,

@@ -15,7 +15,7 @@ export const discord = unstable.links?.find(([k]) => k === "discord")?.[1];
 /** Public repos (from the GitHub profile, collected 2026-12-09). Descriptions are the repo's own. */
 export const repos = [
   { name: "lively-npcs", when: "Oct 2026", what: "Paper 26.3 NPCs that look at you, wave, beckon and talk, with a web animation editor." },
-  { name: "unstableenvoys", when: "Oct 2026", what: "Envoy supply drops for UnstableMC." },
+  { name: "unstableenvoys", when: "Oct 2026", what: "Our fork of AxEnvoys by Artillex Studios, used for UnstableMC's supply drops." },
   { name: "Brick-MapProtect", when: "Jul 2026", what: "Stops players who aren't opped from breaking a map's original blocks." },
 ];
 export const gh = (repo: string) => `https://github.com/Brick-Bread/${repo}`;
