@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Research: AI design tells and how to avoid them — brick_bread</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f2ee;--ink:#1d1c1a;--muted:#6b6760;--rule:#d9d4cc;--accent:#a3361f;--code:#ebe7e0}
+@media (prefers-color-scheme:dark){:root{--paper:#161514;--ink:#e9e5de;--muted:#9a948a;--rule:#34312d;--accent:#e0795f;--code:#24221f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.7 Literata,Georgia,serif;font-optical-sizing:auto}
+.wrap{display:grid;grid-template-columns:260px minmax(0,46rem);gap:4rem;max-width:1180px;margin:0 auto;padding:4rem 1.5rem 6rem}
+nav{position:sticky;top:2rem;align-self:start;max-height:calc(100vh - 4rem);overflow:auto;font:500 .78rem/1.45 "IBM Plex Mono",monospace}
+nav .back{display:block;margin-bottom:1.5rem;color:var(--accent);text-decoration:none}
+nav a.d2,nav a.d3{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0}
+nav a.d3{padding-left:.9rem}
+nav a:hover{color:var(--ink)}
+.kicker{font:500 .78rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.02em;margin:.6rem 0 2rem;font-weight:700}
+h2{font-size:1.65rem;line-height:1.2;margin:3.5rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--rule)}
+h3{font-size:1.2rem;margin:2.6rem 0 .6rem}
+a{color:var(--accent);text-underline-offset:.15em;text-decoration-thickness:1px}
+p,li{hyphens:auto}
+strong{font-weight:600}
+code{font:.86em "IBM Plex Mono",monospace;background:var(--code);padding:.08em .3em;border-radius:3px}
+.table{overflow-x:auto;margin:1.5rem 0}
+table{border-collapse:collapse;font-size:.86rem;line-height:1.45;width:100%}
+th,td{text-align:left;padding:.5rem .7rem .5rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 .72rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;gap:1rem;padding-top:2rem}nav{position:static;max-height:none}nav a.d3{display:none}}
+</style></head><body>
+<div class="wrap">
+<nav aria-label="Contents"><a class="back" href="../../">← all designs</a><a class="d2" href="#fifteen-concepts-one-template-what-the-audit-actually-found">Fifteen concepts, one template: what the audit actually found</a>
+<a class="d2" href="#the-documented-tells-come-in-generations-and-the-escape-routes-decay">The documented tells come in generations, and the escape routes decay</a>
+<a class="d2" href="#copy-is-where-reviewers-catch-it-and-the-template-voice-is-everywhere">Copy is where reviewers catch it, and the template voice is everywhere</a>
+<a class="d2" href="#human-sites-are-uneven-dated-and-built-from-things-only-that-person-has">Human sites are uneven, dated and built from things only that person has</a>
+<a class="d2" href="#conclusion">Conclusion</a>
+<a class="d2" href="#part-1-shared-rules-rewritten-so-the-requirements-stay-and-the-sameness-goes">Part 1: Shared rules, rewritten so the requirements stay and the sameness goes</a>
+<a class="d2" href="#part-2-content-the-part-no-generator-can-supply">Part 2: Content, the part no generator can supply</a>
+<a class="d2" href="#part-3-fifteen-remake-briefs">Part 3: Fifteen remake briefs</a>
+<a class="d3" href="#1-ticks-one-second-on-the-server-twenty-rows-long">1. ticks: one second on the server, twenty rows long</a>
+<a class="d3" href="#2-running-bond-a-wall-drawn-to-scale-laid-in-the-order-it-happened">2. running-bond: a wall drawn to scale, laid in the order it happened</a>
+<a class="d3" href="#3-last-day-online-the-story-as-a-dated-transcript">3. last-day-online: the story as a dated transcript</a>
+<a class="d3" href="#4-crossplay-three-editions-that-carry-different-content-not-one-page-re-laid">4. crossplay: three editions that carry different content, not one page re-laid</a>
+<a class="d3" href="#5-container-yard-a-top-down-yard-plan-with-real-containers">5. container-yard: a top-down yard plan with real containers</a>
+<a class="d3" href="#6-flame-graph-the-graph-is-the-page">6. flame-graph: the graph is the page</a>
+<a class="d3" href="#7-seed-a-map-plate-and-a-gazetteer">7. seed: a map plate and a gazetteer</a>
+<a class="d3" href="#8-fitting-room-the-question-writes-you-a-letter">8. fitting-room: the question writes you a letter</a>
+<a class="d3" href="#9-patch-notes-release-notes-in-their-own-words-newest-first">9. patch-notes: release notes in their own words, newest first</a>
+<a class="d3" href="#10-live-wire-one-circuit-that-branches-three-ways">10. live-wire: one circuit that branches three ways</a>
+<a class="d3" href="#11-shifts-a-24-hour-timetable-of-the-network-and-the-person">11. shifts: a 24-hour timetable of the network and the person</a>
+<a class="d3" href="#12-proxy-real-pages-behind-a-real-config">12. proxy: real pages behind a real config</a>
+<a class="d3" href="#13-stitch-one-sampler-and-its-key">13. stitch: one sampler and its key</a>
+<a class="d3" href="#14-join-one-object-on-a-yellow-ground-and-one-paragraph">14. join: one object on a yellow ground, and one paragraph</a>
+<a class="d3" href="#15-render-distance-a-spatial-page-you-explore-in-chunks">15. render-distance: a spatial page you explore in chunks</a></nav>
+<main><div class="kicker">Research · 2026-12-09</div>
+<h1 id="rebuild-fifteen-skins-into-fifteen-sites">Rebuild fifteen skins into fifteen sites</h1>
+<p>The 15 set-2 designs don&#39;t look AI-made because of any one font or colour. They look AI-made because <strong>they are one page wearing fifteen costumes</strong>. All 15 open with the same sentence, &quot;Hi, I&#39;m brick_bread. I build and run Minecraft servers…&quot;. All 15 have the same &quot;Motion System/On/Off&quot; control in the top-right corner, the same copy-address chip and the same Mojang footer. Fourteen have a giant name wordmark as the hero, the same five-row Role/Work/Stack/Host/Status table, and &quot;Have a project? Hit me up!&quot; as a giant closing headline. About twelve run their sections in data.js order (<a href="../research_notes/AI%20design%20tells%20and%20how%20to%20avoid%20them/audit_of_current_designs.md" target="_blank" rel="noopener">audit notes</a>). That matches what readers now spot. Hiring reviewers flag &quot;buzzwords without real detail&quot; (68%), &quot;polished writing with no personal voice&quot; (62%) and &quot;generic section headers&quot; (33%), and the most common complaint across 3,000 Reddit comments about vibe-coded sites is simply &quot;they all look the same&quot; (<a href="https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/" target="_blank" rel="noopener">UXfolio</a>; <a href="https://github.com/JCarterJohnson/vibecoded-design-tells" target="_blank" rel="noopener">vibecoded-design-tells</a>). The documented surface tells still matter, and a few of the designs hit them: tracked mono caps eyebrows, 01/02/03 numbering, spec tables, coloured left borders, near-cream paper grounds, and Anthropic&#39;s own named Claude default of cream #F4F1EA, serif display, italic accents and terracotta #D97757 (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8" target="_blank" rel="noopener">Anthropic</a>). The fix the evidence supports is structural and content-led. Each design keeps the one idea the audit found genuinely good, throws away the shared template around it, and gets its own information architecture, its own subset of content, its own way of meeting the accessibility and legal rules, and copy brick_bread writes themselves around real artefacts (server status, configs, spark reports, git history, the Discord, photos of the machines). Much of the sameness came from the earlier report&#39;s &quot;seven shared rules&quot;, which told every agent to render all of data.js and show the same Motion toggle and footer. Those rules are replaced at the end of this report by rules that say what must be true, not what it must look like.</p>
+<h2 id="fifteen-concepts-one-template-what-the-audit-actually-found">Fifteen concepts, one template: what the audit actually found</h2>
+<p>The audit took full-page captures of all 15 designs, grepped the built files and dumped the rendered DOM. Its main finding is that <strong>the concept lives in the skin, never in the structure</strong>. Every page is header → name wordmark → &quot;Hi, I&#39;m…&quot; → spec table → About → Projects → Experience → Skills → (Hardware) → giant pitch → address chip with a live &quot;online · 8 players&quot; pill → a caption explaining the concept → Mojang line. Some patterns appear in all 15: the Motion control, the disclaimer, the lead sentence and the copy chip. Others are close behind: the wordmark hero (14), the spec table (14), the closing pitch headline (14, effectively 15), a sentence explaining how the page works (at least 13), content hidden until JavaScript animates it in (about 13), small mono uppercase tracked labels (12), and a hardware section built from <code>servers</code> (about 11) (<a href="../research_notes/AI%20design%20tells%20and%20how%20to%20avoid%20them/audit_of_current_designs.md" target="_blank" rel="noopener">audit notes</a>).</p>
+<p>A good share of this was <strong>prescribed rather than emergent</strong>. The earlier report told every page to render the full data.js content, to show &quot;a visible Motion toggle (System/On/Off), following Lõiv&quot;, and to end on the exact Mojang sentence (<a href="Animated%20portfolio%20design%20patterns.md" target="_blank" rel="noopener">earlier report</a>). Fifteen agents implemented those three rules the same way in the same place. The earlier report gave live server status to five directions, and eleven ended up with the &quot;online · 8 players&quot; pill, several of them printing &quot;live from mcsrvstat.us&quot; like a developer note (<a href="../research_notes/AI%20design%20tells%20and%20how%20to%20avoid%20them/audit_of_current_designs.md" target="_blank" rel="noopener">audit notes</a>). The data file pushes the same way. <code>info</code> exists because the original site was a neofetch-style terminal, so it turns into a spec table wherever it is rendered. <code>about[0]</code> becomes the identical opening line, and <code>pitch</code> becomes the identical closing line. <code>about[1]</code>, <code>projects[0].description</code> and <code>experience[1]</code> say almost the same sentence three times. The only numbers in the file are hardware specs, so every design grew a hardware section and grabbed a live player count to have something measurable (<a href="../data.js" target="_blank" rel="noopener">data.js</a>).</p>
+<p>The audit also shows where the craft already is. Every &quot;keep&quot; item <strong>changes what content appears or how it is grouped</strong>. Patch-notes builds its changelog from the real git log of data.js. Fitting-room asks the visitor a question tied to brick_bread&#39;s actual Sylant job. Shifts splits the work by who it serves. Flame-graph nests roles as a call tree. Proxy makes navigation a server transfer across real pages. Join makes the IP the hero. Last-day-online tells the origin story as a chat log. Every &quot;tell&quot; either <strong>renames or decorates a fixed structure</strong>: <code>runTaskLater(about, 20L)</code> captions, &quot;Manifest&quot; and &quot;Yard office&quot;, fake BRKU container IDs, &quot;rows worked&quot; and &quot;cast off&quot;, invented method names like <code>match(owner, plan)</code> (<a href="../research_notes/AI%20design%20tells%20and%20how%20to%20avoid%20them/audit_of_current_designs.md" target="_blank" rel="noopener">audit notes</a>). The audit ranks crossplay (a SaaS template), container-yard and seed (3D or generative wallpaper), ticks and flame-graph (code-joke microcopy) and render-distance (a gimmick that gets in the way of reading) as the most AI-looking. It ranks patch-notes, stitch, last-day-online and fitting-room as the least.</p>
+<p>The set avoids most first-generation tells. There is no Inter, Space Grotesk, Instrument Serif or Geist, no purple, no glassmorphism, no gradient glow, no badge above the H1 and no icon cards. It does hit the stat-row/spec-table pattern, numbered sections in at least eight designs, a coloured left border on live-wire&#39;s address card, and taglines under headings in fitting-room (<a href="../research_notes/AI%20design%20tells%20and%20how%20to%20avoid%20them/audit_of_current_designs.md" target="_blank" rel="noopener">audit notes</a>). It also overuses one pairing: a display grotesk with a mono, in about 12 of 15. Big Shoulders appears in three designs, and Bricolage Grotesque, used in running-bond, has since been named by one agency as a font that spread after Anthropic&#39;s own cookbook recommended it (<a href="https://visiodesign.fi/en/blog/typografia-vaihtoehdot-inter-fontille" target="_blank" rel="noopener">Visio Design</a>).</p>
+<h2 id="the-documented-tells-come-in-generations-and-the-escape-routes-decay">The documented tells come in generations, and the escape routes decay</h2>
+<p>The best-measured evidence is Adrian Krebs&#39; scan of 1,590 Show HN landing pages with deterministic DOM and CSS checks. <strong>22% triggered four or more patterns, 32% two or three, and 46% zero or one</strong>, with an estimated 5–10% false-positive rate (<a href="https://www.adriankrebs.ch/blog/design-slop/" target="_blank" rel="noopener">Krebs</a>). Krebs&#39;s detector targets the 2024–25 SaaS kit:</p>
+<ul>
+<li>Inter or a centred generic-sans hero.</li>
+<li>The &quot;templated&quot; display fonts: Space Grotesk, Instrument Serif, Geist, Syne, Fraunces.</li>
+<li>One hero word set apart in italic, a second font or a colour.</li>
+<li>Indigo/violet CTAs and gradient text.</li>
+<li>Coloured glows, and permanent dark mode with grey body text.</li>
+<li>A coloured stripe on a card&#39;s top or left edge.</li>
+<li>A pill badge above the H1.</li>
+<li>&quot;1·2·3&quot; step sequences, stat-banner rows, FAQ accordions, glassmorphism and emoji nav.</li>
+</ul>
+<p>(<a href="https://github.com/AdrianKrebs/design-slop-cop" target="_blank" rel="noopener">design-slop-cop</a>). Adam Wathan&#39;s half-joking apology for making every Tailwind UI button <code>bg-indigo-500</code> is the primary statement behind the purple (<a href="https://x.com/adamwathan/status/1953510802159219096" target="_blank" rel="noopener">Wathan</a>). A note on sources: the blog post lists 16 patterns while the current repo README lists 14, and the two use different tier thresholds.</p>
+<p>The second generation is the one the set-2 designs are closest to, and <strong>Anthropic documents it itself</strong>. Its prompting guide says Claude has &quot;a consistent default house style: warm cream/off-white backgrounds (~#F4F1EA), serif display type (Georgia, Fraunces, Playfair), italic word-accents, and a terracotta/amber accent&quot;. It adds that the look &quot;reads well for editorial, hospitality, and portfolio briefs&quot;, and that generic instructions such as &quot;don&#39;t use cream&quot; &quot;tend to shift the model to a different fixed palette rather than producing variety&quot; (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8" target="_blank" rel="noopener">Anthropic</a>). The frontend-design skill names five clusters that generated design &quot;clusters around&quot;:</p>
+<ul>
+<li>cream ground with high-contrast serif and a terracotta accent near #D97757</li>
+<li>near-black with a single acid-green or vermilion accent</li>
+<li>broadsheet layouts with hairline rules, zero radius and dense newspaper columns</li>
+<li>the SaaS-card kit: identical rounded cards, one radius everywhere, one soft rgba(0,0,0,.1) shadow, gradient washes</li>
+<li>&quot;template chrome&quot;: a tracked-out ALL-CAPS eyebrow above every heading, a mono face for small data labels, meta strings joined with middle dots, &quot;WORD — fragment&quot; labels and a &quot;→&quot; after link text</li>
+</ul>
+<p>(<a href="https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">frontend-design SKILL.md</a>). Kyle Chayka&#39;s New Yorker column gave the look a name, &quot;beige- and cream-colored backgrounds, rusty orange-hued accents&quot;, &quot;large serif typefaces that are italicized&quot;, tracked-out subheads and &quot;an inexplicable prevalence of ticker-like text bars&quot;. Chayka also quotes a designer who says Claude makes &quot;dashboard elements with multiple rounded rectangular outlines, sometimes with a neon glow underneath&quot; (<a href="https://www.newyorker.com/culture/infinite-scroll/the-ai-design-aesthetic-thats-taking-over-the-internet" target="_blank" rel="noopener">New Yorker</a>).</p>
+<p>The set-2 designs sit right on the template-chrome cluster: small mono uppercase labels in 12/15, middle-dot meta strings (&quot;online · 8 players&quot;, &quot;Debian 13 · 16 cores · 62 GB RAM · Docker&quot;), and numbered markers. <strong>Nine of 15 use a warm off-white or paper ground</strong> (<a href="../research_notes/AI%20design%20tells%20and%20how%20to%20avoid%20them/audit_of_current_designs.md" target="_blank" rel="noopener">audit notes</a>). Generative Labs argues that hue-swapped versions (mint-and-forest, near-black-and-gold) keep the same grammar of &quot;a quiet field, dark ink, one accent doing all the work&quot; (<a href="https://www.generativelabs.com/insights/why-ai-design-tools-look-the-same" target="_blank" rel="noopener">Generative Labs</a>). By that test, swapping the cream for grey does not fix a design if one accent colour is still doing all the work.</p>
+<p><strong>The escape routes decay too.</strong> Anthropic now lists the broadsheet look, a common &quot;anti-slop&quot; destination, as its own cluster. Its fix for Inter, the earlier advice to use Fraunces, Bricolage or Newsreader, has itself become a tell according to Visio Design. Visio also names small tracked uppercase labels, mono metadata, middle dots, 01/02/03 card numbering, an arrow after every link and &quot;all text at roughly one size&quot; (<a href="https://visiodesign.fi/en/blog/typografia-vaihtoehdot-inter-fontille" target="_blank" rel="noopener">Visio Design</a>). &quot;Hand Drawn&quot; and &quot;Human Scribble&quot; now exist as catalogued web styles with recipes: 1–3° rotation, wobbly SVG borders, handwritten notes (<a href="https://chrislemke.github.io/website_designs/designs/Hand_Drawn.html" target="_blank" rel="noopener">chrislemke catalogue</a>). Elizabeth Goodspeed calls texture-pack analogue &quot;fauxbi-sabi&quot;: &quot;faking &#39;realness&#39; on a computer doesn&#39;t really get us anywhere new&quot; (<a href="https://www.itsnicethat.com/articles/elizabeth-goodspeed-on-analogue-creative-industry-290126" target="_blank" rel="noopener">It&#39;s Nice That</a>). The practical lesson matches Anthropic&#39;s own advice. <strong>Choose positively, with a reason that comes from the subject</strong>: name exact hex values and typefaces and say why. A list of things to avoid only produces the next default (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8" target="_blank" rel="noopener">Anthropic</a>).</p>
+<p>Two corrections to the earlier report follow from these notes. First, its citation of &quot;DesignArena&#39;s 64,000 generated sites&quot;, with model signatures such as &quot;Anthropic dark glowing purple&quot;, <strong>could not be traced to any primary source</strong>. It is not in the New Yorker piece, and it contradicts Anthropic&#39;s own documentation of a cream/terracotta default, so it should not be relied on. Second, its font picks now need checking against Visio&#39;s list. Bricolage Grotesque (running-bond) is on it.</p>
+<p>Motion has the thinnest evidence. The one primary source is Anthropic&#39;s skill: &quot;fade-and-slide-up entrances on each section and hover transitions on every card are the generic default and read as AI-generated&quot;. It adds that &quot;a single orchestrated moment… lands better than scattered effects&quot; and that &quot;motion that answers a person&#39;s action… is welcome&quot; (<a href="https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>). Reviewers back this up from the other side: 35% stop reading at heavy animation or scroll effects (<a href="https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/" target="_blank" rel="noopener">UXfolio</a>). Cursor followers, staggered reveals and magnetic buttons are unmeasured as AI tells. The case against them rests on taste and on the reviewer data, not on a detector.</p>
+<h2 id="copy-is-where-reviewers-catch-it-and-the-template-voice-is-everywhere">Copy is where reviewers catch it, and the template voice is everywhere</h2>
+<p>The writing tells are the best-documented area. Wikipedia&#39;s &quot;Signs of AI writing&quot; page, backed by research showing that frequent ChatGPT users are accurate detectors, lists several structural moves that outlast vocabulary fashions. <strong>Negative parallelism</strong> (&quot;not just X, it&#39;s Y&quot;) is one. So is the rule of three. Others are avoiding plain &quot;is/has&quot; in favour of &quot;serves as / boasts / features&quot;, trailing &quot;-ing&quot; clauses that fake significance (&quot;…, highlighting its importance&quot;), title-case headings, inline bold-label lists, emoji on headings, and assistant phrasing leaking into published text (&quot;Let me know&quot;, &quot;Let&#39;s Connect!&quot;) (<a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" target="_blank" rel="noopener">Wikipedia</a>; <a href="https://aclanthology.org/2025.acl-long.267/" target="_blank" rel="noopener">Russell et al., ACL 2025</a>). The vocabulary layer moves with each model generation. &quot;Delve&quot; surged in 15 million PubMed abstracts after 2022 and then &quot;dropped off sharply in 2025&quot; (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12219543/" target="_blank" rel="noopener">Kobak et al.</a>; <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" target="_blank" rel="noopener">Wikipedia</a>). The over-correction becomes a tell of its own. Models trained to avoid em dashes now over-use short sentences and full stops. Ruben Hassid&#39;s widely shared anti-AI file says &quot;Do not force jokes… Do not make every sentence punchy&quot;, and bans extended or stacked metaphors (<a href="https://ruben.substack.com/p/its-not-x-its-y" target="_blank" rel="noopener">Hassid</a>).</p>
+<p>Set against that, the current copy has problems. &quot;Have a project? Hit me up!&quot; is the collaborative sign-off pattern. &quot;Every fitting ends here&quot;, &quot;Who&#39;s measuring&quot; and &quot;Off the rack&quot; are aphorisms written in the metaphor&#39;s vocabulary. The renamed headings are what Wikipedia calls &quot;elegant variation&quot; applied to UI labels: a model trained to avoid repetition keeps renaming the plain noun (<a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" target="_blank" rel="noopener">Wikipedia</a>). <strong>No published source names over-themed labels as an AI tell. This is a reasoned extension, not a finding</strong>, though nearby evidence points the same way. Lovable sells a terminal portfolio template with &quot;code-comment decorative elements throughout the interface&quot;. A portfolio-template guide advises &quot;One terminal motif in hero is enough&quot;. Lynn Fisher redesigns their site every year around a new concept but keeps the nav as &quot;About / Work / Thoughts / Archive&quot; (<a href="https://lovable.dev/templates/websites/portfolio/terminal-developer-portfolio-website-template" target="_blank" rel="noopener">Lovable</a>; <a href="https://agent-design.com/blog/portfolio-templates-ai-developers" target="_blank" rel="noopener">agent-design</a>; <a href="https://lynnandtonic.com/about/" target="_blank" rel="noopener">Fisher</a>).</p>
+<p>Chrome follows the same logic. The documented chrome tells are the badge above the H1, icons in rounded squares, floating chat buttons, cards inside cards and animation everywhere (<a href="https://www.adriankrebs.ch/blog/design-slop/" target="_blank" rel="noopener">Krebs</a>; <a href="https://x.com/yuwen_lu_/article/2041187936738447565" target="_blank" rel="noopener">yuwen lu</a>). <strong>No source names motion toggles, keyboard-hint chips, HUD readouts, copy buttons or &quot;simulated&quot; disclaimers as tells.</strong> The case against the set&#39;s versions is inference. They are pill-shaped labels that describe the interface instead of saying anything, and the same widget in the same corner on fifteen pages is a signature of the generator. Wikipedia&#39;s &quot;ineffective indicators&quot; applies in reverse here. Correct accessibility is not a tell. The tell is the same accessibility chrome on every page, regardless of design.</p>
+<p>The Minecraft-developer niche makes this worse, because its baseline is already generic. Typical plugin-dev portfolios read &quot;turning ambitious conceptual ideas into polished server-side reality&quot;. The ones that stand out carry specifics, like &quot;I build Paper &amp; Spigot plugins for a living network of servers: economy, progression, moderation, and platform tooling&quot; (<a href="https://b4n9z.github.io" target="_blank" rel="noopener">b4n9z.github.io</a>; <a href="https://swag617.github.io" target="_blank" rel="noopener">swag617.github.io</a>). Reviewers&#39; fix is concrete: &quot;&#39;Transforming the onboarding experience&#39; says nothing. &#39;Cut onboarding from seven steps to three&#39; says a lot… If a sentence could be in anyone&#39;s portfolio, rewrite it&quot; (<a href="https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/" target="_blank" rel="noopener">UXfolio</a>).</p>
+<h2 id="human-sites-are-uneven-dated-and-built-from-things-only-that-person-has">Human sites are uneven, dated and built from things only that person has</h2>
+<p>The sites people hold up as authored have three things in common. Polish isn&#39;t one of them.</p>
+<p>The first is <strong>one idea, executed with care and found by the visitor rather than announced</strong>. Fisher&#39;s 2025 site is a single gag: a fixed 436 px column that stretches like elastic when you resize the window and snaps back with an overshoot curve. &quot;You have to resize to discover it.&quot; Below 500 px it is an ordinary responsive page, and they put real work into the focus states (<a href="https://lynnandtonic.com/thoughts/entries/case-study-2025-refresh/" target="_blank" rel="noopener">Fisher case study</a>).</p>
+<p>The second is <strong>visible time</strong>. Fisher labels their site &quot;v. XIX&quot; and archives every version. Robin Rendle shows &quot;v19.1.1&quot; and groups photos by year. Frank Chimero&#39;s experience list keeps the gaps and lists one studio three times across two decades (<a href="https://lynnandtonic.com/about/" target="_blank" rel="noopener">Fisher</a>; <a href="https://robinrendle.com/" target="_blank" rel="noopener">Rendle</a>; <a href="https://frankchimero.com/about/" target="_blank" rel="noopener">Chimero</a>).</p>
+<p>The third is <strong>a voice with proper nouns and lopsided proportions</strong>. Fisher&#39;s &quot;This here portfolio&quot;, their dogs Gravy and Tater, Diet Dr. Pepper. Chimero&#39;s &quot;(It&#39;s a long story.)&quot; and &quot;Thanks for looking.&quot; A single line where a template would put a CTA band (<a href="https://lynnandtonic.com/about/" target="_blank" rel="noopener">Fisher</a>; <a href="https://frankchimero.com/about/" target="_blank" rel="noopener">Chimero</a>).</p>
+<p>Paula Righetti calls the result &quot;process as proof of presence&quot;: AI &quot;can&#39;t be weird in the specific way you&#39;re weird&quot; (<a href="https://paularighetti.substack.com/p/hand-coded-is-the-new-hand-made" target="_blank" rel="noopener">Righetti</a>). Goodspeed: &quot;A idiosyncratic, un-vibe-coded website is perhaps more meaningfully analogue than a typeface designed to simulate handwriting&quot; (<a href="https://www.itsnicethat.com/articles/elizabeth-goodspeed-on-analogue-creative-industry-290126" target="_blank" rel="noopener">It&#39;s Nice That</a>).</p>
+<p>For someone without a photographer, the methods that hold up use <strong>real material, not simulated texture</strong>. One is scanned and photocopied artefacts, flaws included. Another is &quot;inventory&quot; layouts of real objects shot flat. A third is &quot;micrographics&quot;: the technical small print of your own work (labels, timestamps, diagrams), used as evidence of expertise. The caveat: &quot;if extra details are being put in for the sake of it, they aren&#39;t really operating at their best&quot; (<a href="https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126" target="_blank" rel="noopener">It&#39;s Nice That, 2026 trends</a>). Type built from game traces is an established method too: Los Crises&#39; Slide Tackle Font came from the tracks virtual players leave on FIFA pitches (<a href="https://www.itsnicethat.com/features/forward-thinking-graphic-trends-2026-graphic-design-120126" target="_blank" rel="noopener">same</a>). Studios now publish process as proof, through BTS video, conversational case studies and annual reports (<a href="https://www.itsnicethat.com/features/forward-thinking-im-not-a-robot-creative-industry-120126" target="_blank" rel="noopener">Thaxter, It&#39;s Nice That</a>). The indie web has a cheap version in slash pages: /now, /uses, /changelog, /colophon, /ai (<a href="https://slashpages.net/" target="_blank" rel="noopener">slashpages.net</a>).</p>
+<p>For brick_bread this points straight at material a server developer already has and a generator cannot invent:</p>
+<ul>
+<li>startup logs</li>
+<li>a spark profiler report with real MSPT</li>
+<li>a sanitised <code>velocity.toml</code> or Docker container list</li>
+<li>the commit history of their plugins</li>
+<li>unedited in-game captures of their own server with the debug overlay left on</li>
+<li>a phone photo of the machine the network runs on</li>
+<li>a dated player count</li>
+<li>Discord messages from players, with permission</li>
+</ul>
+<p>None of these has been tested on a real Minecraft-dev site. The research found no Minecraft developer site praised for design craft, so this list is a reasoned starting point. Two warnings apply. Sloppiness is no safer than polish: one reviewer called a candidate&#39;s missed alignment errors a major flaw (<a href="https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/" target="_blank" rel="noopener">UXfolio</a>). And Mojang&#39;s guidelines still treat fonts, textures and &quot;distinctive characteristics&quot; as its brand, so in-game captures should be screenshots of brick_bread&#39;s own builds shown as documents, not UI to reskin the site with (<a href="https://www.minecraft.net/usage-guidelines" target="_blank" rel="noopener">Minecraft Usage Guidelines</a>).</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The most useful thing the audit shows is that <strong>the AI look was built into the process before any agent drew a pixel</strong>. The rules said to render everything, show the same toggle and print the same footer. The data file supplied the same opening line, closing line, spec table and lone set of numbers. A list of fonts and colours to avoid can&#39;t fix that, because Anthropic&#39;s own documentation says negative instructions just move the model to another fixed default. What fixes it is what human designers do anyway. Each concept decides what content it needs and in what order. Each requirement is met in that design&#39;s own form. The copy comes from the person, with dates, names and opinions that can be checked. The gate before shipping should check distinctness across the 15 designs as well as tells within each one. Krebs&#39; detector does not cover cross-site sameness. It can&#39;t see that fifteen pages share a lead sentence, and a person comparing them notices that in seconds.</p>
+<p>The second takeaway is about effort. Several of the strongest remakes below cost brick_bread an hour of their own time: exporting a spark report, photographing the box, writing three honest sentences about the day the old server closed, finding the brickSMP seed. That hour does more against the AI look than any typeface swap, because it adds information that exists nowhere else. Where they can&#39;t or won&#39;t publish something (container names, player names, hardware load), the design should leave it out rather than fake it. A page that says less, accurately, reads as more human than one that fills every slot.</p>
+<h2 id="part-1-shared-rules-rewritten-so-the-requirements-stay-and-the-sameness-goes">Part 1: Shared rules, rewritten so the requirements stay and the sameness goes</h2>
+<p>These replace the earlier report&#39;s seven shared rules. Each rule says <strong>what must be true</strong> and then <strong>how it may vary</strong>. The last rule is a gate that checks the 15 designs against each other.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement (must be true on every design)</th>
+<th>How to meet it without identical chrome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Readable before script.</strong> The text a design shows is real HTML, in reading order, and visible with JS off or slow. Nothing that carries content starts at <code>opacity: 0</code> or waits on an IntersectionObserver to appear.</td>
+<td>Each design <strong>chooses its own subset and order</strong> of content (see Part 2). The complete record lives once, at a shared plain page (<code>/designs/cv/</code> or the live site), which each design links in its own words and position. Entrance motion may only move or reveal <em>decoration</em>, or start from an already-visible state.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Reduced motion is respected silently.</strong> <code>prefers-reduced-motion: reduce</code> removes non-essential motion with no user action. Auto-playing motion that lasts more than 5 s can be paused (<a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" target="_blank" rel="noopener">WCAG 2.2.2</a>), and motion triggered by interaction can be turned off (<a href="https://w3c.github.io/wcag21/understanding/animation-from-interactions.html" target="_blank" rel="noopener">WCAG 2.3.3</a>).</td>
+<td><strong>No shared Motion widget.</strong> A visible control exists only where a design has continuous or long motion. It takes that design&#39;s form and sits where the motion is: a TPS dial on ticks, &quot;lay it all now&quot; beside the wall on running-bond, a &quot;stop the clock&quot; button on shifts&#39; timetable, and so on. Designs whose only motion answers a click need no control beyond the media query. No two designs may use the same control shape or position.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Keyboard and screen-reader access.</strong> Skip links where there is repeated navigation before the content (WCAG 2.4.1). Visible focus. Every interaction has a key path. Decorative canvases and SVGs are <code>aria-hidden</code>, with a text equivalent.</td>
+<td>Skip links appear <strong>only on focus</strong> and only where needed (join and ticks have no nav to skip). Focus styles are designed per concept (the controller ring on crossplay, a stitched outline on stitch), following Fisher&#39;s attention to focus states (<a href="https://lynnandtonic.com/thoughts/entries/case-study-2025-refresh/" target="_blank" rel="noopener">Fisher</a>). Navigation may sit at the top, the bottom or nowhere, depending on the design.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Not affiliated with Mojang.</strong> Each design carries the statement &quot;Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.&quot; as real, legible text. No Mojang fonts, textures, UI or brand greens (<a href="https://www.minecraft.net/usage-guidelines" target="_blank" rel="noopener">Usage Guidelines</a>).</td>
+<td><strong>The wording stays exact. Its setting is free.</strong> It can go in the colophon, the hub page&#39;s last line, a selvedge label on the stitch panel, the bottom of the release notes, or the end of the transcript. It does not have to be the last line of a footer. It must stay at least body-size-minus-one and meet contrast.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Live data is real or absent.</strong> No simulated numbers, no &quot;simulated&quot; labels. Any live figure is aggregated, cached and timestamped in plain words (&quot;checked 2 minutes ago&quot;), and degrades to a dated real figure or to nothing. API vendors are never named on the page.</td>
+<td><strong>At most five designs use live data</strong>, each only where it is the concept: ticks (TPS), join (players online), proxy (status/MOTD), container-yard (up/down per public mode), shifts (players this hour). Every other design shows no status pill. Each design words its own failure state (&quot;the server didn&#39;t answer just now&quot;).</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>The concept is found, not explained.</strong> No header subtitle or footer caption explaining the mechanic.</td>
+<td>A short instruction is allowed only at the point of use, and only if the interaction is essential and not discoverable. It is written in brick_bread&#39;s voice, once. Behaviour belongs in <code>aria-describedby</code>, not in decoration.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Labels are plain; the theme has a dose.</strong> Nav, headings, buttons and alt text use literal words in sentence case.</td>
+<td>Each design gets <strong>one signature element and one interaction</strong> that carry the concept (see each brief&#39;s &quot;Concept dose&quot;). Renames of section labels into the metaphor are not allowed. Code-syntax microcopy appears only when it is a real artefact (a real config excerpt, a real log line), never invented.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Copy is brick_bread&#39;s.</strong> Every sentence is written or rewritten by them and read aloud. No banned patterns: &quot;not X but Y&quot; reframes, triplets, &quot;-ing&quot; significance tails, &quot;Let&#39;s connect / Hit me up&quot;, tracked caps eyebrows, middle-dot meta strings, &quot;→&quot; after links, 01/02/03 numbering that is not a real sequence.</td>
+<td>Lead line, CTA and section names are <strong>written per design</strong>, and no two designs share a lead sentence or CTA. Lengths are deliberately uneven: some sections are one line.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Performance and fallbacks</strong> (carried over). One WebGL/WebGPU canvas at most, rendered only on change. Live fetches are non-blocking. Sound is opt-in only. No scroll-jacking.</td>
+<td>Stack choice stays per concept, as in the earlier report.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Distinctness gate before shipping.</strong> Each design passes Krebs&#39; detector at 0–1 patterns (<a href="https://github.com/AdrianKrebs/design-slop-cop" target="_blank" rel="noopener">slop cop</a>) and a manual check against Anthropic&#39;s five clusters (<a href="https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>).</td>
+<td>Fill in the matrix below. <strong>No two designs may share a cell</strong> in these columns: lead sentence, hero element type, first and last content block, font family, palette (ground and accent taken together; plain white is allowed more than once when the accents differ), CTA wording, control placement.</td>
+</tr>
+</tbody></table></div>
+<p>The matrix the briefs below fill in, kept to the columns that most often collapse:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Page shape (IA)</th>
+<th>First thing you see</th>
+<th>Ends on</th>
+<th>Type</th>
+<th>Ground / ink / accent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ticks</td>
+<td>20 rows, one per tick</td>
+<td>Tick 1 row with live TPS</td>
+<td>Tick 20: email</td>
+<td>Martian Mono only</td>
+<td>#E3E6E8 / #16191C / #C8102E</td>
+</tr>
+<tr>
+<td>running-bond</td>
+<td>Wall elevation read bottom-up</td>
+<td>The wall drawing</td>
+<td>Unfinished top course</td>
+<td>Zilla Slab only</td>
+<td>#BDB8AD / #26292E / #7A5F1F (graphic only)</td>
+</tr>
+<tr>
+<td>last-day-online</td>
+<td>A dated transcript</td>
+<td>The restart countdown line</td>
+<td>A plain email line in the log</td>
+<td>Atkinson Hyperlegible Next + Mono</td>
+<td>#26303A / #E8ECEF / #9CC9F2</td>
+</tr>
+<tr>
+<td>crossplay</td>
+<td>Three editions with different content</td>
+<td>Edition chosen by your device</td>
+<td>Edition links</td>
+<td>Encode Sans (wdth) only</td>
+<td>per edition: #FAFAFA, #1E2127 / #FFB000</td>
+</tr>
+<tr>
+<td>container-yard</td>
+<td>Top-down yard plan</td>
+<td>The plan with real container names</td>
+<td>The yard gate (contact)</td>
+<td>Archivo + Big Shoulders Stencil</td>
+<td>#3A3D40 / #F4F4F2 / #FFC20E</td>
+</tr>
+<tr>
+<td>flame-graph</td>
+<td>One instrument, no scroll story</td>
+<td>The graph</td>
+<td>The &quot;now&quot; frame</td>
+<td>Red Hat Text + Red Hat Mono</td>
+<td>#FFFFFF / #222222 / ramp to #B3401A</td>
+</tr>
+<tr>
+<td>seed</td>
+<td>Map plate + gazetteer index</td>
+<td>A printed map plate</td>
+<td>Index entry &quot;Z&quot; or last place</td>
+<td>Overpass (+ italic for water only)</td>
+<td>#F6F8F5 / #1E2A22 / #2F6A9E</td>
+</tr>
+<tr>
+<td>fitting-room</td>
+<td>Question → letter</td>
+<td>The question sentence</td>
+<td>A signed reply</td>
+<td>Funnel Sans only</td>
+<td>#0F3B2E / #F2F1EC / #F2C230</td>
+</tr>
+<tr>
+<td>patch-notes</td>
+<td>Reverse-chronological changelog</td>
+<td>Current version note</td>
+<td>v0.1.0</td>
+<td>Source Serif 4 + IBM Plex Mono (diffs only)</td>
+<td>#FFFFFF / #1F2328 / #1A7F37, #CF222E</td>
+</tr>
+<tr>
+<td>live-wire</td>
+<td>One branching circuit, three ends</td>
+<td>The input terminal</td>
+<td>Whichever branch you chose</td>
+<td>B612 + B612 Mono (part labels)</td>
+<td>#F1F1EE / #1C1C1C / #9A5522</td>
+</tr>
+<tr>
+<td>shifts</td>
+<td>A 24-hour timetable</td>
+<td>The current hour</td>
+<td>The hour before now</td>
+<td>Barlow Semi Condensed only</td>
+<td>day #CFE3F2 / #0D2235; night #10213A / #E9EEF5 / #F6B04A</td>
+</tr>
+<tr>
+<td>proxy</td>
+<td>Multi-page, each page its own layout</td>
+<td>A real config excerpt as hub</td>
+<td>Whichever page you&#39;re on</td>
+<td>Recursive (MONO axis)</td>
+<td>#EEF3F9 / #0B2D5B / #1E7F3C</td>
+</tr>
+<tr>
+<td>stitch</td>
+<td>One sampler panel + its key</td>
+<td>The sampler</td>
+<td>The selvedge label</td>
+<td>Literata + Jersey 10 (chart key only)</td>
+<td>#3F5872 / #F1ECE2 / #E8A08C (graphic only)</td>
+</tr>
+<tr>
+<td>join</td>
+<td>One object, a note below</td>
+<td>The address</td>
+<td>A one-paragraph note</td>
+<td>Familjen Grotesk only</td>
+<td>#FFE600 / #111111</td>
+</tr>
+<tr>
+<td>render-distance</td>
+<td>Spatial chunk grid, not a column</td>
+<td>Resolved chunks around the start</td>
+<td>Wherever you stop</td>
+<td>Public Sans + Tiny5 (far chunks only)</td>
+<td>#C9CED1 / #0E3B43</td>
+</tr>
+</tbody></table></div>
+<p>Contrast was checked for every ink-on-ground pair above. All pass WCAG AA for body text, with the lowest at 6.3:1 (stitch). Two accents fail as text and must only be used for graphics or text larger than 24 px: running-bond&#39;s #7A5F1F (3.05:1) and stitch&#39;s #E8A08C (3.45:1).</p>
+<h2 id="part-2-content-the-part-no-generator-can-supply">Part 2: Content, the part no generator can supply</h2>
+<p><strong>Retire <code>info</code> as a rendered block.</strong> Its neofetch key/value form is the source of the 14/15 spec table (<a href="../data.js" target="_blank" rel="noopener">data.js</a>). Keep it as data if the terminal site still uses it, but no design renders it as a table. Its facts reappear inside sentences where they matter: the 16 cores in the hardware story, &quot;Java, Python, Skript&quot; in the plugin story.</p>
+<p><strong>Stop using <code>about[0]</code> as a lead and <code>pitch</code> as a closer.</strong> Each design writes its own first sentence and its own way to make contact (see the briefs). Replace <code>pitch</code> with a <code>contactNotes</code> field that holds several true sentences in brick_bread&#39;s words, which a design can quote. For example: what kind of work they want, how fast they reply on Discord versus email, and whether they take paid plugin work at all. Those are facts the current copy doesn&#39;t state.</p>
+<p><strong>Deduplicate the three repeated facts.</strong> <code>about[1]</code>, <code>projects[0].description</code> and <code>experience[1]</code> all say &quot;I write its custom plugins and run the infrastructure&quot;. <code>about[2]</code> and <code>projects[1].description</code> both tell the shutdown story (<a href="../data.js" target="_blank" rel="noopener">data.js</a>). Restructure data.js as <strong>atomic facts with ids</strong> (<code>fact.unstable.plugins</code>, <code>fact.origin.shutdown</code>, <code>fact.sylant.role</code>), each with a short and a long form. Designs pick facts by id, so the same sentence is never shown twice on one page and two designs rarely use the same wording.</p>
+<p><strong>Stop rendering skills as four tag lists.</strong> Each skill should appear attached to something it was used for: &quot;Folia, because [specific reason]&quot;, &quot;Velocity, because UnstableMC has to take Java and Bedrock players through one front door&quot;, &quot;Skript for the things that change every week&quot;. Skills with no story behind them can be dropped from the page and left in the CV.</p>
+<p><strong>Add outcomes and specifics. Only brick_bread can supply these, and the briefs leave marked gaps for them.</strong> The niche rewards proof: mrshawn.dev leads with download counts, and jan1k.org with &quot;stable 20 TPS with 400+ players&quot; (<a href="Animated%20portfolio%20design%20patterns.md" target="_blank" rel="noopener">earlier report</a>). Items to collect:</p>
+<ul>
+<li>the name of the server that shut down and roughly when</li>
+<li>brickSMP&#39;s peak players and how long it ran</li>
+<li>the names of two or three UnstableMC plugins and what each does</li>
+<li>a peak player count with a date</li>
+<li>the TPS/MSPT from a real spark report</li>
+<li>how many game-server containers run today</li>
+<li>the Discord member count</li>
+<li>one thing that broke and how they fixed it</li>
+<li>one opinion they would defend (a /hills line: &quot;Skript is fine for X and wrong for Y&quot;)</li>
+</ul>
+<p><strong>Artefacts to anchor the designs.</strong> Public now:</p>
+<ul>
+<li>the live server status and MOTD for <code>play.unstablemc.gg</code>, read through their own endpoint rather than a named third-party API on the page</li>
+<li>the public GitHub at <code>github.com/Brick-Bread</code>: repos, commit graph, and the history of this portfolio&#39;s own data.js, which patch-notes already uses</li>
+<li>the UnstableMC Discord (<code>discord.gg/joinunstable</code>): announcements and changelog posts, quoted with permission and without player names unless they agree</li>
+</ul>
+<p>From brick_bread directly:</p>
+<ul>
+<li>a sanitised <code>docker ps</code> or panel screenshot</li>
+<li><code>velocity.toml</code> <code>[servers]</code> block</li>
+<li>a spark profiler link or export</li>
+<li>startup logs</li>
+<li>unedited in-game screenshots of UnstableMC and brickSMP builds (their own work, shown as images, with the debug overlay if they like)</li>
+<li>the brickSMP world seed</li>
+<li>a phone photo of the game box and the 16 TB storage machine</li>
+<li>any notebook sketches of plugin designs</li>
+</ul>
+<p><strong>The Nextcloud assets.</strong> No Nextcloud share or asset folder was found in the repo or in the research notes, so this report cannot list what is there. brick_bread should point to it, and the per-design asset lists below say which kind of file each design needs.</p>
+<p><strong>Privacy line.</strong> Container names, hardware load and player names are an operational-security and consent decision for brick_bread. The briefs use only aggregated numbers, and they leave a gap rather than invent anything.</p>
+<p>A content budget follows from the reviewer data. Reviewers spend under four minutes on a first look, and 73% open the project closest to what they need (<a href="https://blog.uxfol.io/how-hiring-managers-review-ux-portfolios/" target="_blank" rel="noopener">UXfolio</a>). So most designs below run <strong>150–450 words of their own</strong> and link to the full record, instead of printing all of data.js.</p>
+<h2 id="part-3-fifteen-remake-briefs">Part 3: Fifteen remake briefs</h2>
+<p>Each brief lists what to keep from the audit, what to cut, the new structure, type, colour, copy, motion and how much of the concept to use. Copy samples are directions, not final text. Square brackets mark facts only brick_bread can fill in. Do not ship a bracket, and do not let an agent invent its contents.</p>
+<h3 id="1-ticks-one-second-on-the-server-twenty-rows-long">1. ticks: one second on the server, twenty rows long</h3>
+<p><strong>Keep</strong> the 20-cell tick bar (&quot;20/20 ticks ran in the last second&quot;, a real fact made into a meter), <code>steps()</code>-quantised motion, the plain heading &quot;Where the ticks run&quot;, and the restraint of a single accent (<a href="../research_notes/AI%20design%20tells%20and%20how%20to%20avoid%20them/audit_of_current_designs.md" target="_blank" rel="noopener">audit notes</a>). <strong>Cut</strong> the giant mono wordmark with block cursor, <code># profile.properties</code>, every <code>runTaskLater(...)</code> caption, the 01–05 section numbers, the floating HUD, the typed-out headings, both explainer lines, and the opacity-0 entrances that left the capture blank.</p>
+<p><strong>Structure.</strong> The whole page is <strong>exactly twenty rows, one per tick</strong>. The numbering 1–20 is allowed here because it is a real sequence. Each row is one short, true thing. A few rows say what UnstableMC does in a tick (&quot;entities move&quot;, &quot;[plugin name] checks…&quot;). Most say something about brick_bread, placed where it fits: tick 3 is the origin line, ticks 11–13 are the three jobs, tick 17 is the hardware (&quot;all of this happens on 16 cores of a Ryzen 9 9950X&quot;). Tick 20 is how to reach them. There are no sections and no nav. A link under tick 20 goes to the full CV.</p>
+<p><strong>Type.</strong> Martian Mono alone, using its width axis: rows set narrow, the TPS figure wide. No second family. Mono is earned here because it is the only face.</p>
+<p><strong>Colour.</strong> Cool concrete #E3E6E8, graphite ink #16191C. Red #C8102E appears <strong>only</strong> when a tick runs long, as a profiler would show it.</p>
+<p><strong>Copy.</strong> Short, factual, uneven. Some rows are six words, one row runs to three sentences because it&#39;s the one they care about (for example, the time a plugin cost a tick budget and how they found it: [anecdote]). No code jokes.</p>
+<p><strong>Motion.</strong> One orchestrated moment. On load, the row highlight walks 1→20 in exactly one second (<code>steps(20)</code>) and stops. Press the tick bar to run another second. The live TPS figure comes from their own Paper plugin endpoint. When it&#39;s unavailable, the bar shows the last real measured figure with its date. It never says &quot;simulated&quot;. The scroll-lag joke is cut.</p>
+<p><strong>Concept dose.</strong> The page <em>is</em> one second. Nothing else is themed.</p>
+<p><strong>Controls.</strong> A TPS dial under the bar (20 / paused) is the motion control. Reduced motion starts it paused.</p>
+<p><strong>Anchors.</strong> A real spark report link and a dated MSPT figure.</p>
+<h3 id="2-running-bond-a-wall-drawn-to-scale-laid-in-the-order-it-happened">2. running-bond: a wall drawn to scale, laid in the order it happened</h3>
+<p><strong>Keep</strong> the palette taken from real brick and mortar, the course of individual bricks (the most material element in the set), and the physics-loose bricks. <strong>Cut</strong> the bento grid of rounded coloured cards (Anthropic&#39;s SaaS-card cluster in brick colours), the spec table on a tan card, the rotated &quot;About&quot; label, the &quot;Elevation A · running bond, 10 mm joints · a few bricks are loose, pull one&quot; caption, and Bricolage Grotesque.</p>
+<p><strong>Structure.</strong> One elevation drawing of a single wall, drawn to scale. It is read <strong>bottom-up, because walls are built bottom-up</strong>. The footing course is the server that shut down. The next courses are brickSMP (2024–2026). Above that is UnstableMC (Sep 2026–). The top course is Sylant (Dec 2026–) and is deliberately <strong>unfinished</strong>: half-laid, with a gap. Each brick carries a stamped &quot;frog&quot; (the recessed maker&#39;s mark on real bricks) with a short phrase. Full sentences sit in a narrow column beside the wall, aligned to the course they describe, like site notes. The page is a single screen-and-a-half on desktop. On mobile the wall turns vertical, so the courses become a stack you scroll up through, starting at the bottom.</p>
+<p><strong>Type.</strong> Zilla Slab only: heavy weights for the frog stamps, regular for the notes. A slab, because brick stamps and builders&#39; merchants&#39; lettering are slabs and grotesks, and to break the set&#39;s grotesk+mono habit.</p>
+<p><strong>Colour.</strong> No red. The wall uses London stock yellow (#C9A24D as a fill) and Staffordshire blue engineering brick (#26292E) on lime-mortar grey #BDB8AD. That avoids the terracotta default with a reason drawn from real brick types. #7A5F1F appears on stamps only, never as text.</p>
+<p><strong>Copy.</strong> Plain and a bit dry, the way a builder writes site notes. For example: &quot;[Name of old server] closed in [month year]. I&#39;d been playing there since [year]. I built brickSMP that [week/month] because I wanted somewhere to keep playing.&quot; The top course: &quot;This bit&#39;s still going up.&quot;</p>
+<p><strong>Motion.</strong> The wall is drawn complete on load. The only motion is a knock: two or three loose bricks (the things they&#39;re working on now, from a /now list) can be pulled out with Rapier physics and drop back in. No laying sequence on scroll.</p>
+<p><strong>Concept dose.</strong> The wall drawing plus the loose bricks. No section renames.</p>
+<p><strong>Controls.</strong> Under reduced motion the loose bricks don&#39;t fall. They slide out to show their note.</p>
+<p><strong>Anchors.</strong> A phone photo of a real wall near them, used for colour sampling or shown small with a date. An in-game screenshot of the first thing built on brickSMP, if one exists.</p>
+<h3 id="3-last-day-online-the-story-as-a-dated-transcript">3. last-day-online: the story as a dated transcript</h3>
+<p><strong>Keep</strong> the only structure that <em>is</em> the real story (the last day → brickSMP → UnstableMC and Sylant), the typed &quot;[Server] Res…&quot; chat line (the most human moment in the set) and &quot;Watch the intro again&quot;. <strong>Cut</strong> the black skip-intro gate, Big Shoulders &quot;BRICK__BREAD&quot;, the dark+amber palette, and the Roman-numeral acts with en-dash year ranges.</p>
+<p><strong>Structure.</strong> The page is <strong>one long transcript</strong>, readable top to bottom from the first frame. It starts on the last day of [old server], reconstructed honestly and labelled as such (&quot;from memory; the times are roughly right&quot;). Then the log skips forward with dated system lines: &quot;[2024-xx-xx] brick_bread started brickSMP&quot;, a few lines from brickSMP (with players&#39; permission, or brick_bread&#39;s own messages only), &quot;[2026-09] UnstableMC&quot;, &quot;[2026-12] started at Sylant&quot;. Skills and hardware are left out. They are in the CV link. A small &quot;show timestamps&quot; toggle is the only control. The last log line is simply their email, written as something they&#39;d actually type.</p>
+<p><strong>Type.</strong> Atkinson Hyperlegible Next for messages and Atkinson Hyperlegible Mono for timestamps. One superfamily, no display face, one size for nearly everything. The year jumps are set larger as the only hierarchy.</p>
+<p><strong>Colour.</strong> Dusk slate #26303A, text #E8ECEF, system lines in pale blue #9CC9F2. That is a lit room at evening, not near-black with amber, and it doesn&#39;t use Minecraft&#39;s yellow chat colour for system lines.</p>
+<p><strong>Copy.</strong> This design carries the most personal writing in the set. Short lines, real names (with consent), one or two lines that are a bit sad. Nothing explains the format.</p>
+<p><strong>Motion.</strong> One moment. The restart countdown at the top counts 10→0 once on load. Then a single &quot;Connection lost&quot; line appears, and the rest of the page is already there. &quot;Watch the intro again&quot; replays it.</p>
+<p><strong>Concept dose.</strong> Chat grammar only: bracketed prefixes, join/leave lines. No chat-box skin.</p>
+<p><strong>Anchors.</strong> Any surviving screenshots or Discord messages from the old server and from brickSMP&#39;s early days, the brickSMP start date, and their own first message on UnstableMC&#39;s Discord.</p>
+<h3 id="4-crossplay-three-editions-that-carry-different-content-not-one-page-re-laid">4. crossplay: three editions that carry different content, not one page re-laid</h3>
+<p><strong>Keep</strong> information density on one screen and the idea of a layout per input device. The pointer edition becomes the plain document of record. <strong>Cut</strong> the blue pill segmented control, the blue primary button, &quot;At a glance&quot;, 01–05 gutter numbers, &quot;01 / 03&quot; counters, tag chips, usage bars, the giant pitch, &quot;Built with SvelteKit and GSAP Flip&quot;, and Mona/Hubot Sans (GitHub&#39;s marketing faces).</p>
+<p><strong>Structure.</strong> Three editions with <strong>different content selection</strong>, because players on different devices want different things. The pointer edition is the full record on one dense, unscrolling-if-possible desktop screen: every job, every project, the skills attached to what they built. It doubles as the shared CV. The touch edition is six things you&#39;d want on a phone, one per screen: the address with a copy button, the Discord link, one paragraph on what they do, the latest UnstableMC news, email, and a link to the full record. The controller edition is a four-item menu (Play, Who I am, Work with me, Contact) driven by Gamepad API or arrow keys. The edition is picked by <code>pointer</code>/<code>hover</code> media queries and gamepad detection. A one-line footer offers the others in plain words: &quot;Also available for touch and controller.&quot;</p>
+<p><strong>Type.</strong> Encode Sans only, using its width axis: condensed for pointer, normal for touch, wide for controller.</p>
+<p><strong>Colour.</strong> Each edition has its own ground: pointer #FAFAFA with #121212 and a link blue #0057B8, touch the same, controller #1E2127 with #F2F2F2 and a focus amber #FFB000.</p>
+<p><strong>Copy.</strong> Different per edition, which is the point. Pointer copy is complete and compact. Touch copy is the shortest in the set. Controller copy is menu labels plus one sentence each.</p>
+<p><strong>Motion.</strong> None on load. A Flip transition runs only when the visitor switches edition by hand, and the controller focus ring snaps (0.18 s).</p>
+<p><strong>Concept dose.</strong> The edition switch. Nothing is named after Java or Bedrock beyond one plain sentence about who can join UnstableMC.</p>
+<p><strong>Controls.</strong> No motion control is needed beyond the media query.</p>
+<p><strong>Anchors.</strong> A real photo or capture of UnstableMC on a phone and on a console (their own screenshots), used once in the touch edition.</p>
+<h3 id="5-container-yard-a-top-down-yard-plan-with-real-containers">5. container-yard: a top-down yard plan with real containers</h3>
+<p><strong>Keep</strong> navy, safety orange and stencil type (a palette drawn from the subject), and containers as the navigation primitive (&quot;one thing per box&quot;). <strong>Cut</strong> the isometric 3D crane as the default hero (the &quot;3D hero object&quot; genre), the 3D On/Off toggle in the header, the fake &quot;BRKU 000001&quot; IDs and &quot;22G1&quot; ISO codes, &quot;Manifest&quot; and &quot;Yard office&quot;, the hazard-stripe border, and the spec table under the wordmark.</p>
+<p><strong>Structure.</strong> A <strong>top-down plan of a yard</strong>, drawn as 2D SVG like a terminal operator&#39;s bay plan. The containers are the <strong>real containers on UnstableMC</strong>, with public names chosen by brick_bread (lobby, survival, [mode], build, proxy…) and aggregated up/down lamps from their own endpoint. Selecting a container opens a docked panel with what that container is and what brick_bread wrote for it. The proxy container holds the Velocity story. One container is labelled &quot;brick_bread&quot; and holds the about text. The gate at the yard&#39;s edge holds contact. The 3D crane survives as an opt-in &quot;Watch the crane&quot; button inside the plan, not a header toggle.</p>
+<p><strong>Type.</strong> Big Shoulders Stencil for container markings only (and only in this design now), Archivo for panel text.</p>
+<p><strong>Colour.</strong> Asphalt #3A3D40 ground, painted yard-line yellow #FFC20E, text #F4F4F2. Containers in fleet-generic rust, grey and navy, no shipping-line brand colours.</p>
+<p><strong>Copy.</strong> Operator-plain. &quot;Every game mode runs in its own Docker container on one machine. [N] of them right now.&quot; No shipping puns.</p>
+<p><strong>Motion.</strong> Opening a panel slides it in from the gate side. Lamps change only when the data does. The crane runs only on request.</p>
+<p><strong>Concept dose.</strong> The plan and the lamps.</p>
+<p><strong>Anchors.</strong> A sanitised <code>docker ps</code> or panel screenshot shown inside the &quot;infra&quot; container, and the real container count.</p>
+<h3 id="6-flame-graph-the-graph-is-the-page">6. flame-graph: the graph is the page</h3>
+<p><strong>Keep</strong> the stacked-frame graph and experience laid out as a real call tree (role → place → duty), plus the warm heat-map palette. <strong>Cut</strong> the &quot;brick_bread.jfr&quot; logo, &quot;sampled at 20 tps&quot;, every invented method name (<code>firstServer()</code>, <code>plugins.custom()</code>, <code>match(owner, plan)</code>, <code>advise(hardware, setup)</code>), the &quot;toolbox&quot; chip, the orange CTA banner and both footer explainers.</p>
+<p><strong>Structure.</strong> <strong>One instrument and almost no page.</strong> A single sentence at the top in their voice, the graph filling the viewport width, and beneath it a reading pane that shows the selected frame&#39;s text. The default selection is the hottest frame, &quot;now&quot;. Frame labels are plain words: &quot;UnstableMC&quot;, &quot;custom plugins&quot;, &quot;infrastructure&quot;, &quot;Sylant&quot;, &quot;brickSMP&quot;. A second tab, &quot;a real one&quot;, shows an <strong>actual sanitised spark profile</strong> from UnstableMC with one sentence about what it shows. That turns the metaphor into proof. Contact is a frame inside &quot;now&quot;.</p>
+<p><strong>Type.</strong> Red Hat Text for the reading pane, Red Hat Mono for frame labels. This is the one design in the set where a sans+mono pairing is earned, because frame labels are data.</p>
+<p><strong>Colour.</strong> White #FFFFFF, as profilers render, ink #222222, and a heat ramp from #FBE3A1 to #B3401A that <strong>encodes time spent</strong>, not decoration.</p>
+<p><strong>Copy.</strong> Each frame&#39;s text says what they actually spent the time on, with numbers where possible (&quot;most of September went on [plugin]&quot;).</p>
+<p><strong>Motion.</strong> Click-to-zoom only (0.5 s), answering an action. No sampling-in animation on load.</p>
+<p><strong>Concept dose.</strong> The graph. No profiler jokes elsewhere.</p>
+<p><strong>Anchors.</strong> A spark profile link or export, sanitised.</p>
+<h3 id="7-seed-a-map-plate-and-a-gazetteer">7. seed: a map plate and a gazetteer</h3>
+<p><strong>Keep</strong> a deterministic world seeded from the name, the cartographic palette and the single Reroll. <strong>Cut</strong> the full-bleed fixed map with hundreds of elevation numbers (generative wallpaper), the &quot;SHEET 01 · A WORLD GENERATED FROM A SEED&quot; kicker, the Legend-box spec table, the seed HUD bar and the renames &quot;Summits / Survey log / Biomes&quot;.</p>
+<p><strong>Structure.</strong> A <strong>printed map plate</strong>, a bounded figure at about 60% width with a neat line and grid references, followed by a <strong>gazetteer</strong>: an alphabetical index of places, each with a grid reference. Each place is a fact. &quot;Brickhill (C4)&quot; is brickSMP. &quot;Unstable Water (F7)&quot; is UnstableMC. There&#39;s a settlement for Sylant, a ridge for Velocity and Folia, and so on, named by brick_bread. Alphabetical order is the IA, which no other design uses. Reroll redraws the land but keeps the places, because names stay where people put them. If brick_bread is willing, a second plate shows <strong>the real brickSMP seed</strong> rendered top-down, captioned with the seed number.</p>
+<p><strong>Type.</strong> Overpass (derived from Highway Gothic) for place names and text. Overpass Italic <strong>only for water features</strong>, following real cartographic convention. That is the one deliberate subversion of the italic tell in the set, and it has a reason.</p>
+<p><strong>Colour.</strong> Map white #F6F8F5, contour brown, water #2F6A9E, label ink #1E2A22. Not cream.</p>
+<p><strong>Copy.</strong> Gazetteer entries are two to four sentences, uneven, and some funny only because they&#39;re specific.</p>
+<p><strong>Motion.</strong> Reroll tweens the terrain over 2 s. Nothing else moves.</p>
+<p><strong>Concept dose.</strong> The plate and the index.</p>
+<p><strong>Anchors.</strong> The brickSMP seed and an actual top-down render of the world.</p>
+<h3 id="8-fitting-room-the-question-writes-you-a-letter">8. fitting-room: the question writes you a letter</h3>
+<p><strong>Keep</strong> the mad-libs sentence with the player slider (&quot;I&#39;m building a network / a plugin / my first server for about [50 | 200] players, and I need code / hosting / both&quot;), the bottle green with tape yellow, and the calm single column. <strong>Cut</strong> the yellow numbered tags 01–08, the taglines under every heading, the puns (&quot;Who&#39;s measuring&quot;, &quot;Off the rack&quot;, &quot;Every fitting ends here&quot;), the white menu card with shadow, the spec table, the giant contact headline and &quot;Built with Astro, Svelte and GSAP&quot;.</p>
+<p><strong>Structure.</strong> The sentence is the whole first screen. Answering it produces <strong>a short letter from brick_bread</strong>, three to five paragraphs chosen and ordered from the fact store, ending with their name and the right way to reach them for that answer (email for code work, Sylant&#39;s sales channel for hosting). No sections, no nav. &quot;Read everything instead&quot; links to the CV. The default letter, before any answer, is the &quot;first server&quot; version, because that is who most visitors are.</p>
+<p><strong>Type.</strong> Funnel Sans only.</p>
+<p><strong>Colour.</strong> Bottle green #0F3B2E, chalk #F2F1EC, tape yellow #F2C230, kept from the audit.</p>
+<p><strong>Copy.</strong> Written as a letter, first person, specific to the answer: &quot;If it&#39;s your first server and around 50 people, you don&#39;t need what I run on UnstableMC. [Honest recommendation.]&quot; This is where the Sylant job sounds like advice rather than a pitch, and it&#39;s the only design that may mention prices or plans, if brick_bread wants.</p>
+<p><strong>Motion.</strong> None until the visitor answers. Then paragraphs reflow (Flip, 0.7 s).</p>
+<p><strong>Concept dose.</strong> The sentence and the slider.</p>
+<p><strong>Anchors.</strong> Real numbers from their sales work, such as what a typical 50-player SMP actually needs (their judgement, with RAM figures).</p>
+<h3 id="9-patch-notes-release-notes-in-their-own-words-newest-first">9. patch-notes: release notes in their own words, newest first</h3>
+<p><strong>Keep</strong> the changelog built from the real git log of data.js (with real hashes and dates) and the version scrubber that rewrites the page. <strong>Cut</strong> mono for everything, the <code>brick_bread / data.js</code> breadcrumb, markdown <code>## About</code> headings, gutter line numbers, the quirky invented commit lines (&quot;CPUs now have surnames&quot;, &quot;Everything is a placeholder, including me&quot;) and the repeated full diffs that made it the longest page.</p>
+<p><strong>Structure.</strong> A <strong>reverse-chronological changelog</strong>. The top entry is the current version (v2.x, with its date), written as a proper release note: what changed in their life and work, two or three paragraphs. Older versions collapse to one line each, expandable, down to v0.1.0. The scrubber stays at the top, and dragging it shows the page as it was at that version. A visible site version label (&quot;v. 2.0.2&quot;, in Fisher&#39;s manner) sits next to the name. It is the only design that shows its own history (<a href="https://lynnandtonic.com/about/" target="_blank" rel="noopener">Fisher</a>).</p>
+<p><strong>Type.</strong> Source Serif 4 for the prose. A serif changelog is unusual, and it reads as written, not generated. IBM Plex Mono <strong>only</strong> inside expanded diffs.</p>
+<p><strong>Colour.</strong> White #FFFFFF, ink #1F2328, diff green #1A7F37 and red #CF222E with tinted line backgrounds, the real convention of the artefact.</p>
+<p><strong>Copy.</strong> Release-note grammar, kept honest: &quot;Added: a sales job at Sylant (December 2026).&quot; &quot;Removed: brickSMP. It ran from 2024 to 2026 and I miss [specific thing].&quot; Real commit messages are quoted as they are, typos and all.</p>
+<p><strong>Motion.</strong> Line insert/remove only when the scrubber moves.</p>
+<p><strong>Concept dose.</strong> The scrubber and the version label.</p>
+<p><strong>Anchors.</strong> The git history (already used) and UnstableMC&#39;s real changelog posts from Discord.</p>
+<h3 id="10-live-wire-one-circuit-that-branches-three-ways">10. live-wire: one circuit that branches three ways</h3>
+<p><strong>Keep</strong> one continuous wire as the structural spine and the restrained concrete-and-ink look. <strong>Cut</strong> the Sixtyfour dot-matrix headings in black boxes (hard to read, unlit until reached), &quot;Schematic LW-01 · one signal, strength 15, repeaters at every section&quot;, the 1T/2T/4T badges, the spec table and the address card&#39;s coloured left border (a Krebs tell).</p>
+<p><strong>Structure.</strong> A <strong>schematic with one input and three outputs</strong>. The visitor is the input terminal at top left. Three switches decide where the signal goes: &quot;play&quot; (the address and Discord), &quot;hire&quot; (email, GitHub, what work they take) and &quot;read&quot; (the story, about 200 words). Flipping a switch routes the wire and <strong>lights the lamp at that branch&#39;s end</strong>, where its text is. All three texts are in the DOM and readable without flipping anything. The switches change emphasis, not access. Components along the way are labelled with small true facts, like a parts list printed on the drawing.</p>
+<p><strong>Type.</strong> B612 (designed for cockpit displays) for text, B612 Mono for component labels.</p>
+<p><strong>Colour.</strong> Drafting white #F1F1EE, ink #1C1C1C, copper wire #9A5522. Copper is the material of the subject, set on a cool white with no serif, so it doesn&#39;t read as the terracotta cluster.</p>
+<p><strong>Copy.</strong> Labels are terse and true. Branch texts are full sentences.</p>
+<p><strong>Motion.</strong> The signal travels along the chosen path once (DrawSVG, about 0.6 s) when a switch flips. The signal-decay idea stays as a tiny honest detail: the wire dims a little along long runs. No scroll scrubbing.</p>
+<p><strong>Concept dose.</strong> The circuit. The word &quot;redstone&quot; never appears, and there are no game textures.</p>
+<p><strong>Anchors.</strong> A photo of whatever they actually wire: the server&#39;s network cabling, a Raspberry Pi, a switch. Only if it exists.</p>
+<h3 id="11-shifts-a-24-hour-timetable-of-the-network-and-the-person">11. shifts: a 24-hour timetable of the network and the person</h3>
+<p><strong>Keep</strong> splitting content by who it serves (night: machines; day: players) and the light that follows the visitor&#39;s local clock. <strong>Cut</strong> the starry night sky, Gambarino sinking below a horizon (the serif-display + dark editorial look), the spec table, the &quot;On shift now&quot; dots, the orange bullet kickers and the &quot;Pin a shift with ?shift=day&quot; caption (the URL still works).</p>
+<p><strong>Structure.</strong> <strong>A 24-hour timetable</strong>, one row per hour, the current hour highlighted and scrolled into view on load. Rows hold what really happens at that hour on UnstableMC and in brick_bread&#39;s day: [backup time], [restart time], when players peak ([real peak hour] and [peak number]), when they&#39;re at Sylant, when they write plugins. About text sits at the hour it&#39;s true. Night rows lean to infrastructure, day rows to players. The hour before now is the last row you reach.</p>
+<p><strong>Type.</strong> Barlow Semi Condensed only (transit and signage roots), with tabular figures for times.</p>
+<p><strong>Colour.</strong> Real light. Day is sky #CFE3F2 with ink #0D2235. Night is deep blue #10213A with #E9EEF5 text and sodium-lamp #F6B04A as the accent, which is not near-black.</p>
+<p><strong>Copy.</strong> Diary-like, present tense, specific hours.</p>
+<p><strong>Motion.</strong> Colour interpolates with the clock, invisibly slowly. A &quot;stop the clock&quot; button freezes it and lets you pick an hour. That button is the motion control, placed on the timetable.</p>
+<p><strong>Concept dose.</strong> The timetable.</p>
+<p><strong>Anchors.</strong> Their real restart and backup schedule, and a player-by-hour graph if they track one.</p>
+<h3 id="12-proxy-real-pages-behind-a-real-config">12. proxy: real pages behind a real config</h3>
+<p><strong>Keep</strong> navigating as transfers between separate pages with cross-document View Transitions, and the line &quot;This site only pretends to be a network. UnstableMC is the real one.&quot; <strong>Cut</strong> the huge lowercase Unbounded link list (the agency &quot;big link list&quot;), the &quot;connected to hub&quot; dot, the &quot;motd&quot; kickers on every row, the pill nav, the navy &quot;/server contact&quot; band and &quot;/ opens the command line&quot;.</p>
+<p><strong>Structure.</strong> The hub shows a <strong>real, sanitised excerpt of their <code>velocity.toml</code> <code>[servers]</code> block</strong>, typeset as a document. Each server entry is a link to a backend page. This is code-like text that passes the rule, because it is an artefact, not a joke. Each backend page has <strong>its own layout</strong>: &quot;projects&quot; is a two-column comparison of UnstableMC and brickSMP, &quot;work&quot; is a plain dated list in Chimero&#39;s style, &quot;contact&quot; is three lines. The hub&#39;s real status line reads the server (&quot;online, [N] players, MOTD: …&quot;) and says &quot;the server didn&#39;t answer just now&quot; on failure.</p>
+<p><strong>Type.</strong> Recursive, using its MONO axis. The config on the hub sets at MONO 1, the backend pages at MONO 0, and the axis animates across the transfer. The type itself moves from config to prose.</p>
+<p><strong>Colour.</strong> Pale blue-white #EEF3F9, ink blue #0B2D5B, connection green #1E7F3C (not Mojang&#39;s green).</p>
+<p><strong>Copy.</strong> The self-aware line stays on the hub. Each backend page opens with its own first sentence.</p>
+<p><strong>Motion.</strong> Only the cross-page transition (0.4 s), wrapped in a reduced-motion media query.</p>
+<p><strong>Concept dose.</strong> The config hub and the transfer.</p>
+<p><strong>Anchors.</strong> <code>velocity.toml</code> and the live MOTD.</p>
+<h3 id="13-stitch-one-sampler-and-its-key">13. stitch: one sampler and its key</h3>
+<p><strong>Keep</strong> the hand-charted motifs (wordmark, bricks, loaves, server racks), the legend with named yarn colours (&quot;brick red, slate blue, undyed wool&quot;) and Literata body text. <strong>Cut</strong> the pixel numbers 02–06 beside headings, the fair-isle band between every section (one band, at most, remains), Jersey 10 on headings, job titles and skills, the knitting renames (&quot;rows worked&quot;, &quot;materials&quot;, &quot;cast off&quot;), and the undyed-wool cream ground. Cream with a serif and a brick-red accent lands on the documented Claude cluster.</p>
+<p><strong>Structure.</strong> <strong>A single sampler</strong>, in the tradition of stitched samplers that carry a name, a year and motifs. The panel holds &quot;brick_bread 2026&quot;, plus one motif per thing in their life: a brick and loaf, a server rack, a controller (crossplay), a door (the old server closing), a tag for Sylant. Below it sits the <strong>key</strong>: each motif with two to five sentences. That key is the content, in the order the motifs appear on the panel. The Mojang notice goes on the selvedge label at the panel&#39;s edge.</p>
+<p><strong>Type.</strong> Literata for the key. Jersey 10 <strong>only</strong> for the chart key&#39;s symbols, at integer sizes.</p>
+<p><strong>Colour.</strong> Ground is the slate-blue yarn #3F5872, with undyed wool #F1ECE2 for text and motifs, and brick red #E8A08C as stitches only (it fails as text). Same yarns as before, with the ground and the foreground swapped.</p>
+<p><strong>Copy.</strong> Warm, slightly old-fashioned, concrete: &quot;The door is [old server]. It shut in [year].&quot;</p>
+<p><strong>Motion.</strong> The sampler is shown finished. Hovering tugs stitches slightly. A &quot;knit it again&quot; link replays the row-by-row knit once.</p>
+<p><strong>Concept dose.</strong> The sampler.</p>
+<p><strong>Anchors.</strong> If anyone in their life knits, a photo of a real swatch of one motif would make this design unarguable. Otherwise their own hand-drawn chart on squared paper, scanned.</p>
+<h3 id="14-join-one-object-on-a-yellow-ground-and-one-paragraph">14. join: one object on a yellow ground, and one paragraph</h3>
+<p><strong>Keep</strong> the boldest commitment to one object (the IP as hero, hold-to-copy as the interaction) and the demoted name. <strong>Cut</strong> dark + yellow glow box styling, the &quot;● Hold to copy the address&quot; kicker, the Sound On/Off control, Big Shoulders, the fallback to mono sections below, and the 0 px nav.</p>
+<p><strong>Structure.</strong> First screen: the address, enormous, on hi-vis yellow. Nothing else except, if the endpoint answers, &quot;[N] people on right now&quot; set small beneath it. Below the fold sits <strong>one paragraph</strong> (about 120 words) about who runs the server, then email/GitHub/Discord in a line. No nav and no sections. It is the shortest design.</p>
+<p><strong>Type.</strong> Familjen Grotesk only, very large for the address.</p>
+<p><strong>Colour.</strong> #FFE600 ground, #111111 ink. A whole yellow page with one black object, inverting the near-black + single-accent cluster.</p>
+<p><strong>Copy.</strong> The paragraph is the most conversational in the set. Something like: &quot;That&#39;s UnstableMC. I&#39;m brick_bread, I co-own it and write most of the plugins. Java, Bedrock and console all get in. If something&#39;s broken, it&#39;s probably my fault; tell me on the Discord.&quot;</p>
+<p><strong>Motion.</strong> Press-and-hold fill (0.6 s) on the button. Click, Enter or Space copies instantly. An <code>aria-live</code> &quot;Copied&quot; message. Nothing else moves.</p>
+<p><strong>Concept dose.</strong> The object.</p>
+<p><strong>Anchors.</strong> The live player count, and nothing else.</p>
+<h3 id="15-render-distance-a-spatial-page-you-explore-in-chunks">15. render-distance: a spatial page you explore in chunks</h3>
+<p><strong>Keep</strong> the render-distance slider that controls how much of the page resolves, a precise mapping from a server setting to UI. <strong>Cut</strong> &quot;Chunk 1, 15&quot; kickers on every section, the &quot;chunk 10, 46 · 47/252 loaded&quot; HUD, the footer explanation, grid-paper background, the five-key spec grid, and above all the <strong>dim, unreadable default</strong>.</p>
+<p><strong>Structure.</strong> A <strong>two-dimensional page</strong>: content is placed on a 16-column chunk grid as a map you pan or scroll in both directions, with a different size for each thing. UnstableMC is a big region, brickSMP a smaller one further out, the Sylant job a strip, contact a small chunk near spawn. At rest, everything inside the viewport is crisp. The default render distance always covers the visible area. Only chunks off-screen are coarse, and they resolve within about 150 ms as they come near. Lowering the slider below the viewport is the play option and brings fog in. Raising it to max renders the whole map. It is the only non-linear layout in the set.</p>
+<p><strong>Type.</strong> Public Sans for resolved text, Tiny5 only for far chunks.</p>
+<p><strong>Colour.</strong> Fog grey #C9CED1, deep teal ink #0E3B43.</p>
+<p><strong>Copy.</strong> Short region texts. The spawn chunk says where you are in one line.</p>
+<p><strong>Motion.</strong> Chunk resolve (0.3 s) as chunks enter range. Reduced motion or touch sets distance to max.</p>
+<p><strong>Concept dose.</strong> The slider and the fog.</p>
+<p><strong>Anchors.</strong> Their actual <code>view-distance</code> and <code>simulation-distance</code> settings from <code>server.properties</code>, quoted next to the slider as the default value.</p>
+
+</main></div></body></html>
