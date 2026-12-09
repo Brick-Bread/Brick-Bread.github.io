@@ -1,21 +1,25 @@
 ---
 import data from "../../../shared/portfolio.json";
 import "@fontsource-variable/martian-mono/standard.css";
-import "@fontsource-variable/familjen-grotesk";
 import "../styles/site.css";
 
-type Contact = [string, string, string?];
-const [lede, ...about] = data.about;
-const sections = [
-  { id: "about", label: "About", delay: 20 },
-  { id: "projects", label: "Projects", delay: 40 },
-  { id: "experience", label: "Experience", delay: 60 },
-  { id: "skills", label: "Skills", delay: 80 },
-  { id: "contact", label: "Contact", delay: 100 },
-];
-const sec = Object.fromEntries(sections.map((s, i) => [s.id, { ...s, n: String(i + 1).padStart(2, "0") }]));
-const key = (k: string) => k.toLowerCase();
-const fmtGiB = (g: number) => (g >= 1000 ? `${g / 1000} TB` : `${g} GiB`);
+const me = data.name;
+const unstable = data.projects.find((p) => p.address) ?? data.projects[0];
+const bricksmp = data.projects.find((p) => p !== unstable)!;
+const xp = (place: string) => data.experience.find((x) => x.place === place)!;
+const sylant = data.experience.find((x) => x.place !== unstable.name && x.place !== bricksmp.name)!;
+const game = data.servers.find((s) => s.name === "game")!;
+const build = data.servers.find((s) => s.name === "build")!;
+const storage = data.servers.find((s) => s.name === "storage")!;
+const email = data.contact.find(([k]) => k === "email") as [string, string, string];
+const discordName = data.contact.find(([k]) => k === "discord")?.[1];
+const stack = (data.info.find(([k]) => k === "Stack")?.[1] ?? "").split(/,\s*/);
+const tb = (g: number) => `${g / 1000} TB`;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const since = (w: string) => w.split(/\s*[–-]\s*/)[0];
+
+// The last real reading I have, from my own screenshot of the in-game bar.
+const measured = { tps: "20.00", mspt: "0.63", date: "2026-10-28", label: "28 October 2026" };
 ---
 <!doctype html>
 <html lang="en">
@@ -23,208 +27,69 @@ const fmtGiB = (g: number) => (g >= 1000 ? `${g / 1000} TB` : `${g} GiB`);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%23ff5a1a%22/%3E%3C/svg%3E" />
-    <meta name="description" content={data.about[0]} />
-    <title>{data.name} — Twenty Ticks</title>
-    <script is:inline>
-      // Decide motion before first paint so nothing flashes.
-      (function () {
-        var d = document.documentElement, q = new URLSearchParams(location.search).get("motion");
-        var pref = q || localStorage.getItem("ticks-motion") || "system";
-        if (q) try { localStorage.setItem("ticks-motion", q); } catch (e) {}
-        var reduce = pref === "off" || (pref === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-        d.classList.add("js");
-        d.dataset.motionPref = pref;
-        d.dataset.motion = reduce ? "off" : "on";
-      })();
-    </script>
+    <meta name="description" content={`${me}: one second on a Minecraft server, twenty ticks long.`} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 8%22%3E%3Crect width=%2220%22 height=%228%22 fill=%22%23e3e6e8%22/%3E%3Cpath d=%22M1 2h1v4H1zm2 0h1v4H3zm2 0h1v4H5zm2 0h1v4H7zm2 0h1v4H9zm2 0h1v4h-1zm2 0h1v4h-1zm2 0h1v4h-1zm2 0h1v4h-1z%22 fill=%22%2316191c%22/%3E%3C/svg%3E" />
+    <title>{me} — Twenty Ticks</title>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="bar" id="top">
-      <a class="mark" href="#top" aria-label={`${data.name}, back to top`}><span class="mark__dot" aria-hidden="true"></span>{data.name}</a>
-      <nav aria-label="Sections">
-        <ol class="nav">
-          {sections.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}
-        </ol>
-      </nav>
-      <fieldset class="motion" aria-label="Motion">
-        <legend>Motion</legend>
-        {["system", "on", "off"].map((v) => (
-          <label><input type="radio" name="motion" value={v} /><span>{v === "system" ? "System" : v === "on" ? "On" : "Off"}</span></label>
-        ))}
-      </fieldset>
-    </header>
-
-    <div class="ruler" aria-hidden="true">
-      <div class="ruler__scale"></div>
-      <div class="ruler__head"><span class="ruler__label">t+0</span></div>
-    </div>
-
-    <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="name">
-        <p class="hero__pre mono" data-wipe>1 tick = 50 ms. Everything here moves in whole ticks.</p>
-        <h1 id="name" class="hero__name" data-wipe="hero">{data.name}</h1>
-
-        <figure class="second" aria-hidden="true" hidden>
-          <div class="second__cells">{Array.from({ length: 20 }, (_, i) => <span class="cell"><i></i><b>{i}</b></span>)}</div>
-          <figcaption class="second__cap mono"><span class="second__count">20/20</span> ticks ran in the last second</figcaption>
-        </figure>
-
-        <div class="hero__grid">
-          <p class="hero__lede" data-wipe>{lede}</p>
-          <dl class="props mono" aria-label="Profile">
-            <div class="props__file" aria-hidden="true"># profile.properties</div>
-            {data.info.map(([k, v]) => (
-              <div class="props__row" data-wipe><dt>{key(k)}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section id="about" class="sec" aria-labelledby="about-h">
-        <header class="sec__head">
-          <span class="sec__n mono">{sec.about.n}</span>
-          <h2 id="about-h" data-wipe>{sec.about.label}</h2>
-          <code class="sec__call mono" aria-hidden="true">runTaskLater(about, {sec.about.delay}L)</code>
-        </header>
-        <div class="about">
-          <div class="about__text">
-            {about.map((p) => <p data-wipe>{p}</p>)}
-          </div>
-          <aside class="hw" aria-labelledby="hw-h">
-            <h3 id="hw-h" class="mono">Where the ticks run</h3>
-            <table>
-              <thead><tr><th scope="col">box</th><th scope="col">cpu</th><th scope="col" class="num">cores</th><th scope="col" class="num">memory</th><th scope="col" class="num">disk used</th></tr></thead>
-              <tbody>
-                {data.servers.map((s) => (
-                  <tr data-wipe>
-                    <th scope="row">{s.name}</th>
-                    <td>{s.cpu ?? "—"}</td>
-                    <td class="num">{s.cores ?? "—"}</td>
-                    <td class="num">{s.memGiB ? `${s.memGiB} GiB` : "—"}</td>
-                    <td class="num">{fmtGiB(s.diskUsedGiB)} / {fmtGiB(s.diskGiB)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </aside>
-        </div>
-      </section>
-
-      <section id="projects" class="sec" aria-labelledby="projects-h">
-        <header class="sec__head">
-          <span class="sec__n mono">{sec.projects.n}</span>
-          <h2 id="projects-h" data-wipe>{sec.projects.label}</h2>
-          <code class="sec__call mono" aria-hidden="true">runTaskLater(projects, {sec.projects.delay}L)</code>
-        </header>
-        <ol class="projects">
-          {data.projects.map((p, i) => (
-            <li class={`proj ${i === 0 ? "proj--lead" : ""}`}>
-              <div class="proj__meta mono" data-wipe>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <span>{p.when}</span>
-              </div>
-              <h3 class="proj__name" data-wipe>{p.name}</h3>
-              <p class="proj__desc" data-wipe>{p.description}</p>
-              {p.address && (
-                <div class="join" data-wipe>
-                  <span class="join__k mono">server address</span>
-                  <button class="join__ip mono" type="button" data-copy={p.address} aria-describedby="copy-note">
-                    <span>{p.address}</span><span class="join__hint" aria-hidden="true">copy</span>
-                  </button>
-                  <span class="status mono" data-status hidden><i aria-hidden="true"></i><span class="status__t"></span></span>
-                </div>
-              )}
-              {p.links && p.links.length > 0 && (
-                <ul class="proj__links">
-                  {p.links.map(([label, href]) => (
-                    <li><a class="btn" href={href} rel="noopener" target="_blank">Join the {label[0].toUpperCase() + label.slice(1)}<span aria-hidden="true"> ↗</span></a></li>
-                  ))}
-                </ul>
-              )}
-              <ul class="tags mono" aria-label="Tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-            </li>
-          ))}
-        </ol>
-        <p id="copy-note" class="sr-only">Copies the address to your clipboard.</p>
-      </section>
-
-      <section id="experience" class="sec" aria-labelledby="experience-h">
-        <header class="sec__head">
-          <span class="sec__n mono">{sec.experience.n}</span>
-          <h2 id="experience-h" data-wipe>{sec.experience.label}</h2>
-          <code class="sec__call mono" aria-hidden="true">runTaskLater(experience, {sec.experience.delay}L)</code>
-        </header>
-        <ol class="xp">
-          {data.experience.map((x) => (
-            <li class="xp__row" data-wipe>
-              <p class="xp__when mono">{x.when}</p>
-              <div>
-                <h3 class="xp__title">{x.title} <span class="xp__at">at</span> {x.place}</h3>
-                <ul class="xp__pts">{x.points.map((pt) => <li>{pt}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="skills" class="sec" aria-labelledby="skills-h">
-        <header class="sec__head">
-          <span class="sec__n mono">{sec.skills.n}</span>
-          <h2 id="skills-h" data-wipe>{sec.skills.label}</h2>
-          <code class="sec__call mono" aria-hidden="true">runTaskLater(skills, {sec.skills.delay}L)</code>
-        </header>
-        <dl class="skills">
-          {data.skills.map(([group, items]) => (
-            <div class="skills__row" data-wipe>
-              <dt class="mono">{group}</dt>
-              <dd><ul>{(items as string[]).map((s) => <li>{s}</li>)}</ul></dd>
+    <main>
+      <h1 class="sr-only">{me}</h1>
+      <ol class="ticks" id="ticks">
+        <li class="tick tick--first">
+          <span class="n" aria-hidden="true">1</span>
+          <div class="body">
+            <p class="tps" id="tps-line">
+              <span class="tps__num" id="tps-num">{measured.tps}</span><span class="tps__unit">TPS</span>
+            </p>
+            <div class="meter">
+              <button class="bar" id="bar" type="button" aria-describedby="tps-cap" aria-label="One second, twenty ticks" disabled>
+                {Array.from({ length: 20 }, () => <span class="cell" aria-hidden="true"></span>)}
+              </button>
+              <button class="dial" id="dial" type="button" aria-pressed="false" hidden>
+                <span class="dial__face" aria-hidden="true"><span class="dial__needle"></span></span>
+                <span class="dial__label"><span class="dial__on">20</span> <span class="dial__sep">/</span> <span class="dial__off">paused</span></span>
+                <span class="sr-only">Pause the ticking</span>
+              </button>
             </div>
-          ))}
-        </dl>
-      </section>
+            <p class="cap" id="tps-cap"><span id="tps-src">{unstable.name}, {measured.mspt} MSPT, read off my own screen on <time datetime={measured.date}>{measured.label}</time>.</span> A tick gets 50 ms. That day they averaged {measured.mspt}.</p>
+          </div>
+        </li>
 
-      <section id="contact" class="sec sec--contact" aria-labelledby="contact-h">
-        <header class="sec__head">
-          <span class="sec__n mono">{sec.contact.n}</span>
-          <h2 id="contact-h" class="sr-only">{sec.contact.label}</h2>
-          <code class="sec__call mono" aria-hidden="true">runTaskLater(contact, {sec.contact.delay}L)</code>
-        </header>
-        <p class="pitch" data-wipe="hero">{data.pitch}</p>
-        <ul class="contact">
-          {(data.contact as Contact[]).map(([k, v, href]) => (
-            <li data-wipe>
-              <span class="contact__k mono">{k}</span>
-              {href ? <a href={href} rel={href.startsWith("http") ? "noopener" : undefined}>{v}</a> : <span class="contact__v">{v}</span>}
-            </li>
-          ))}
-        </ul>
-      </section>
+        <li class="tick"><span class="n" aria-hidden="true">2</span><p class="body">I'm {me}. I write plugins and keep Minecraft servers running.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">3</span><p class="body">A server I played on shut down. So I made my own.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">4</span><p class="body">Today that's {unstable.name}, a survival network.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">5</span><p class="body">In every tick the server moves every mob and runs each plugin's scheduled work.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">6</span><p class="body">Some of those plugins are mine.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">7</span><p class="body"><a href="https://github.com/Brick-Bread/lively-npcs">lively-npcs</a>: NPCs that look at you, wave, beckon and talk. I also wrote the web editor for their animations.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">8</span><p class="body"><a href="https://github.com/Brick-Bread/unstableenvoys">unstableenvoys</a> does supply drops.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">9</span><p class="body"><a href="https://github.com/Brick-Bread/Brick-MapProtect">Brick-MapProtect</a> stops players who aren't opped from breaking a map's original blocks.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">10</span><p class="body">Java, Bedrock and console players end up on the same map.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">11</span><p class="body">{bricksmp.when}: {xp(bricksmp.name).title.toLowerCase()} of {bricksmp.name}, my first server. It's where I learned Minecraft development.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">12</span><p class="body">Since {since(xp(unstable.name).when)}: {xp(unstable.name).title.toLowerCase()} of {unstable.name}.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">13</span><p class="body">Since {since(sylant.when)}: sales at {sylant.place}. I help server owners pick Minecraft or VPS hosting that fits what they run.</p></li>
+        <li class="tick tick--long">
+          <span class="n" aria-hidden="true">14</span>
+          <div class="body">
+            <p>On 11 November I stress-tested Folia with 200 bots, one per region. Median TPS stayed at 20 and the worst tick took 0.97 ms. The next day I put 100 bots into a single region, and the median dropped to <span class="long">19.75</span>, with the worst tick at 14.87 ms.</p>
+            <figure>
+              <img src={`${base}stats-folia-bench-100p-history-2026-11-12.webp`} width="1115" height="527" loading="lazy" decoding="async"
+                alt="Benchmark dashboard: 100 players online, 1 region ticking, median and lowest region TPS 19.75, worst MSPT 14.87, with a history graph of players, TPS and CPU." />
+              <figcaption>The 100-bot run, 12 November 2026. Bots, not players.</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="tick"><span class="n" aria-hidden="true">15</span><p class="body">Every game server runs in its own Docker container.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">16</span><p class="body">The Discord had 1,065 members on 9 November.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">17</span><p class="body">All of this happens on {game.cores} cores of {game.cpu?.replace(/^AMD /, "a ")}, with {game.memGiB} GiB of RAM.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">18</span><p class="body">Builds run on a separate {build.cpu?.replace(/^Intel /, "")} box. Storage is {tb(storage.diskGiB)}, {tb(storage.diskUsedGiB)} used.</p></li>
+        <li class="tick"><span class="n" aria-hidden="true">19</span><p class="body">Mostly {stack[0]}. Some {stack.slice(1).join(" and ")}.</p></li>
+        <li class="tick tick--last"><span class="n" aria-hidden="true">20</span><p class="body">Email <a href={email[2]}>{email[1]}</a>{discordName && <>, or I'm {discordName} on Discord</>}. The server is {unstable.address}.</p></li>
+      </ol>
+      <p class="after"><a href="https://brick-bread.me/">The rest, skills and all, is on brick-bread.me</a></p>
+      <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
     </main>
-
-    <footer class="foot">
-      <p class="mono">Every animation here lasts a whole number of ticks: 6, 12 or 40. Press <kbd>J</kbd> / <kbd>K</kbd> to step through sections.</p>
-      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    </footer>
-
-    <aside class="tps" aria-label="Tick counter" hidden>
-      <div class="tps__row">
-        <span class="tps__k">tick</span>
-        <span class="tps__tick">0000000</span>
-      </div>
-      <div class="tps__row tps__row--big">
-        <span class="tps__val">20.0</span><span class="tps__unit">TPS</span>
-      </div>
-      <p class="tps__src">simulated · scroll fast to lag it</p>
-    </aside>
-
-    <div class="toast mono" role="status" aria-live="polite"></div>
-
     <script>
-      import "../scripts/ticks.ts";
+      import "../scripts/second.ts";
     </script>
   </body>
 </html>

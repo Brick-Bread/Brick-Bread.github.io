@@ -1,11 +1,11 @@
 {
-  "8b53315": { "version": "0.1.0", "note": "Initial release. Everything is a placeholder, including me." },
-  "6198677": { "version": "1.0.0", "note": "Removed: \"Brick, Software Developer, Your City, Country\". Added: the real one." },
-  "4bbbfda": { "version": "1.0.1", "note": "Fixed: UnstableMC started a month earlier than documented." },
-  "2f27a4f": { "version": "1.1.0", "note": "Added: the actual hardware, read straight off the machines." },
-  "578c929": { "version": "1.1.1", "note": "Changed: CPUs now have surnames." },
-  "840e2ac": { "version": "1.2.0", "note": "Added: a 16 TB storage server. 4 TB already spoken for." },
-  "4025251": { "version": "2.0.0", "note": "Breaking: now also sells hosting." },
-  "cadb024": { "version": "2.0.1", "note": "Added: a call to action." },
-  "18e98d9": { "version": "2.0.2", "note": "Added: Discord. No link, just the name." }
+  "8b53315": "0.1.0",
+  "6198677": "1.0.0",
+  "4bbbfda": "1.0.1",
+  "2f27a4f": "1.1.0",
+  "578c929": "1.1.1",
+  "840e2ac": "1.2.0",
+  "4025251": "2.0.0",
+  "cadb024": "2.0.1",
+  "18e98d9": "2.0.2"
 }

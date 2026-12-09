@@ -1,27 +1,23 @@
 ---
 import data from "../../../shared/portfolio.json";
-import { loadHistory, SECTIONS } from "../lib/history.mjs";
-import { rowHTML, plain, keyOf } from "../lib/render.mjs";
-import "@fontsource-variable/spline-sans-mono";
-import "@fontsource-variable/spline-sans";
+import { loadHistory } from "../lib/history.mjs";
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/site.css";
 
-const { versions, client } = loadHistory();
-const latest = versions.at(-1)!;
-const latestLines = latest.lines.map((l) => [l.s, l.k, l.t, l.h ?? ""] as [string, string, string, string]);
-const liveKeys = new Set(latestLines.map(keyOf));
+const entries = loadHistory();           // oldest first
+const last = entries.length - 1;
+const top = entries[last];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
-let n = 0;
-const sections = SECTIONS.map(([id, label]) => ({
-  id, label,
-  rows: latestLines.filter((l) => l[0] === id).map((l) => rowHTML(l, true, ++n)).join(""),
-}));
+const unstable = data.projects.find((p) => p.address) ?? data.projects[0];
+const discord = unstable.links?.find(([k]) => k === "discord")?.[1];
+const email = data.contact.find(([k]) => k === "email") as [string, string, string] | undefined;
+const discordName = data.contact.find(([k]) => k === "discord")?.[1];
 
-const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const fmtShort = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-const arr = (l: any) => [l.s, l.k, l.t, l.h ?? ""] as [string, string, string, string];
-const secLabel = Object.fromEntries(SECTIONS);
-const clientJSON = JSON.stringify({ ...client, live: [...liveKeys] }).replace(/</g, "\\u003c");
+const longDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const clientJSON = JSON.stringify(entries.map((e) => ({ v: e.version, n: e.name }))).replace(/</g, "\\u003c");
 ---
 <!doctype html>
 <html lang="en">
@@ -29,129 +25,89 @@ const clientJSON = JSON.stringify({ ...client, live: [...liveKeys] }).replace(/<
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content={data.about[0]} />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%23dfe2e5%22/%3E%3Crect x=%221%22 y=%222%22 width=%226%22 height=%221%22 fill=%22%232d6a3e%22/%3E%3Crect x=%221%22 y=%225%22 width=%224%22 height=%221%22 fill=%22%23a3372b%22/%3E%3C/svg%3E" />
+    <meta name="description" content={`Release notes for ${data.name}, version ${top.version}.`} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22%3E%3Crect width=%228%22 height=%228%22 fill=%22%23fff%22/%3E%3Crect x=%221%22 y=%222%22 width=%226%22 height=%221%22 fill=%22%231a7f37%22/%3E%3Crect x=%221%22 y=%225%22 width=%224%22 height=%221%22 fill=%22%23cf222e%22/%3E%3C/svg%3E" />
     <title>{data.name} — Patch Notes</title>
-    <script is:inline>
-      (function () {
-        var d = document.documentElement, q = new URLSearchParams(location.search).get("motion");
-        var pref = q || localStorage.getItem("pn-motion") || "system";
-        if (q) try { localStorage.setItem("pn-motion", q); } catch (e) {}
-        d.classList.add("js");
-        d.dataset.motionPref = pref;
-        d.dataset.motion = pref === "off" || (pref === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches) ? "off" : "on";
-      })();
-    </script>
   </head>
   <body>
-    <a class="skip" href="#doc">Skip to content</a>
+    <a class="skip" href="#notes">Skip to the notes</a>
 
-    <header class="bar">
-      <p class="bar__id"><span class="bar__name">{data.name}</span> <span class="bar__file">/ data.js</span></p>
-      <p class="bar__hint">Drag the scrubber or press <kbd>←</kbd> <kbd>→</kbd> to rewrite this page at any version.</p>
-      <fieldset class="motion">
-        <legend>Motion</legend>
-        {["system", "on", "off"].map((v) => (
-          <label><input type="radio" name="motion" value={v} /><span>{v === "system" ? "System" : v === "on" ? "On" : "Off"}</span></label>
-        ))}
-      </fieldset>
-    </header>
-
-    <nav class="scrub" aria-label="Versions">
-      <div class="scrub__inner">
-        <div class="scrub__track" aria-hidden="true">
-          <span class="scrub__fill"></span>
-        </div>
-        <button class="scrub__handle" type="button" role="slider" aria-label="Version"
-          aria-valuemin="0" aria-valuemax={versions.length - 1} aria-valuenow={versions.length - 1}
-          aria-valuetext={`v${latest.version}, ${fmtDate(latest.date)}`} hidden></button>
-        <ol class="scrub__stops" style={`--n:${versions.length}`}>
-          {versions.map((v, i) => (
-            <li style={`--p:${versions.length > 1 ? i / (versions.length - 1) : 1}`}>
-              <a href={`#v${v.version}`} data-i={i} aria-current={i === versions.length - 1 ? "true" : undefined}>
-                <span class="stop__v">v{v.version}</span>
-                <span class="stop__d">{fmtShort(v.date)}</span>
+    <header class="head">
+      <p class="who"><span class="who__name">{data.name}</span> <span class="who__v">v. <span class="who__num">{top.version}</span></span></p>
+      <nav class="scrub" aria-label="Versions">
+        <div class="scrub__rail" aria-hidden="true"><span class="scrub__fill"></span></div>
+        <button class="scrub__knob" type="button" role="slider" aria-label="Show the notes as they were at version"
+          aria-valuemin="0" aria-valuemax={last} aria-valuenow={last} aria-valuetext={top.version} hidden></button>
+        <ol class="scrub__stops">
+          {entries.map((e, i) => (
+            <li style={`--p:${last ? i / last : 1}`}>
+              <a href={`#v${e.version}`} data-i={i} aria-current={i === last ? "true" : undefined}>
+                <span class="stop__v">{e.version}</span><span class="stop__d">{shortDate(e.date)}</span>
               </a>
             </li>
           ))}
         </ol>
-      </div>
-    </nav>
+      </nav>
+    </header>
 
-    <main id="main">
-      <div class="layout">
-        <aside class="ver" aria-live="polite" aria-atomic="true">
-          <p class="ver__ch"><span class="ver__chan">{latest.channel}</span> · build #<span class="ver__b">{latest.build}</span></p>
-          <p class="ver__num">v<span class="ver__v">{latest.version}</span></p>
-          <p class="ver__msg">{latest.subject}</p>
-          <p class="ver__meta"><span class="ver__h">{latest.short}</span> · <time class="ver__d" datetime={latest.date}>{fmtDate(latest.date)}</time></p>
-          <p class="ver__stats"><span class="add">+<span class="ver__a">{latest.changes.stats.add}</span></span> <span class="del">−<span class="ver__r">{latest.changes.stats.del}</span></span> <span class="ver__vs">lines vs. previous</span></p>
-          <p class="ver__note">{latest.note}</p>
-          <p class="ver__latest"><a href="#" data-latest hidden>Back to latest (v{latest.version})</a></p>
-        </aside>
+    <main id="notes" tabindex="-1">
+      <h1 class="sr-only">Release notes for {data.name}</h1>
+      <ol class="log" reversed>
+        {[...entries].reverse().map((e, r) => {
+          const i = last - r;
+          const isTop = i === last;
+          return (
+            <li class={`entry${isTop ? " entry--top" : ""}`} id={`v${e.version}`} data-i={i}>
+              <h2 class="entry__h"><span class="entry__v">{e.version}</span> <time class="entry__d" datetime={e.date}>{longDate(e.date)}</time></h2>
 
-        <article class="doc" id="doc" tabindex="-1" aria-label={`${data.name}, portfolio`}>
-          {sections.map((s) => (
-            <section class={`sec sec--${s.id}`} id={s.id} aria-labelledby={s.id === "intro" ? "name" : `${s.id}-h`}>
-              {s.id !== "intro" && <h2 class="sec__h" id={`${s.id}-h`}><span class="sec__hash" aria-hidden="true">##</span> {s.label}</h2>}
-              <div class="rows" data-sec={s.id} set:html={s.rows} />
-            </section>
-          ))}
-        </article>
-      </div>
+              {isTop && (
+                <div class="note">
+                  <p><span class="tag tag--add">Added:</span> a sales job at {data.experience[0].place} (December 2026). I help server owners choose the Minecraft or VPS plan that fits what they're running. Most of what I bring to those conversations comes from running UnstableMC.</p>
 
-      <section class="log" id="changelog" aria-labelledby="changelog-h">
-        <h2 id="changelog-h" class="log__h">Changelog</h2>
-        <p class="log__intro">Built from the real <code>git log</code> of this site's <code>data.js</code>. Every entry is a commit; the lines are what it changed on the page.</p>
-        <ol class="log__list" reversed>
-          {[...versions].reverse().map((v) => {
-            const items = [
-              ...v.changes.added.map((l: any) => ({ op: "+", l })),
-              ...v.changes.removed.map((l: any) => ({ op: "−", l })),
-            ];
-            const long = items.length > 8;
-            const list = (
-              <ul class="chg">
-                {items.map(({ op, l }) => (
-                  <li class={op === "+" ? "chg--add" : "chg--del"}>
-                    <span class="chg__op" aria-label={op === "+" ? "added" : "removed"}>{op}</span>
-                    <span class="chg__s">{secLabel[l.s]}</span>
-                    <span class="chg__t">{plain(arr(l))}</span>
-                  </li>
-                ))}
-              </ul>
-            );
-            return (
-              <li class="rel" id={`v${v.version}`}>
-                <div class="rel__head">
-                  <h3 class="rel__v">v{v.version}</h3>
-                  <p class="rel__meta">{v.channel} · build #{v.build} · <time datetime={v.date}>{fmtDate(v.date)}</time> · <code>{v.short}</code></p>
+                  <p><span class="tag">Still running:</span> {unstable.name}, since September 2026. I'm co-owner and lead developer. It's a survival network for Java, Bedrock and console players, and every game server lives in its own Docker container on hardware we host ourselves. I write the custom plugins and keep the machines up. In November we moved it to a new host.</p>
+
+                  <figure class="shot shot--wide">
+                    <img src={`${base}web-unstablemc-site-fold.webp`} width="1440" height="900" loading="lazy" decoding="async"
+                      alt="The UnstableMC home page: the pink UNSTABLE MC logo, 'Survival SMP for Java and Bedrock', a Copy the IP button, and a screenshot of the spawn towers behind it." />
+                    <figcaption>The UnstableMC website, which I built. Captured before launch, while it was still counting down.</figcaption>
+                  </figure>
+
+                  <figure class="shot">
+                    <img src={`${base}stats-discord-members-1065-2026-11-09.webp`} width="958" height="450" loading="lazy" decoding="async"
+                      alt="A Discord member graph rising from near zero in late October to 1,065 members in early November." />
+                    <figcaption>Discord members, screenshot from 9 November 2026.</figcaption>
+                  </figure>
+
+                  <p><span class="tag tag--add">Shipped in October:</span> <a href="https://github.com/Brick-Bread/lively-npcs">lively-npcs</a>, Paper NPCs that look at you, wave, beckon and talk, with a web editor for their animations. And <a href="https://github.com/Brick-Bread/unstableenvoys">unstableenvoys</a>, a supply-drop plugin.</p>
+
+                  <p><span class="tag tag--del">Removed:</span> {data.projects.find((p) => p.name === "brickSMP")?.name ?? "brickSMP"} (2024 to 2026). It was my first server. I started it because a server I played on shut down, and it's how I got into Minecraft development.</p>
+
+                  <p class="join"><span class="tag">To play:</span> <strong>{unstable.address}</strong> on Java. On console, add PlayUnstableMC as a friend.{discord && <> The Discord is <a href={discord}>{discord.replace(/^https?:\/\//, "")}</a>.</>}</p>
+
+                  <p class="contact"><span class="tag">Contact:</span> email me at {email && <a href={email[2]}>{email[1]}</a>}{discordName && <>, or I'm {discordName} on Discord</>}. Skills, hardware and the rest of it are on <a href="https://brick-bread.me/">brick-bread.me</a>.</p>
                 </div>
-                <div class="rel__body">
-                  <p class="rel__msg">{v.subject}</p>
-                  {v.note && <p class="rel__note">{v.note}</p>}
-                  {long ? (
-                    <details>
-                      <summary>{v.changes.stats.add} lines added, {v.changes.stats.del} removed</summary>
-                      {list}
-                    </details>
-                  ) : list}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+              )}
+
+              <details class="commit">
+                <summary>
+                  <span class="commit__msg">{e.subject}</span>
+                  <span class="commit__meta"><code class="commit__hash">{e.short}</code> <span class="n n--add">+{e.add}</span> <span class="n n--del">−{e.del}</span></span>
+                </summary>
+                <pre class="diff" aria-label={`Changes to data.js in ${e.version}`}>{e.diff.map((l) => (
+                  <span class={`dl dl--${l.k}`}><span class="dl__m" aria-hidden="true">{l.k === "add" ? "+" : l.k === "del" ? "−" : l.k === "hunk" ? "@@" : " "}</span>{l.t}{"\n"}</span>
+                ))}</pre>
+              </details>
+            </li>
+          );
+        })}
+      </ol>
+
+      <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
     </main>
 
-    <footer class="foot">
-      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    </footer>
-
-    <div class="toast" role="status" aria-live="polite"></div>
-    <script type="application/json" id="history" set:html={clientJSON}></script>
+    <script type="application/json" id="versions" set:html={clientJSON}></script>
     <script>
-      import "../scripts/notes.ts";
+      import "../scripts/scrub.ts";
     </script>
   </body>
 </html>

@@ -7,9 +7,8 @@
     "build": "node ../shared/gen-data.mjs && astro build"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
-    "@fontsource-variable/big-shoulders": "^5.3.1",
-    "astro": "^7.4.14",
-    "gsap": "^3.15.1"
+    "astro": "^7.4.14"
   }
 }
