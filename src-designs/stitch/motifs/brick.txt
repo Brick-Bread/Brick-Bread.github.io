@@ -1,17 +1,17 @@
-# A short run of wall in running bond. B = brick red, . = undyed wool (mortar)
+# A short run of wall in running bond. R = brick red, . = slate (mortar)
 ................
 ................
-.BBBBBB.BBBBBBB.
-.BBBBBB.BBBBBBB.
-.BBBBBB.BBBBBBB.
+.RRRRRR.RRRRRRR.
+.RRRRRR.RRRRRRR.
+.RRRRRR.RRRRRRR.
 ................
-.BBB.BBBBBB.BBB.
-.BBB.BBBBBB.BBB.
-.BBB.BBBBBB.BBB.
+.RRR.RRRRRR.RRR.
+.RRR.RRRRRR.RRR.
+.RRR.RRRRRR.RRR.
 ................
-.BBBBBB.BBBBBBB.
-.BBBBBB.BBBBBBB.
-.BBBBBB.BBBBBBB.
+.RRRRRR.RRRRRRR.
+.RRRRRR.RRRRRRR.
+.RRRRRR.RRRRRRR.
 ................
 ................
 ................

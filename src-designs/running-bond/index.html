@@ -4,45 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content="brick_bread builds and runs Minecraft servers: plugins, infrastructure, hosting." />
-    <meta name="theme-color" content="#cdc5b6" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='9' width='28' height='14' rx='2' fill='%23963f27'/%3E%3C/svg%3E" />
+    <meta name="description" content="What brick_bread has built since 2024, drawn as a wall: the old server, brickSMP, UnstableMC, Sylant." />
+    <meta name="theme-color" content="#BDB8AD" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='10' width='28' height='12' fill='%23C9A24D' stroke='%2326292E' stroke-width='2'/%3E%3C/svg%3E" />
     <title>brick_bread — Running Bond</title>
     <script>
-      // Decide motion before first paint, so unlaid bricks never flash.
-      (function () {
-        var d = document.documentElement, pref = "system";
-        try { pref = localStorage.getItem("rb-motion") || "system"; } catch (e) {}
-        var q = new URLSearchParams(location.search).get("motion");
-        if (q === "off" || q === "on") pref = q;
-        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        d.dataset.pref = pref;
-        d.dataset.motion = pref === "off" || (pref === "system" && reduce) ? "off" : "on";
-        d.classList.add("js");
-        // If the script never arrives, show the finished wall.
-        setTimeout(function () { if (!window.__rbReady) d.dataset.motion = "off"; }, 3500);
-      })();
+      document.documentElement.classList.add("js");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     </script>
   </head>
   <body>
-    <a class="skip" href="#about">Skip to content</a>
-    <header class="top">
-      <p class="label"><span class="label-strong">Elevation A</span> <span>running bond, 10&nbsp;mm joints</span> <span class="hint">· a few bricks are loose, pull one</span></p>
-      <nav aria-label="Sections">
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="motion" role="group" aria-label="Motion">
-        <span class="motion-k" aria-hidden="true">Motion</span>
-        <button type="button" data-set="system" aria-pressed="false">System</button><button type="button" data-set="on" aria-pressed="false">On</button><button type="button" data-set="off" aria-pressed="false">Off</button>
-      </div>
-    </header>
-    <main class="wall" id="wall">
 <!--WALL-->
-    </main>
-    <footer class="ground">
-      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    </footer>
-    <div class="toast" role="status" aria-live="polite"></div>
+    <script>
+      // The wall is read from the footing up, so start at the bottom.
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    </script>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

@@ -5,111 +5,184 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>brick_bread — Flame Graph</title>
-    <meta name="description" content="brick_bread builds and runs Minecraft servers: a career profiled like a lagging server." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eee6'/%3E%3Crect x='2' y='24' width='28' height='6' fill='%238f3b2a'/%3E%3Crect x='2' y='17' width='18' height='6' fill='%23b45d36'/%3E%3Crect x='21' y='17' width='9' height='6' fill='%23c88b4a'/%3E%3Crect x='2' y='10' width='11' height='6' fill='%23e4572e'/%3E%3C/svg%3E" />
-    <script>
-      (function () {
-        var m = "system";
-        try { m = localStorage.getItem("flame-motion") || "system"; } catch (e) {}
-        document.documentElement.dataset.motion = m;
-        document.documentElement.classList.add("js");
-      })();
-    </script>
-    <script type="module" crossorigin src="./assets/index-CBadiO0-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-8RHUeQEW.css">
+    <meta name="description" content="brick_bread co-owns UnstableMC, writes its plugins, and works in sales at Sylant." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='1' y='24' width='30' height='7' fill='%23F0AE62'/%3E%3Crect x='1' y='16' width='9' height='7' fill='%23F7CB7E'/%3E%3Crect x='11' y='16' width='20' height='7' fill='%23B3401A'/%3E%3Crect x='11' y='8' width='12' height='7' fill='%23D2703D'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-Rx_TSU0x.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D_Z_3T_O.css">
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="bar">
-      <a class="mark mono" href="#main">brick_bread<span class="mark-ext">.jfr</span></a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#profile">Profile</a><a href="#experience">Call tree</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="toggles js-only">
-        <div class="seg" role="group" aria-label="Time unit">
-          <button type="button" data-unit="months" aria-pressed="true">months</button>
-          <button type="button" data-unit="ticks" aria-pressed="false">ticks</button>
-        </div>
-        <div class="seg" role="group" aria-label="Motion">
-          <span class="seg-k" aria-hidden="true">motion</span>
-          <button type="button" data-motion-set="system" aria-pressed="true">system</button>
-          <button type="button" data-motion-set="on" aria-pressed="false">on</button>
-          <button type="button" data-motion-set="off" aria-pressed="false">off</button>
-        </div>
-      </div>
-    </header>
-    <main id="main">
+    <main>
 
-  <section class="hero" aria-labelledby="name">
-    <p class="hero-meta mono"><span>profile</span><span>2024 – present</span><span>sampled at 20 tps</span></p>
-    <h1 id="name" class="name">brick_bread</h1>
-    <p class="lede">Hi, I'm brick_bread. I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
-  </section>
-  <section class="profile" id="profile" aria-labelledby="profile-h">
-    <div class="profile-head">
-      <h2 id="profile-h" class="sec-h">Profile</h2>
-      <p class="hint js-only">Click a frame to zoom into it, like a profiler. <kbd>Esc</kbd> zooms back out.</p>
+  <h1 class="lead">I'm brick_bread. These days that means UnstableMC, which I co-own and write plugins for, and a sales job at Sylant.</h1>
+  <nav class="graph" style="--rows:5" aria-label="What I've spent my time on" data-graph>
+    <ul><li><a class="f" id="f-root" href="#root" data-id="root" style="--x0:0.00000;--x1:1.00000;--d:0;--heat:#F0AE62;--on:#222222"><span>brick_bread</span></a><ul><li><a class="f" id="f-bricksmp" href="#bricksmp" data-id="bricksmp" style="--x0:0.00000;--x1:0.17442;--d:1;--heat:#F7CB7E;--on:#222222"><span>brickSMP</span></a><ul><li><a class="f" id="f-bricksmp-start" href="#bricksmp-start" data-id="bricksmp-start" style="--x0:0.00000;--x1:0.09302;--d:2;--heat:#FBE3A1;--on:#222222"><span>where it started</span></a></li><li><a class="f" id="f-bricksmp-site" href="#bricksmp-site" data-id="bricksmp-site" style="--x0:0.09302;--x1:0.17442;--d:2;--heat:#FBE3A1;--on:#222222"><span>BrickWorks site</span></a></li></ul></li><li><a class="f" id="f-now" href="#now" data-id="now" style="--x0:0.17442;--x1:1.00000;--d:1;--heat:#B3401A;--on:#FFFFFF"><span>now</span></a><ul><li><a class="f" id="f-unstablemc" href="#unstablemc" data-id="unstablemc" style="--x0:0.17442;--x1:0.55233;--d:2;--heat:#D2703D;--on:#222222"><span>UnstableMC</span></a><ul><li><a class="f" id="f-plugins" href="#plugins" data-id="plugins" style="--x0:0.17442;--x1:0.23837;--d:3;--heat:#E59152;--on:#222222"><span>plugins</span></a><ul><li><a class="f" id="f-unstableenvoys" href="#unstableenvoys" data-id="unstableenvoys" style="--x0:0.17442;--x1:0.23837;--d:4;--heat:#F0AE62;--on:#222222"><span>unstableenvoys</span></a></li></ul></li><li><a class="f" id="f-infra" href="#infra" data-id="infra" style="--x0:0.23837;--x1:0.41279;--d:3;--heat:#E59152;--on:#222222"><span>infrastructure</span></a><ul><li><a class="f" id="f-game" href="#game" data-id="game" style="--x0:0.23837;--x1:0.30814;--d:4;--heat:#F0AE62;--on:#222222"><span>game server</span></a></li><li><a class="f" id="f-build" href="#build" data-id="build" style="--x0:0.30814;--x1:0.36047;--d:4;--heat:#F0AE62;--on:#222222"><span>build box</span></a></li><li><a class="f" id="f-storage" href="#storage" data-id="storage" style="--x0:0.36047;--x1:0.41279;--d:4;--heat:#F0AE62;--on:#222222"><span>storage</span></a></li></ul></li><li><a class="f" id="f-website" href="#website" data-id="website" style="--x0:0.41279;--x1:0.48837;--d:3;--heat:#E59152;--on:#222222"><span>website</span></a></li><li><a class="f" id="f-community" href="#community" data-id="community" style="--x0:0.48837;--x1:0.55233;--d:3;--heat:#E59152;--on:#222222"><span>Discord</span></a></li></ul></li><li><a class="f" id="f-published" href="#published" data-id="published" style="--x0:0.55233;--x1:0.73837;--d:2;--heat:#D2703D;--on:#222222"><span>published plugins</span></a><ul><li><a class="f" id="f-lively-npcs" href="#lively-npcs" data-id="lively-npcs" style="--x0:0.55233;--x1:0.62209;--d:3;--heat:#E59152;--on:#222222"><span>lively-npcs</span></a></li><li><a class="f" id="f-mapprotect" href="#mapprotect" data-id="mapprotect" style="--x0:0.62209;--x1:0.68605;--d:3;--heat:#E59152;--on:#222222"><span>Brick-MapProtect</span></a></li><li><a class="f" id="f-plan" href="#plan" data-id="plan" style="--x0:0.68605;--x1:0.73837;--d:3;--heat:#E59152;--on:#222222"><span>Plan fork</span></a></li></ul></li><li><a class="f" id="f-sylant" href="#sylant" data-id="sylant" style="--x0:0.73837;--x1:0.83721;--d:2;--heat:#D2703D;--on:#222222"><span>Sylant</span></a></li><li><a class="f" id="f-contact" href="#contact" data-id="contact" style="--x0:0.83721;--x1:1.00000;--d:2;--heat:#D2703D;--on:#222222"><span>contact</span></a><ul><li><a class="f" id="f-email" href="#email" data-id="email" style="--x0:0.83721;--x1:0.89535;--d:3;--heat:#E59152;--on:#222222"><span>email</span></a></li><li><a class="f" id="f-discord" href="#discord" data-id="discord" style="--x0:0.89535;--x1:0.94767;--d:3;--heat:#E59152;--on:#222222"><span>Discord</span></a></li><li><a class="f" id="f-github" href="#github" data-id="github" style="--x0:0.94767;--x1:1.00000;--d:3;--heat:#E59152;--on:#222222"><span>GitHub</span></a></li></ul></li></ul></li></ul></li></ul>
+  </nav>
+  <div class="fine">
+    <p>The plain version is at <a href="https://brick-bread.me/">brick-bread.me</a>.</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+  <div class="panes" data-panes><article class="pane" id="root" aria-labelledby="t-root" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread</p>
+      <h2 id="t-root">brick_bread</h2>
+      <p class="when">2024 – now</p>
     </div>
-    <nav class="crumbs mono js-only" aria-label="Zoom path" data-crumbs></nav>
-    <div class="graph js-only" data-graph aria-hidden="true">
-      <canvas data-canvas></canvas>
-      <div class="tip mono" data-tip hidden></div>
+    <div class="pane-body"><p>I build and run Minecraft servers. I started in 2024 with brickSMP. These days it's UnstableMC, plus a sales job at Sylant.</p></div>
+  </article><article class="pane" id="bricksmp" aria-labelledby="t-bricksmp" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / brickSMP</p>
+      <h2 id="t-bricksmp">brickSMP</h2>
+      <p class="when">2024 – 2026</p>
     </div>
-    <div class="axis mono js-only" aria-hidden="true"><span>width = samples</span><span data-axis-right>2024 – present</span></div>
-    <article class="panel" data-panel aria-live="polite">
-      <p class="panel-path mono" data-panel-path>brick_bread</p>
-      <div class="panel-main">
-        <h3 class="panel-title" data-panel-title>About</h3>
-        <p class="panel-when mono" data-panel-when>2024 – present</p>
-      </div>
-      <div class="panel-copy" data-panel-copy><p>I'm co-owner and lead developer of UnstableMC, a network open to Java, Bedrock and console players. I write its custom plugins and look after the server it runs on.</p><p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that's what pulled me into Minecraft development.</p><p>Since December 2026 I've also worked in sales at Sylant, a Minecraft and VPS hosting company, helping server owners find hosting that fits what they're building.</p></div>
-      <p class="panel-ticks mono" data-panel-ticks hidden></p>
-    </article>
-  </section>
-  <section class="calltree" id="experience" aria-labelledby="ct-h">
-    <div class="sec-row">
-      <h2 id="ct-h" class="sec-h">Call tree</h2>
-      <p class="sec-note">Experience and skills, the same frames as the graph, as a list.</p>
+    <div class="pane-body"><p>brickSMP was my first server, and where I learned Minecraft development.</p></div>
+  </article><article class="pane" id="bricksmp-start" aria-labelledby="t-bricksmp-start" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / brickSMP / where it started</p>
+      <h2 id="t-bricksmp-start">Where it started</h2>
+      <p class="when">2024</p>
     </div>
-    <ol class="ct" data-tree><li id="f-bricksmp-role" class="ct-role" data-depth="1"><div class="ct-row"><a class="ct-name" href="#f-bricksmp-role" data-frame="bricksmp-role"><span class="ct-call">Owner</span> <span class="ct-title">Owner, brickSMP</span></a><span class="ct-when">2024 – 2026</span></div><ol><li id="f-bricksmp" class="ct-place" data-depth="2"><div class="ct-row"><a class="ct-name" href="#f-bricksmp" data-frame="bricksmp"><span class="ct-call">brickSMP</span></a><span class="ct-when">2024 – 2026</span></div><p class="ct-copy">My first server, started after a server I used to play on shut down. It's what got me into Minecraft development.</p><ol><li id="f-bricksmp-firstserver" class="ct-point" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-bricksmp-firstserver" data-frame="bricksmp-firstserver"><span class="ct-call">firstServer()</span></a></div><p class="ct-copy">Built and ran my first server; where I learned Minecraft development.</p></li></ol></li></ol></li><li id="f-unstablemc-role" class="ct-role" data-depth="1"><div class="ct-row"><a class="ct-name" href="#f-unstablemc-role" data-frame="unstablemc-role"><span class="ct-call">Co-owner &amp; Lead Developer</span> <span class="ct-title">Co-owner &amp; Lead Developer, UnstableMC</span></a><span class="ct-when">Sep 2026 – present</span></div><ol><li id="f-unstablemc" class="ct-place" data-depth="2"><div class="ct-row"><a class="ct-name" href="#f-unstablemc" data-frame="unstablemc"><span class="ct-call">UnstableMC</span></a><span class="ct-when">2026 – present</span></div><p class="ct-copy">A Minecraft network for Java, Bedrock and console players. I'm co-owner and lead developer: I write its custom plugins and run the infrastructure. It's self-hosted, with every game server in its own Docker container, managed through a panel.</p><ol><li id="f-unstablemc-plugins-custom" class="ct-point" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-unstablemc-plugins-custom" data-frame="unstablemc-plugins-custom"><span class="ct-call">plugins.custom()</span></a></div><p class="ct-copy">Write the network's custom plugins.</p><ol><li id="f-unstablemc-java" class="ct-tag" data-depth="4"><div class="ct-row"><a class="ct-name" href="#f-unstablemc-java" data-frame="unstablemc-java"><span class="ct-call">Java</span></a></div></li><li id="f-unstablemc-skript" class="ct-tag" data-depth="4"><div class="ct-row"><a class="ct-name" href="#f-unstablemc-skript" data-frame="unstablemc-skript"><span class="ct-call">Skript</span></a></div></li></ol></li><li id="f-unstablemc-infra-run" class="ct-point" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-unstablemc-infra-run" data-frame="unstablemc-infra-run"><span class="ct-call">infra.run()</span></a></div><p class="ct-copy">Run the self-hosted infrastructure it lives on.</p><ol><li id="f-unstablemc-docker" class="ct-tag" data-depth="4"><div class="ct-row"><a class="ct-name" href="#f-unstablemc-docker" data-frame="unstablemc-docker"><span class="ct-call">Docker</span></a></div></li><li id="f-unstablemc-linux" class="ct-tag" data-depth="4"><div class="ct-row"><a class="ct-name" href="#f-unstablemc-linux" data-frame="unstablemc-linux"><span class="ct-call">Linux</span></a></div></li></ol></li></ol></li></ol></li><li id="f-sylant-role" class="ct-role" data-depth="1"><div class="ct-row"><a class="ct-name" href="#f-sylant-role" data-frame="sylant-role"><span class="ct-call">Sales Representative</span> <span class="ct-title">Sales Representative, Sylant</span></a><span class="ct-when">Dec 2026 – present</span><span class="ct-hot">present</span></div><ol><li id="f-sylant" class="ct-place" data-depth="2"><div class="ct-row"><a class="ct-name" href="#f-sylant" data-frame="sylant"><span class="ct-call">Sylant</span></a><span class="ct-when">Dec 2026 – present</span><span class="ct-hot">present</span></div><ol><li id="f-sylant-match-owner-plan" class="ct-point" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-sylant-match-owner-plan" data-frame="sylant-match-owner-plan"><span class="ct-call">match(owner, plan)</span></a></div><p class="ct-copy">Help server owners choose the right Minecraft or VPS plan for what they're running.</p></li><li id="f-sylant-advise-hardware-setup" class="ct-point" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-sylant-advise-hardware-setup" data-frame="sylant-advise-hardware-setup"><span class="ct-call">advise(hardware, setup)</span></a></div><p class="ct-copy">Bring hands-on experience from running UnstableMC to conversations about hardware, performance and setup.</p></li></ol></li></ol></li><li id="f-skills" class="ct-group" data-depth="1"><div class="ct-row"><a class="ct-name" href="#f-skills" data-frame="skills"><span class="ct-call">toolbox</span> <span class="ct-title">Skills</span></a></div><ol><li id="f-skills-languages" class="ct-group" data-depth="2"><div class="ct-row"><a class="ct-name" href="#f-skills-languages" data-frame="skills-languages"><span class="ct-call">languages</span></a></div><ol><li id="f-skill-java" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-java" data-frame="skill-java"><span class="ct-call">Java</span></a></div></li><li id="f-skill-python" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-python" data-frame="skill-python"><span class="ct-call">Python</span></a></div></li><li id="f-skill-skript" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-skript" data-frame="skill-skript"><span class="ct-call">Skript</span></a></div></li><li id="f-skill-javascript" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-javascript" data-frame="skill-javascript"><span class="ct-call">JavaScript</span></a></div></li><li id="f-skill-typescript" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-typescript" data-frame="skill-typescript"><span class="ct-call">TypeScript</span></a></div></li></ol></li><li id="f-skills-minecraft" class="ct-group" data-depth="2"><div class="ct-row"><a class="ct-name" href="#f-skills-minecraft" data-frame="skills-minecraft"><span class="ct-call">minecraft</span></a></div><ol><li id="f-skill-paper" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-paper" data-frame="skill-paper"><span class="ct-call">Paper</span></a></div></li><li id="f-skill-folia" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-folia" data-frame="skill-folia"><span class="ct-call">Folia</span></a></div></li><li id="f-skill-velocity" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-velocity" data-frame="skill-velocity"><span class="ct-call">Velocity</span></a></div></li><li id="f-skill-minestom" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-minestom" data-frame="skill-minestom"><span class="ct-call">Minestom</span></a></div></li><li id="f-skill-bedrock" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-bedrock" data-frame="skill-bedrock"><span class="ct-call">Bedrock</span></a></div></li></ol></li><li id="f-skills-infra" class="ct-group" data-depth="2"><div class="ct-row"><a class="ct-name" href="#f-skills-infra" data-frame="skills-infra"><span class="ct-call">infra</span></a></div><ol><li id="f-skill-linux" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-linux" data-frame="skill-linux"><span class="ct-call">Linux</span></a></div></li><li id="f-skill-docker" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-docker" data-frame="skill-docker"><span class="ct-call">Docker</span></a></div></li><li id="f-skill-nginx" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-nginx" data-frame="skill-nginx"><span class="ct-call">nginx</span></a></div></li><li id="f-skill-tailscale" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-tailscale" data-frame="skill-tailscale"><span class="ct-call">Tailscale</span></a></div></li><li id="f-skill-mariadb" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-mariadb" data-frame="skill-mariadb"><span class="ct-call">MariaDB</span></a></div></li></ol></li><li id="f-skills-web" class="ct-group" data-depth="2"><div class="ct-row"><a class="ct-name" href="#f-skills-web" data-frame="skills-web"><span class="ct-call">web</span></a></div><ol><li id="f-skill-html" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-html" data-frame="skill-html"><span class="ct-call">HTML</span></a></div></li><li id="f-skill-css" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-css" data-frame="skill-css"><span class="ct-call">CSS</span></a></div></li><li id="f-skill-astro" class="ct-skill" data-depth="3"><div class="ct-row"><a class="ct-name" href="#f-skill-astro" data-frame="skill-astro"><span class="ct-call">Astro</span></a></div></li></ol></li></ol></li></ol>
-  </section>
-  <section class="projects" id="projects" aria-labelledby="pr-h">
-    <div class="sec-row">
-      <h2 id="pr-h" class="sec-h">Projects</h2>
-      <p class="sec-note">The two servers the frames above run on.</p>
+    <div class="pane-body"><p>A server I used to play on shut down. I made brickSMP to replace it.</p></div>
+  </article><article class="pane" id="bricksmp-site" aria-labelledby="t-bricksmp-site" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / brickSMP / BrickWorks site</p>
+      <h2 id="t-bricksmp-site">The BrickWorks site</h2>
+      <p class="when">Aug 2026</p>
     </div>
-    <article class="project is-main">
-        <div class="project-bar mono" style="--i:0"><span>UnstableMC</span><span>2026 – present</span></div>
-        <div class="project-body">
-          <p class="project-desc">A Minecraft network for Java, Bedrock and console players. I'm co-owner and lead developer: I write its custom plugins and run the infrastructure. It's self-hosted, with every game server in its own Docker container, managed through a panel.</p>
-          <ul class="tags mono"><li>Java</li><li>Skript</li><li>Docker</li><li>Linux</li></ul>
-          <div class="join">
-            <button class="addr mono" type="button" data-copy="play.unstablemc.gg"><span class="addr-k">join</span><span class="addr-v">play.unstablemc.gg</span><span class="addr-act" data-copy-state>copy</span></button>
-            <a class="discord" href="https://discord.gg/joinunstable" rel="noopener">UnstableMC Discord <span aria-hidden="true">↗</span></a>
-            <p class="status mono" data-status hidden></p>
-          </div>
-        </div>
-      </article><article class="project">
-        <div class="project-bar mono" style="--i:1"><span>brickSMP</span><span>2024 – 2026</span></div>
-        <div class="project-body">
-          <p class="project-desc">My first server, started after a server I used to play on shut down. It's what got me into Minecraft development.</p>
-          <ul class="tags mono"><li>Minecraft</li><li>Server ops</li></ul>
-          
-        </div>
-      </article>
-  </section>
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h" class="sec-h">Contact</h2>
-    <a class="pitch" href="mailto:brick_bbread@proton.me"><span>Have a project? Hit me up!</span><span class="pitch-arrow" aria-hidden="true">→</span></a>
-    <dl class="contacts mono">
-      <div><dt>email</dt><dd><a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a></dd></div><div><dt>github</dt><dd><a href="https://github.com/Brick-Bread" rel="noopener">github.com/Brick-Bread</a></dd></div><div><dt>discord</dt><dd>brick_bread</dd></div>
-    </dl>
-  </section>
+    <div class="pane-body"><p>In August 2026 I made a website for the BrickWorks Network, which brickSMP was part of. The code is <a href="https://github.com/Brick-Bread/brickworks-site" rel="noopener">on GitHub</a>.</p></div>
+  </article><article class="pane" id="unstablemc" aria-labelledby="t-unstablemc" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC</p>
+      <h2 id="t-unstablemc">UnstableMC</h2>
+      <p class="when">Sep 2026 – now</p>
+    </div>
+    <div class="pane-body"><p>UnstableMC is a survival SMP for Java and Bedrock, with console players on the same map. The launch was set for Saturday 14 November 2026 at 17:30 UTC.</p><p>Java players join on <strong>play.unstablemc.gg</strong>. Bedrock uses bedrock.unstablemc.gg, port 19132. On console you add PlayUnstableMC as a friend. The Discord is <a href="https://discord.gg/joinunstable" rel="noopener">discord.gg/joinunstable</a>.</p><figure><video src="media/clip-serverlist.mp4" poster="media/clip-serverlist-poster.webp" muted playsinline loop preload="none" controls width="1280" height="720" data-autoplay></video><figcaption>30 October 2026: UnstableMC in the multiplayer server list, two weeks before launch.</figcaption></figure></div>
+  </article><article class="pane" id="published" aria-labelledby="t-published" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / published plugins</p>
+      <h2 id="t-published">Published plugins</h2>
+      
+    </div>
+    <div class="pane-body"><p>Plugins and forks I've put on GitHub this year, outside UnstableMC's own.</p></div>
+  </article><article class="pane" id="sylant" aria-labelledby="t-sylant" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / Sylant</p>
+      <h2 id="t-sylant">Sales at Sylant</h2>
+      <p class="when">Dec 2026 – now</p>
+    </div>
+    <div class="pane-body"><p>Sylant does Minecraft and VPS hosting. I work in sales: server owners tell me what they're running and I help them pick the plan that fits.</p><p>Having run UnstableMC myself helps when the conversation gets into hardware and setup.</p></div>
+  </article><article class="pane" id="contact" aria-labelledby="t-contact" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / contact</p>
+      <h2 id="t-contact">Contact</h2>
+      
+    </div>
+    <div class="pane-body"><p>My email is <a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a>. I'm brick_bread on Discord. My code is on <a href="https://github.com/Brick-Bread" rel="noopener">GitHub</a>.</p></div>
+  </article><article class="pane" id="plugins" aria-labelledby="t-plugins" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / plugins</p>
+      <h2 id="t-plugins">UnstableMC's plugins</h2>
+      
+    </div>
+    <div class="pane-body"><p>I write UnstableMC's custom plugins, in Java and some Skript.</p></div>
+  </article><article class="pane" id="infra" aria-labelledby="t-infra" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / infrastructure</p>
+      <h2 id="t-infra">Infrastructure</h2>
+      
+    </div>
+    <div class="pane-body"><p>UnstableMC is self-hosted. Every game server is its own Docker container, managed through a panel. The network moved hosts in November.</p><p>On 12 November, before launch, I stress-tested one Folia region with 100 bots. Median TPS was 19.75 and the worst tick took 14.87 ms.</p><figure><img src="media/stats-folia-bench-100p-history-2026-11-12.webp" width="1115" height="527" loading="lazy" alt="Benchmark dashboard: 100 players in 1 region, median TPS 19.75, worst MSPT 14.87, CPU 160.1%, memory 8.48 of 44 GB, and a history graph with player count stepping up to 400." /><figcaption>Folia stress test with bots, 12 November 2026.</figcaption></figure></div>
+  </article><article class="pane" id="website" aria-labelledby="t-website" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / website</p>
+      <h2 id="t-website">The website</h2>
+      
+    </div>
+    <div class="pane-body"><p>I built the UnstableMC website, including the status page, which checks every server once a minute.</p><figure><img src="media/web-unstablemc-site-fold.webp" width="1440" height="900" loading="lazy" alt="The UnstableMC home page: the logo, 'Survival SMP for Java and Bedrock', a Copy the IP button, and join details for Java, Bedrock and console over a screenshot of spawn." /><figcaption>The home page before launch.</figcaption></figure></div>
+  </article><article class="pane" id="community" aria-labelledby="t-community" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / Discord</p>
+      <h2 id="t-community">The UnstableMC Discord</h2>
+      
+    </div>
+    <div class="pane-body"><p>On 9 November 2026 the Discord had 1,065 members. 479 of them had joined in the previous seven days.</p><figure><img src="media/stats-discord-members-1065-2026-11-09.webp" width="958" height="450" loading="lazy" alt="Graph of Discord members from late October to 9 November 2026, rising to 1,065." /><figcaption>Member graph, 9 November 2026.</figcaption></figure></div>
+  </article><article class="pane" id="lively-npcs" aria-labelledby="t-lively-npcs" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / published plugins / lively-npcs</p>
+      <h2 id="t-lively-npcs">lively-npcs</h2>
+      <p class="when">Oct 2026</p>
+    </div>
+    <div class="pane-body"><p>NPCs for Paper 26.3 that look at you, wave, beckon and talk, with a web editor for their animations. GPL-3.0. <a href="https://github.com/Brick-Bread/lively-npcs" rel="noopener">Source on GitHub</a>.</p></div>
+  </article><article class="pane" id="mapprotect" aria-labelledby="t-mapprotect" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / published plugins / Brick-MapProtect</p>
+      <h2 id="t-mapprotect">Brick-MapProtect</h2>
+      <p class="when">Jul 2026</p>
+    </div>
+    <div class="pane-body"><p>A Paper/Spigot plugin that stops players who aren't opped from breaking a map's original blocks. Protection is set per world, block placing can be toggled, and it also stops water, lava and fire griefing. <a href="https://github.com/Brick-Bread/Brick-MapProtect" rel="noopener">Source on GitHub</a>.</p></div>
+  </article><article class="pane" id="plan" aria-labelledby="t-plan" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / published plugins / Plan fork</p>
+      <h2 id="t-plan">Plan, forked</h2>
+      <p class="when">Oct 2026</p>
+    </div>
+    <div class="pane-body"><p>A fork of the Plan player analytics plugin, on a branch for the RaiseAMob server. <a href="https://github.com/Brick-Bread/Plan" rel="noopener">On GitHub</a>.</p></div>
+  </article><article class="pane" id="email" aria-labelledby="t-email" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / contact / email</p>
+      <h2 id="t-email">Email</h2>
+      
+    </div>
+    <div class="pane-body"><p><a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a>.</p></div>
+  </article><article class="pane" id="discord" aria-labelledby="t-discord" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / contact / Discord</p>
+      <h2 id="t-discord">Discord</h2>
+      
+    </div>
+    <div class="pane-body"><p>I'm brick_bread on Discord.</p></div>
+  </article><article class="pane" id="github" aria-labelledby="t-github" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / contact / GitHub</p>
+      <h2 id="t-github">GitHub</h2>
+      
+    </div>
+    <div class="pane-body"><p><a href="https://github.com/Brick-Bread" rel="noopener">github.com/Brick-Bread</a>, with the plugins above and a few other things.</p></div>
+  </article><article class="pane" id="unstableenvoys" aria-labelledby="t-unstableenvoys" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / plugins / unstableenvoys</p>
+      <h2 id="t-unstableenvoys">unstableenvoys</h2>
+      
+    </div>
+    <div class="pane-body"><p>My fork of AxEnvoys, changed for UnstableMC's supply drops. <a href="https://github.com/Brick-Bread/unstableenvoys" rel="noopener">It's on GitHub</a>.</p></div>
+  </article><article class="pane" id="game" aria-labelledby="t-game" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / infrastructure / game server</p>
+      <h2 id="t-game">The game server</h2>
+      
+    </div>
+    <div class="pane-body"><p>AMD Ryzen 9 9950X, 16 cores, 62.8 GiB of memory, Debian 13. 197 of 393 GiB of disk used.</p></div>
+  </article><article class="pane" id="build" aria-labelledby="t-build" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / infrastructure / build box</p>
+      <h2 id="t-build">The build box</h2>
+      
+    </div>
+    <div class="pane-body"><p>An older Intel Xeon E5-1620 v2 with 8 threads and 31.3 GiB of memory. 54 of 109 GiB of disk used.</p></div>
+  </article><article class="pane" id="storage" aria-labelledby="t-storage" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now / UnstableMC / infrastructure / storage</p>
+      <h2 id="t-storage">Storage</h2>
+      
+    </div>
+    <div class="pane-body"><p>A separate machine with 16 TB, about 4 TB of it used.</p></div>
+  </article><article class="pane" id="now" aria-labelledby="t-now" tabindex="-1">
+    <div class="pane-head">
+      <p class="path">brick_bread / now</p>
+      <h2 id="t-now">Now</h2>
+      <p class="when">Sep 2026 – now</p>
+    </div>
+    <div class="pane-body"><p>Since September 2026 I've co-owned UnstableMC and written its plugins. Since December I've also worked in sales at Sylant.</p><p>If you want to talk about either, my email is <a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a>.</p></div>
+  </article></div>
     </main>
-    <footer class="foot mono">
-      <p>Frame widths are samples of the work, not dates.</p>
-      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    </footer>
-    <div class="toast mono" role="status" aria-live="polite" data-toast></div>
   </body>
 </html>

@@ -1,0 +1,17 @@
+# A shut door, for the server that closed. W = wool, R = brick red (the handle)
+................
+.....WWWWWW.....
+...WW......WW...
+..W..........W..
+..W..WW..WW..W..
+.W...WW..WW...W.
+.W...WW..WW...W.
+.W............W.
+.W...WW..WW...W.
+.W...WW..WW...W.
+.W..........R.W.
+.W...WW..WW...W.
+.W...WW..WW...W.
+.W............W.
+.W............W.
+WWWWWWWWWWWWWWWW

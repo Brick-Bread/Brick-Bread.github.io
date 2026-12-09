@@ -1,247 +1,106 @@
 ---
 import data from "../../../shared/portfolio.json";
-import paletteJs from "../palette.js?raw";
+import { at } from "../light.mjs";
+import "@fontsource/barlow-semi-condensed/400.css";
+import "@fontsource/barlow-semi-condensed/500.css";
+import "@fontsource/barlow-semi-condensed/600.css";
 import "../styles.css";
 
-const unstable = data.projects.find((p) => p.address) ?? data.projects[0];
-const others = data.projects.filter((p) => p !== unstable);
-const discord = unstable.links?.find(([k]) => k === "discord")?.[1];
-const mail = data.contact.find(([, , href]) => href?.startsWith("mailto:"));
-const [lede, ...aboutRest] = data.about;
-const fmtGiB = (g: number) => (g >= 1000 ? `${+(g / 1000).toFixed(1)} TB` : `${Math.round(g)} GB`);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const img = (f: string) => `${base}img/${f}`;
+const mail = data.contact.find(([, , h]) => h?.startsWith("mailto:"))!;
+const github = data.contact.find(([k]) => k === "github")!;
+const discordUser = data.contact.find(([k]) => k === "discord")!;
+const unstable = data.projects.find((p) => p.address)!;
+const discordInvite = unstable.links?.find(([k]) => k === "discord")?.[1] ?? "";
+const brickSmp = data.projects.find((p) => p.name === "brickSMP")!;
+const [game, build, storage] = data.servers;
+const gh = (repo: string) => `https://github.com/Brick-Bread/${repo}`;
+const tb = (g: number) => `${Math.round(g / 1000)} TB`;
 
-// The long shadow under the name: 28 translucent layers along a vector the
-// clock sets (--sh-x, --sh-y). Overlap makes it darkest at the letter.
-const layers = 40;
-const longShadow = Array.from({ length: layers }, (_, i) => {
-  const n = i + 1;
-  return `calc(var(--sh-x) * ${(n * 0.019).toFixed(3)}em) calc(var(--sh-y) * ${(n * 0.019).toFixed(3)}em) 0.02em var(--shadow-layer)`;
-}).join(", ");
+// What sits at each hour. Day hours are for players, night hours for the
+// machines. Only the maintenance has a real clock time; the script moves it to
+// the visitor's hour for 20:00 UK on 30 Oct 2026.
+type Block = { id?: string; html: string };
+const blocks: Record<number, Block[]> = {
+  7: [{ html: `<p>The address is <strong class="addr">${unstable.address}</strong>. On console, add <strong>PlayUnstableMC</strong> as a friend and join from your friends list. The Discord is at <a href="${discordInvite}" rel="noopener">${discordInvite.replace(/^https?:\/\//, "")}</a>.</p>` }],
+  8: [{ html: `<p>brickSMP was my first server (${brickSmp.when}). A server I used to play on shut down, so I made my own to replace it. That's how I got into Minecraft development.</p>` }],
+  9: [{ html: `<figure class="shot wide"><img src="${img("build-spawn-towers.webp")}" width="1800" height="946" loading="lazy" alt="Looking up at the UnstableMC spawn: a grey cathedral tower, a gold and white tower with a ring, trees, and a parade balloon of a player overhead." /><figcaption>Spawn on UnstableMC.</figcaption></figure>` }],
+  11: [{ html: `<p><a href="${gh("lively-npcs")}" rel="noopener">lively-npcs</a> is a Paper plugin I wrote in October. NPCs look at you, wave, beckon you over and talk, and there's a web editor for their animations.</p>` }],
+  13: [{ html: `<p>I built the UnstableMC website as well. The status page checks every server once a minute and keeps a day of history.</p><figure class="shot"><img src="${img("web-unstablemc-status-fold.webp")}" width="1440" height="900" loading="lazy" alt="The UnstableMC status page: all servers online, 3 playing now, and a row of green uptime bars for the network and the lobby." /><figcaption>The status page, as I made it.</figcaption></figure>` }],
+  15: [{ html: `<p>The Discord had 1,065 members on 9 November. 479 of them joined that week.</p><figure class="shot"><img src="${img("stats-discord-members-1065-2026-11-09.webp")}" width="958" height="450" loading="lazy" alt="Graph of Discord members rising from near zero before 26 October to 1,065 by 9 November, with steps up around 29 October and 6 November." /><figcaption>Member count, late October to 9 November 2026.</figcaption></figure>` }],
+  17: [{ html: `<p>Since December I've worked in sales at Sylant, which does Minecraft and VPS hosting. I help server owners pick the Minecraft or VPS plan that fits what they're running. Running UnstableMC myself helps once the questions get into hardware.</p>` }],
+  20: [{ id: "maintenance", html: `<p>On Friday 30 October we took the network down for scheduled maintenance at <span data-maint-time>20:00 UK time</span>.</p><figure class="shot small"><img src="${img("promo-maintenance-card.webp")}" width="1280" height="720" loading="lazy" alt="Announcement card: scheduled maintenance, Fri 30 Oct, 8pm UK, 4pm EDT, 1pm PDT, 9pm CET, play.unstablemc.gg." /><figcaption>The card we posted. Card by ezals / UnstableMC.</figcaption></figure>` }],
+  22: [{ html: `<p>The game server is an ${game.cpu} with ${game.cores} cores and ${game.memGiB} GiB of memory, running Debian 13. Every game server on it is its own Docker container, and I manage them through a panel.</p><p>Builds run on an older box, an ${build.cpu} with ${build.cores} threads. A separate storage machine has ${tb(storage.diskGiB)}, about ${tb(storage.diskUsedGiB)} of it used.</p>` }],
+  0: [{ html: `<p>28 October, on the main server: 20.00 TPS, 0.63 ms per tick, 1.3 of 13.6 GB of memory in use.</p><figure class="shot small"><img src="${img("stats-tps-bar-2026-10-28.webp")}" width="420" height="96" loading="lazy" alt="In-game status bar: RAM 1.30/13.60 (9%), TPS 20.00, MSPT 0.63, ping 30 ms." /><figcaption>Screenshot from 28 October 2026.</figcaption></figure>` }],
+  2: [{ html: `<p>On 11 November I ran a Folia stress test with 200 bots, one in each of 200 regions. Median TPS stayed at 20 and the worst tick took 0.97 ms. These were bots, so it's a test of the setup, not a player count.</p><figure class="shot"><img src="${img("stats-folia-bench-200p-tiles-2026-11-11.webp")}" width="1118" height="244" loading="lazy" alt="Benchmark tiles: 200 players online, 200 regions ticking, median TPS 20, lowest region TPS 20, worst MSPT 0.97, CPU 243.9%, memory 32.4 of 40 GB." /><figcaption>Folia stress test, 11 November 2026.</figcaption></figure>` }],
+  4: [{ html: `<p><a href="${gh("Brick-MapProtect")}" rel="noopener">Brick-MapProtect</a> is an older plugin of mine. It stops players who aren't opped from breaking a map's original blocks. I also keep forks: <a href="${gh("unstableenvoys")}" rel="noopener">unstableenvoys</a>, AxEnvoys changed for UnstableMC's supply drops, and <a href="${gh("Plan")}" rel="noopener">Plan</a> for the RaiseAMob server.</p>` }],
+  5: [{ html: `<p>Plugins are Java. <a href="${gh("RE-DITTY")}" rel="noopener">RE-DITTY</a>, a text-to-song web app, is Python. I've used Skript too.</p>` }],
+};
 
-// A fixed, seeded star field as one SVG tile (no regular rows).
-let seed = 20;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const stars = Array.from({ length: 140 }, () => {
-  const r = rnd() < 0.85 ? 0.6 + rnd() * 0.5 : 1.1 + rnd() * 0.6;
-  return `<circle cx='${(rnd() * 1600).toFixed(1)}' cy='${(rnd() * 620).toFixed(1)}' r='${r.toFixed(2)}' fill-opacity='${(0.45 + rnd() * 0.55).toFixed(2)}'/>`;
-}).join("");
-const starTile = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='620' fill='#fff6dc'>${stars}</svg>`)}")`;
-const favicon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='#14202a'/><circle cx='16' cy='17' r='8' fill='#ffa53a'/><rect x='0' y='20' width='32' height='12' fill='#14202a'/><rect x='4' y='20' width='24' height='1.5' fill='#f2e8cf'/></svg>`)}`;
-const hours = [0, 3, 6, 9, 12, 15, 18, 21, 24];
+const hours = Array.from({ length: 24 }, (_, h) => {
+  const top = at(h * 60), mid = at(h * 60 + 30), bot = at(h * 60 + 59);
+  return { h, top, mid, bot, label: `${String(h).padStart(2, "0")}:00`, blocks: blocks[h] ?? [] };
+});
+
+// First-paint table: the page ground for every 10 minutes of the day.
+const ground = Array.from({ length: 144 }, (_, i) => { const l = at(i * 10); return [l.bg, l.ink, l.soft, l.rule, l.mark]; });
+const headScript = `(function(){var T=${JSON.stringify(ground)};var q=new URLSearchParams(location.search).get("shift");var d=new Date();var m=q==="day"?780:q==="night"?60:d.getHours()*60+d.getMinutes();var c=T[Math.floor(m/10)%144],s=document.documentElement.style;s.setProperty("--bg",c[0]);s.setProperty("--ink",c[1]);s.setProperty("--soft",c[2]);s.setProperty("--rule",c[3]);s.setProperty("--mark",c[4]);document.documentElement.classList.add("js");})();`;
 ---
 <!doctype html>
-<html lang="en" data-shift="day">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>brick_bread — Shifts</title>
-    <meta name="description" content={lede} />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="preconnect" href="https://api.fontshare.com" />
-    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@400,500,700&display=swap" />
-    <script is:inline set:html={paletteJs} />
-    <link rel="icon" href={favicon} />
-    <style is:inline set:html={`.name-text{text-shadow:${longShadow}}.stars{background-image:${starTile}}`}></style>
+    <meta name="description" content="brick_bread writes the plugins for UnstableMC and looks after the machines it runs on." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 24'%3E%3Crect width='16' height='12' fill='%23CFE3F2'/%3E%3Crect y='12' width='16' height='12' fill='%2310213A'/%3E%3Crect y='15' width='16' height='1.5' fill='%23F6B04A'/%3E%3C/svg%3E" />
+    <script is:inline set:html={headScript} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="bar">
-      <a class="mark" href="#top">{data.name}</a>
-      <p class="clock" aria-label="Your local time and the shift it falls in">
-        <span class="clock-time" data-clock>--:--</span>
-        <span class="clock-shift" data-clock-shift>day shift</span>
-        <span class="clock-pin" data-clock-pin hidden>preview</span>
-      </p>
-      <div class="controls">
-        <button class="swap" type="button" data-swap aria-label="Switch to the night shift">
-          <span class="swap-icon" aria-hidden="true"><span class="swap-disc"></span></span>
-          <span class="swap-label" data-swap-label>Night shift</span>
-        </button>
-        <div class="motion" role="group" aria-label="Motion">
-          <span class="motion-label" aria-hidden="true">Motion</span>
-          <button type="button" data-motion-set="system" aria-pressed="true">System</button>
-          <button type="button" data-motion-set="on" aria-pressed="false">On</button>
-          <button type="button" data-motion-set="off" aria-pressed="false">Off</button>
-        </div>
-      </div>
+    <header class="top">
+      <p class="name">brick_bread</p>
     </header>
 
-    <main id="main">
-      <section class="hero" id="top" aria-labelledby="name">
-        <div class="sky" aria-hidden="true">
-          <div class="stars"></div>
-          <div class="disc-track"><div class="disc"></div></div>
-          <div class="haze"></div>
-        </div>
-        <h1 class="name" id="name"><span class="name-text" data-name>{data.name}</span></h1>
-        <div class="horizon" aria-hidden="true"></div>
-        <div class="ground">
-          <div class="ground-copy">
-            <p class="lede">{lede}</p>
-            <p class="shift-note">
-              <span class="only-day">On the day shift I'm out front, with the people who play.</span>
-              <span class="only-night">On the night shift I'm round the back, with the plugins and the machines.</span>
-            </p>
-          </div>
-          <dl class="info">
-            {data.info.map(([k, v]) => (
-              <div><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
+    <main>
+      <section class="intro" id="intro" aria-label="Introduction">
+        <h1>I write the plugins for UnstableMC and look after the machines it runs on.</h1>
+        <p>UnstableMC is a Minecraft network for Java, Bedrock and console players. I'm brick_bread, its co-owner and lead developer.</p>
+        <p>You can email me at <a href={mail[2]}>{mail[1]}</a>. On Discord I'm {discordUser[1]}, and my code is on <a href={github[2]} rel="noopener">GitHub</a>.</p>
+        <p class="live" data-live hidden></p>
+        <div class="clock" data-clock hidden>
+          <button type="button" class="clock-btn" data-stop>Stop the clock</button>
+          <label class="clock-pick" data-pick hidden>
+            <span>Show the day from</span>
+            <select data-hour>
+              {hours.map((r) => <option value={r.h}>{r.label}</option>)}
+            </select>
+          </label>
+          <button type="button" class="clock-btn" data-start hidden>Start it again</button>
         </div>
       </section>
 
-      <section class="rota" aria-labelledby="rota-h">
-        <div class="rota-head">
-          <h2 id="rota-h">The rota</h2>
-          <p class="rota-help">This page keeps server hours. It follows your clock: the day shift runs 07:00 to 19:00, and each changeover takes twenty minutes. <span class="js-only">Drag along the day to see any hour.</span></p>
-        </div>
-        <div class="dial js-only">
-          <div class="dial-shifts" aria-hidden="true">
-            <span class="dial-night a">Night</span><span class="dial-day">Day shift</span><span class="dial-night b">Night</span>
-          </div>
-          <div class="dial-track">
-            <canvas class="dial-strip" width="1440" height="1" aria-hidden="true"></canvas>
-            <input class="dial-input" type="range" min="0" max="1439" step="1" value="780" data-dial aria-label="Preview the page at an hour of the day" aria-valuetext="13:00" />
-            <div class="dial-now" aria-hidden="true" data-dial-now></div>
-            <div class="dial-tip" aria-hidden="true" data-dial-tip>13:00</div>
-          </div>
-          <ol class="dial-hours" aria-hidden="true">
-            {hours.map((h) => <li style={`--h:${h / 24}`}>{String(h).padStart(2, "0")}</li>)}
-          </ol>
-          <button type="button" class="dial-reset" data-dial-reset hidden>Back to my clock</button>
-        </div>
-      </section>
-
-      <section class="about" id="about" aria-labelledby="about-h">
-        <h2 id="about-h" class="label">About</h2>
-        <div class="about-body">
-          {aboutRest.map((p) => <p>{p}</p>)}
-        </div>
-      </section>
-
-      <div class="halves" data-halves>
-        <section class="half" id="day-shift" data-half="day" aria-labelledby="day-h">
-          <header class="half-head">
-            <p class="half-hours"><span>07:00</span><span class="half-rule" aria-hidden="true"></span><span>19:00</span></p>
-            <h2 id="day-h">Day shift</h2>
-            <p class="half-sub">Out front, with the players.</p>
-            <p class="half-state"><span class="on-now">On shift now</span><span class="off-now">Off shift · back at 07:00</span></p>
-          </header>
-
-          <div class="block" id="projects">
-            <h3 class="label">Projects</h3>
-            <article class="project lead-project">
-              <div class="project-top">
-                <h4>{unstable.name}</h4>
-                <p class="when">{unstable.when}</p>
-              </div>
-              <p class="project-desc">{unstable.description}</p>
-              <div class="join">
-                <p class="join-label">Join</p>
-                <button class="address" type="button" data-copy={unstable.address} aria-describedby="copy-hint">
-                  <span class="address-text">{unstable.address}</span>
-                  <span class="address-act" data-copy-state>Copy</span>
-                </button>
-                <span id="copy-hint" class="sr">Copies the server address</span>
-                {discord && <a class="discord" href={discord} rel="noopener">Discord<span class="sr"> for {unstable.name}</span> <span aria-hidden="true">→</span></a>}
-                <p class="live" data-live hidden><span class="live-dot" aria-hidden="true"></span><span data-live-text></span></p>
-              </div>
-              <ul class="tags">{unstable.tags.map((t) => <li>{t}</li>)}</ul>
-            </article>
-            {others.map((p) => (
-              <article class="project">
-                <div class="project-top">
-                  <h4>{p.name}</h4>
-                  <p class="when">{p.when}</p>
-                </div>
-                <p class="project-desc">{p.description}</p>
-                <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-              </article>
-            ))}
-          </div>
-
-          <div class="block" id="experience">
-            <h3 class="label">Experience</h3>
-            <ol class="jobs">
-              {data.experience.map((j) => (
-                <li class="job">
-                  <p class="when">{j.when}</p>
-                  <div>
-                    <h4>{j.title} <span class="at">· {j.place}</span></h4>
-                    <ul>{j.points.map((pt) => <li>{pt}</li>)}</ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section class="half" id="night-shift" data-half="night" aria-labelledby="night-h">
-          <header class="half-head">
-            <p class="half-hours"><span>19:00</span><span class="half-rule" aria-hidden="true"></span><span>07:00</span></p>
-            <h2 id="night-h">Night shift</h2>
-            <p class="half-sub">Round the back, with the machines.</p>
-            <p class="half-state"><span class="on-now">On shift now</span><span class="off-now">Off shift · back at 19:00</span></p>
-          </header>
-
-          <div class="block" id="skills">
-            <h3 class="label">Skills</h3>
-            <dl class="skills">
-              {data.skills.map(([group, items]) => (
-                <div><dt>{group}</dt><dd><ul>{(items as string[]).map((s) => <li>{s}</li>)}</ul></dd></div>
-              ))}
-            </dl>
-          </div>
-
-          <div class="block" id="machines">
-            <h3 class="label">Machines</h3>
-            <ul class="machines">
-              {data.servers.map((s) => (
-                <li class="machine">
-                  <p class="machine-name">{s.name}</p>
-                  <p class="machine-spec">
-                    {s.cpu && <span>{s.cpu}</span>}
-                    {s.cores && <span>{s.cores} cores</span>}
-                    {s.memGiB && <span>{s.memGiB} GiB memory</span>}
-                  </p>
-                  <div class="disk" role="img" aria-label={`Disk: ${fmtGiB(s.diskUsedGiB)} used of ${fmtGiB(s.diskGiB)}`}>
-                    <span class="disk-fill" style={`--used:${s.diskUsedGiB / s.diskGiB}`}></span>
-                  </div>
-                  <p class="disk-text" aria-hidden="true">{fmtGiB(s.diskUsedGiB)} of {fmtGiB(s.diskGiB)} disk</p>
-                </li>
-              ))}
-            </ul>
-            <p class="load" data-load hidden></p>
-          </div>
-        </section>
-      </div>
-
-      <section class="contact" id="contact" aria-labelledby="contact-h">
-        <h2 id="contact-h" class="label">Contact</h2>
-        {mail ? (
-          <a class="pitch" href={mail[2]}>{data.pitch}</a>
-        ) : (
-          <p class="pitch">{data.pitch}</p>
-        )}
-        <ul class="contacts">
-          {data.contact.map(([k, v, href]) => (
-            <li><span class="contact-k">{k}</span>{href ? <a href={href} rel={href.startsWith("http") ? "noopener" : undefined}>{v}</a> : <span>{v}</span>}</li>
-          ))}
-        </ul>
-      </section>
+      <ol class="table" data-table aria-label="The day, hour by hour">
+        {hours.map((r) => (
+          <li
+            class:list={["hour", { empty: !r.blocks.length, dark: r.mid.night, cross: r.top.bg !== r.mid.bg }]}
+            data-h={r.h}
+            style={`--row-top:${r.top.bg};--row-mid:${r.mid.bg};--row-bot:${r.bot.bg};--row-ink:${r.mid.ink};--row-soft:${r.mid.soft};--row-rule:${r.mid.rule};--row-mark:${r.mid.mark}`}
+          >
+            {r.blocks.length ? <h2 class="when"><time>{r.label}</time></h2> : <p class="when"><time>{r.label}</time></p>}
+            <div class="what" data-what>
+              {r.blocks.map((b) => <div class="block" id={b.id} set:html={b.html} />)}
+            </div>
+          </li>
+        ))}
+      </ol>
     </main>
 
-    <footer class="foot">
-      <p>The light on this page follows your local clock. Pin a shift with <a href="?shift=day">?shift=day</a> or <a href="?shift=night">?shift=night</a>.</p>
+    <footer class="end">
+      <p>The plain version, everything on one page: <a href="https://brick-bread.me/">brick-bread.me</a>.</p>
       <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
     </footer>
-
-    <div class="toast" role="status" aria-live="polite" data-toast></div>
 
     <script>
       import "../main.ts";

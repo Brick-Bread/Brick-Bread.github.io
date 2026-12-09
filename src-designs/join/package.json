@@ -11,8 +11,6 @@
     "vite": "^8.4.2"
   },
   "dependencies": {
-    "@fontsource-variable/big-shoulders": "^5.3.1",
-    "@fontsource/dm-mono": "^5.3.1",
-    "gsap": "^3.15.1"
+    "@fontsource-variable/familjen-grotesk": "^5.3.1"
   }
 }

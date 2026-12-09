@@ -4,111 +4,104 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content="brick_bread builds and runs Minecraft servers: plugins, infrastructure, hosting." />
-    <meta name="theme-color" content="#d7d5ce" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%232a2825'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23ffbe55'/%3E%3C/svg%3E" />
+    <meta name="description" content="brick_bread: playing on UnstableMC, working with me, and how I got here." />
+    <meta name="theme-color" content="#F1F1EE" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%239A5522' stroke='%231C1C1C' stroke-width='2'/%3E%3Cpath d='M9 9L23 23M23 9L9 23' stroke='%23F1F1EE' stroke-width='2'/%3E%3C/svg%3E" />
     <title>brick_bread — Live Wire</title>
-    <script>
-      (function () {
-        var d = document.documentElement, pref = "system";
-        try { pref = localStorage.getItem("lw-motion") || "system"; } catch (e) {}
-        var q = new URLSearchParams(location.search).get("motion");
-        if (q === "off" || q === "on") pref = q;
-        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-        d.dataset.pref = pref;
-        d.dataset.motion = pref === "off" || (pref === "system" && reduce) ? "off" : "on";
-        d.classList.add("js");
-        setTimeout(function () { if (!window.__lwReady) { d.dataset.motion = "off"; d.classList.remove("js"); } }, 3500);
-      })();
-    </script>
-    <script type="module" crossorigin src="./assets/index-Dob6TlBf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-PhTqVx7p.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script type="module" crossorigin src="./assets/index-CqmJSCgE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BJvSJ3Jt.css">
   </head>
   <body>
-    <a class="skip" href="#about">Skip to content</a>
-    <header class="top">
-      <p class="label"><span class="label-strong">Schematic LW-01</span> <span class="label-rest">one signal, strength 15, repeaters at every section</span></p>
-      <nav aria-label="Sections">
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="motion" role="group" aria-label="Motion">
-        <span class="motion-k" aria-hidden="true">Motion</span>
-        <button type="button" data-set="system" aria-pressed="false">System</button><button type="button" data-set="on" aria-pressed="false">On</button><button type="button" data-set="off" aria-pressed="false">Off</button>
-      </div>
-    </header>
-    <main id="main" class="board">
-<section class="sec hero" id="top" aria-labelledby="h-name" data-delay="1">
-  <div class="lamp lamp-xl" data-lamp><h1 id="h-name" class="lamp-text">brick_<wbr>bread</h1></div>
-  <div class="hero-body">
-    <p class="lede">Hi, I'm brick_bread. I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
-    <dl class="info"><div><dt>Role</dt><dd>Co-owner &amp; Lead Developer, UnstableMC</dd></div><div><dt>Work</dt><dd>Sales Representative, Sylant</dd></div><div><dt>Stack</dt><dd>Java, Python, Skript</dd></div><div><dt>Host</dt><dd>Debian 13 · 16 cores · 62 GB RAM · Docker</dd></div><div><dt>Status</dt><dd>Building UnstableMC, selling Sylant hosting</dd></div></dl>
+
+<main class="sheet">
+  <header class="head">
+    <h1>brick_bread</h1>
+  </header>
+  <div class="board">
+    <svg class="drawing wide" viewBox="0 0 1200 270" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="decay-wide" gradientUnits="userSpaceOnUse" x1="16" y1="26" x2="1200" y2="246">
+      <stop offset="0" stop-color="#9A5522" stop-opacity="1"/><stop offset="1" stop-color="#9A5522" stop-opacity="0.68"/></linearGradient></defs>
+    <circle class="term" cx="16" cy="26" r="9"/>
+    <path class="wire" d="M16 35 V232"/><path class="wire" d="M16 92 H784"/><path class="wire" d="M388 92 V232"/><path class="wire" d="M784 92 V232"/>
+    <rect x="11" y="152" width="10" height="26" class="cut"/><rect x="383" y="152" width="10" height="26" class="cut"/><rect x="779" y="152" width="10" height="26" class="cut"/>
+    <g class="sigs" style="stroke:url(#decay-wide)"><path class="sig" data-i="0" d="M16 35 V232" pathLength="1"/><path class="sig" data-i="1" d="M16 35 V92 H388 V232" pathLength="1"/><path class="sig" data-i="2" d="M16 35 V92 H784 V232" pathLength="1"/></g>
+    <rect class="part" x="150" y="79" width="96" height="26"/><rect class="part" x="560" y="79" width="64" height="26"/>
+    <circle class="node" cx="16" cy="92" r="3.4"/><circle class="node" cx="388" cy="92" r="3.4"/><g class="sw" data-i="0">
+        <circle cx="16" cy="150" r="2.6" class="contact"/>
+        <circle cx="16" cy="180" r="2.6" class="contact"/>
+        <line class="lever" x1="16" y1="180" x2="16" y2="150" style="transform-origin:16px 180px"/>
+      </g><g class="sw" data-i="1">
+        <circle cx="388" cy="150" r="2.6" class="contact"/>
+        <circle cx="388" cy="180" r="2.6" class="contact"/>
+        <line class="lever" x1="388" y1="180" x2="388" y2="150" style="transform-origin:388px 180px"/>
+      </g><g class="sw" data-i="2">
+        <circle cx="784" cy="150" r="2.6" class="contact"/>
+        <circle cx="784" cy="180" r="2.6" class="contact"/>
+        <line class="lever" x1="784" y1="180" x2="784" y2="150" style="transform-origin:784px 180px"/>
+      </g><g class="lamp" data-i="0">
+        <circle class="halo" cx="16" cy="246" r="21"/>
+        <circle class="bulb" cx="16" cy="246" r="14"/>
+        <path class="x" d="M6.5 236.5 L25.5 255.5 M25.5 236.5 L6.5 255.5"/>
+      </g><g class="lamp" data-i="1">
+        <circle class="halo" cx="388" cy="246" r="21"/>
+        <circle class="bulb" cx="388" cy="246" r="14"/>
+        <path class="x" d="M378.5 236.5 L397.5 255.5 M397.5 236.5 L378.5 255.5"/>
+      </g><g class="lamp" data-i="2">
+        <circle class="halo" cx="784" cy="246" r="21"/>
+        <circle class="bulb" cx="784" cy="246" r="14"/>
+        <path class="x" d="M774.5 236.5 L793.5 255.5 M793.5 236.5 L774.5 255.5"/>
+      </g><text class="lbl" x="34" y="31"><tspan class="des">you</tspan></text><text class="lbl" x="150" y="124"><tspan class="des">U1</tspan><tspan x="150" dy="15">AMD Ryzen 9 9950X, 16 cores</tspan></text><text class="lbl" x="560" y="124"><tspan class="des">D1</tspan><tspan x="560" dy="15">16 TB storage</tspan></text><text class="lbl" x="30" y="210"><tspan class="des">J1</tspan><tspan x="30" dy="15">Java, Bedrock, console</tspan></text><text class="lbl" x="402" y="210"><tspan class="des">U2</tspan><tspan x="402" dy="15">Java, Python, Skript</tspan></text><text class="lbl" x="798" y="210"><tspan class="des">C1</tspan><tspan x="798" dy="15">since 2024</tspan></text><text class="swlabel" x="30" y="169">play</text><text class="swlabel" x="402" y="169">hire</text><text class="swlabel" x="798" y="169">read</text>
+  </svg><svg class="drawing narrow" viewBox="0 0 360 250" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="decay-narrow" gradientUnits="userSpaceOnUse" x1="20" y1="22" x2="360" y2="228">
+      <stop offset="0" stop-color="#9A5522" stop-opacity="1"/><stop offset="1" stop-color="#9A5522" stop-opacity="0.68"/></linearGradient></defs>
+    <circle class="term" cx="20" cy="22" r="9"/>
+    <path class="wire" d="M20 31 V214"/><path class="wire" d="M20 78 H268"/><path class="wire" d="M148 78 V214"/><path class="wire" d="M268 78 V214"/>
+    <rect x="15" y="134" width="10" height="26" class="cut"/><rect x="143" y="134" width="10" height="26" class="cut"/><rect x="263" y="134" width="10" height="26" class="cut"/>
+    <g class="sigs" style="stroke:url(#decay-narrow)"><path class="sig" data-i="0" d="M20 31 V214" pathLength="1"/><path class="sig" data-i="1" d="M20 31 V78 H148 V214" pathLength="1"/><path class="sig" data-i="2" d="M20 31 V78 H268 V214" pathLength="1"/></g>
+    <rect class="part" x="74" y="65" width="60" height="26"/>
+    <circle class="node" cx="20" cy="78" r="3.4"/><circle class="node" cx="148" cy="78" r="3.4"/><g class="sw" data-i="0">
+        <circle cx="20" cy="132" r="2.6" class="contact"/>
+        <circle cx="20" cy="162" r="2.6" class="contact"/>
+        <line class="lever" x1="20" y1="162" x2="20" y2="132" style="transform-origin:20px 162px"/>
+      </g><g class="sw" data-i="1">
+        <circle cx="148" cy="132" r="2.6" class="contact"/>
+        <circle cx="148" cy="162" r="2.6" class="contact"/>
+        <line class="lever" x1="148" y1="162" x2="148" y2="132" style="transform-origin:148px 162px"/>
+      </g><g class="sw" data-i="2">
+        <circle cx="268" cy="132" r="2.6" class="contact"/>
+        <circle cx="268" cy="162" r="2.6" class="contact"/>
+        <line class="lever" x1="268" y1="162" x2="268" y2="132" style="transform-origin:268px 162px"/>
+      </g><g class="lamp" data-i="0">
+        <circle class="halo" cx="20" cy="228" r="21"/>
+        <circle class="bulb" cx="20" cy="228" r="14"/>
+        <path class="x" d="M10.5 218.5 L29.5 237.5 M29.5 218.5 L10.5 237.5"/>
+      </g><g class="lamp" data-i="1">
+        <circle class="halo" cx="148" cy="228" r="21"/>
+        <circle class="bulb" cx="148" cy="228" r="14"/>
+        <path class="x" d="M138.5 218.5 L157.5 237.5 M157.5 218.5 L138.5 237.5"/>
+      </g><g class="lamp" data-i="2">
+        <circle class="halo" cx="268" cy="228" r="21"/>
+        <circle class="bulb" cx="268" cy="228" r="14"/>
+        <path class="x" d="M258.5 218.5 L277.5 237.5 M277.5 218.5 L258.5 237.5"/>
+      </g><text class="lbl" x="36" y="27"><tspan class="des">you</tspan></text><text class="lbl" x="74" y="108"><tspan class="des">U1</tspan><tspan x="74" dy="15">16 cores</tspan></text><text class="swlabel" x="34" y="151">play</text><text class="swlabel" x="162" y="151">hire</text><text class="swlabel" x="282" y="151">read</text>
+  </svg>
+    <div class="switches wide" role="group" aria-label="Where the signal goes"><button type="button" class="swb" data-i="0" aria-pressed="false" aria-controls="play" style="left:1.333%;top:61.111%">play</button><button type="button" class="swb" data-i="1" aria-pressed="false" aria-controls="hire" style="left:32.333%;top:61.111%">hire</button><button type="button" class="swb" data-i="2" aria-pressed="false" aria-controls="read" style="left:65.333%;top:61.111%">read</button></div><div class="switches narrow" role="group" aria-label="Where the signal goes"><button type="button" class="swb" data-i="0" aria-pressed="false" aria-controls="play" style="left:5.556%;top:58.800%">play</button><button type="button" class="swb" data-i="1" aria-pressed="false" aria-controls="hire" style="left:41.111%;top:58.800%">hire</button><button type="button" class="swb" data-i="2" aria-pressed="false" aria-controls="read" style="left:74.444%;top:58.800%">read</button></div>
   </div>
-</section>
-<section class="sec" id="about" aria-labelledby="h-about" data-delay="2">
-  <div class="lamp " data-lamp><h2 id="h-about" class="lamp-text">About</h2></div>
-  <div class="about-cols"><p>I'm co-owner and lead developer of UnstableMC, a network open to Java, Bedrock and console players. I write its custom plugins and look after the server it runs on.</p><p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that's what pulled me into Minecraft development.</p><p>Since December 2026 I've also worked in sales at Sylant, a Minecraft and VPS hosting company, helping server owners find hosting that fits what they're building.</p></div>
-</section>
-<section class="sec" id="experience" aria-labelledby="h-exp" data-delay="3">
-  <div class="lamp " data-lamp><h2 id="h-exp" class="lamp-text">Experience</h2></div>
-  <ol class="jobs"><li class="job">
-      <p class="when">Dec 2026 – present</p>
-      <div class="job-main">
-        <h3>Sales Representative <span class="place">Sylant</span></h3>
-        <ul><li>Help server owners choose the right Minecraft or VPS plan for what they're running.</li><li>Bring hands-on experience from running UnstableMC to conversations about hardware, performance and setup.</li></ul>
-      </div>
-    </li><li class="job">
-      <p class="when">Sep 2026 – present</p>
-      <div class="job-main">
-        <h3>Co-owner &amp; Lead Developer <span class="place">UnstableMC</span></h3>
-        <ul><li>Write the network's custom plugins.</li><li>Run the self-hosted infrastructure it lives on.</li></ul>
-      </div>
-    </li><li class="job">
-      <p class="when">2024 – 2026</p>
-      <div class="job-main">
-        <h3>Owner <span class="place">brickSMP</span></h3>
-        <ul><li>Built and ran my first server; where I learned Minecraft development.</li></ul>
-      </div>
-    </li></ol>
-</section>
-<section class="sec" id="projects" aria-labelledby="h-proj" data-delay="1">
-  <div class="lamp " data-lamp><h2 id="h-proj" class="lamp-text">Projects</h2></div>
-  <article class="project main-project">
-    <p class="when">2026 – present</p>
-    <h3 class="pname">UnstableMC</h3>
-    <p class="pdesc">A Minecraft network for Java, Bedrock and console players. I'm co-owner and lead developer: I write its custom plugins and run the infrastructure. It's self-hosted, with every game server in its own Docker container, managed through a panel.</p>
-    <p class="tags"><span>Java</span><span>Skript</span><span>Docker</span><span>Linux</span></p>
-    <div class="join">
-      <p class="join-k">Server address</p>
-      <p class="addr">play.unstablemc.gg</p>
-      <div class="join-actions">
-        <button type="button" class="btn" data-copy="play.unstablemc.gg">Copy address</button>
-        <a class="btn line" href="https://discord.gg/joinunstable" rel="noopener">Discord<span aria-hidden="true"> ↗</span></a>
-      </div>
-    </div>
-  </article>
-  <article class="project">
-    <p class="when">2024 – 2026</p>
-    <h3 class="pname small">brickSMP</h3>
-    <p class="pdesc">My first server, started after a server I used to play on shut down. It's what got me into Minecraft development.</p>
-    <p class="tags"><span>Minecraft</span><span>Server ops</span></p>
-  </article>
-</section>
-<section class="sec" id="skills" aria-labelledby="h-skills" data-delay="4">
-  <div class="lamp " data-lamp><h2 id="h-skills" class="lamp-text">Skills</h2></div>
-  <div class="skills"><div class="skill-group"><h3>languages</h3><ul><li>Java</li><li>Python</li><li>Skript</li><li>JavaScript</li><li>TypeScript</li></ul></div><div class="skill-group"><h3>minecraft</h3><ul><li>Paper</li><li>Folia</li><li>Velocity</li><li>Minestom</li><li>Bedrock</li></ul></div><div class="skill-group"><h3>infra</h3><ul><li>Linux</li><li>Docker</li><li>nginx</li><li>Tailscale</li><li>MariaDB</li></ul></div><div class="skill-group"><h3>web</h3><ul><li>HTML</li><li>CSS</li><li>Astro</li></ul></div></div>
-</section>
-<section class="sec contact" id="contact" aria-labelledby="h-contact" data-delay="2">
-  <div class="lamp " data-lamp><h2 id="h-contact" class="lamp-text">Contact</h2></div>
-  <div class="contact-body">
-    <a class="lamp lamp-cta" data-lamp data-end href="mailto:brick_bbread@proton.me"><span class="lamp-text">Have a project? Hit me up!</span><span class="cta-sub">Email brick_bbread@proton.me</span></a>
-    <ul class="contacts"><li><span class="k">email</span><a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a></li><li><span class="k">github</span><a href="https://github.com/Brick-Bread" rel="noopener">github.com/Brick-Bread</a></li><li><span class="k">discord</span><span>brick_bread</span> <button type="button" class="mini" data-copy="brick_bread" aria-label="Copy discord username brick_bread">copy</button></li></ul>
+  <div class="branches">
+    <section class="branch" id="play" aria-labelledby="h-play" data-branch="play"><h2 id="h-play"><span class="mini-lamp" aria-hidden="true"></span>Playing on UnstableMC</h2>
+    <p>The address is <strong>play.unstablemc.gg</strong> for Java and Bedrock. Console players get in by adding PlayUnstableMC as a friend.</p>
+    <p>News, events and help are on <a href="https://discord.gg/joinunstable" rel="noopener">discord.gg/joinunstable</a>. It had 1,065 members on 9 November 2026.</p></section>
+    <section class="branch" id="hire" aria-labelledby="h-hire" data-branch="hire"><h2 id="h-hire"><span class="mini-lamp" aria-hidden="true"></span>Working with me</h2>
+    <p>I write Paper plugins in Java, and I use Skript and Python too. Two you can read: <a href="https://github.com/Brick-Bread/lively-npcs" rel="noopener">lively-npcs</a>, NPCs that look at you, wave and talk, with a web animation editor, and <a href="https://github.com/Brick-Bread/Brick-MapProtect" rel="noopener">Brick-MapProtect</a>, which stops non-opped players breaking a map's original blocks.</p>
+    <p>I also made UnstableMC's <a href="https://github.com/Brick-Bread/unstablemc-site" rel="noopener">website</a> and its <a href="https://github.com/Brick-Bread/unstablemc-kitpvp-pack" rel="noopener">KitPvP resource pack</a>.</p>
+    <p>Send what you need to <a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a>. The rest of my code is at <a href="https://github.com/Brick-Bread" rel="noopener">github.com/Brick-Bread</a>.</p></section>
+    <section class="branch" id="read" aria-labelledby="h-read" data-branch="read"><h2 id="h-read"><span class="mini-lamp" aria-hidden="true"></span>How I got here</h2>
+    <p>I used to play on a server that shut down, so I made my own to replace it. That was brickSMP. I ran it from 2024 to 2026, it's where I learned Minecraft development, and I built <a href="https://github.com/Brick-Bread/brickworks-site" rel="noopener">a site for it</a> too.</p>
+    <p>In September 2026 I became co-owner and lead developer of UnstableMC. I write its custom plugins and look after the machine underneath: a AMD Ryzen 9 9950X with 16 cores and 62.8 GiB of RAM, running Debian 13, with every game server in its own Docker container. Builds run on a separate 8-core Xeon, and there's 16 TB of storage with 4 TB used. On 28 October it was holding 20 TPS at 0.63 MSPT.</p>
+    <p>In December 2026 I started in sales at Sylant, a Minecraft and VPS host. I help server owners find hosting that fits what they're building.</p></section>
   </div>
-</section>
-    </main>
-    <footer class="foot">
-      <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-    </footer>
-    <div class="readout" aria-hidden="true"><span class="ro-k">signal</span><span class="ro-v">15</span></div>
-    <div class="toast" role="status" aria-live="polite"></div>
+  <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</main>
   </body>
 </html>

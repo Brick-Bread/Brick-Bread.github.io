@@ -1,19 +1,18 @@
-# Flame Graph
+# Flame Graph (remake)
 
-Design 6 from the research report: experience, projects and skills as one
-profiler-style flame graph. d3-hierarchy's partition lays out the frame tree
-(`src/tree.ts`, built from `../shared/portfolio.json`), a 2D canvas draws it, and
-GSAP tweens the zoom. Frame widths are samples of the work (how much sits under
-each frame), not dates; each frame carries its own dates from the data.
+One instrument: a sentence, the graph across the full width, and a reading pane
+for the selected frame. The default selection is "now". Click a frame to zoom it
+to the full width (0.5 s, expo out; instant under reduced motion); clicking it
+again, or Esc, steps back to its parent.
 
-- Build: `npm install && npm run build` → `../../designs/flame-graph/` (relative base, works at `/designs/flame-graph/`).
-- All content is rendered into `index.html` at build time (`src/render.ts`, via a Vite
-  `transformIndexHtml` hook): the "Call tree" nested list is the accessible version of the
-  graph, and the canvas is `aria-hidden`.
-- `#f-<frame-id>` in the URL opens the graph zoomed on that frame.
-- Live: player count from `https://api.mcsrvstat.us/3/play.unstablemc.gg`, cached 5 min, hidden on failure.
-- The "ticks" unit counts 20 ticks per second from the 1st of a role's start month; it is labelled as such.
-
-A later version could load a real, sanitised profiler export (e.g. spark or
-async-profiler collapsed stacks) from one of the plugins as a second graph:
-parse `frame;frame;frame count` lines into the same `Frame` shape.
+- Build: `npm install && npm run build` → `../../designs/flame-graph/`.
+- `src/frames.ts` holds the frame tree and each pane's text, from
+  `../shared/portfolio.json` and the dated artefacts in `public/media/`.
+- `src/render.ts` lays the tree out with d3-hierarchy's partition at build time
+  and writes it as nested lists of links, so the graph and every pane exist
+  without JS (links + `:target` show panes).
+- Heat ramp #FBE3A1 → #B3401A: the hotter the frame, the closer it is to now.
+  Widths are relative only; no axis or numbers are drawn.
+- Not included: the brief's "a real one" spark-profile tab. No spark export was
+  supplied; the infrastructure pane shows the real Folia stress-test dashboard
+  (12 Nov 2026, bots) instead. Add a sanitised spark export here when there is one.

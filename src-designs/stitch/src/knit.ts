@@ -55,8 +55,7 @@ export class Knitter {
     this.sprites = s.palette.map((c) => this.sprite(c));
     this.paper = this.chartPaper();
     if (!s.animate) { this.started = true; this.done = true; this.t0 = -1e9; }
-    else if (!this.started) { this.done = false; }
-    else { this.done = true; this.t0 = -1e9; } // re-setup after resize: already knitted
+    else { this.started = false; this.done = false; } // back to chart paper, waiting for start()
     this.draw(performance.now());
   }
 
@@ -102,7 +101,7 @@ export class Knitter {
     const { chart, sw, sh, dpr, palette } = this.s;
     const c = this.make(chart.cols * sw * dpr, chart.rows * sh * dpr);
     const g = c.getContext("2d") as Ctx;
-    g.fillStyle = "#f6f0e4";
+    g.fillStyle = "#2E4256";
     g.fillRect(0, 0, c.width, c.height);
     for (let r = 0; r < chart.rows; r++) {
       for (let col = 0; col < chart.cols; col++) {
@@ -118,19 +117,19 @@ export class Knitter {
           else { g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
           g.globalAlpha = 1;
         } else if (v === 3) {
-          g.fillStyle = "rgba(120,100,70,0.08)";
+          g.fillStyle = "rgba(0,0,0,0.12)";
           g.fillRect(x, y, sw * dpr, sh * dpr);
         }
       }
     }
-    g.strokeStyle = "rgba(90,70,50,0.16)";
+    g.strokeStyle = "rgba(241,236,226,0.12)";
     g.lineWidth = 1;
     g.beginPath();
     for (let col = 0; col <= chart.cols; col++) { const x = Math.round(col * sw * dpr) + 0.5; g.moveTo(x, 0); g.lineTo(x, c.height); }
     for (let r = 0; r <= chart.rows; r++) { const y = Math.round(r * sh * dpr) + 0.5; g.moveTo(0, y); g.lineTo(c.width, y); }
     g.stroke();
     // Heavier line every 10 stitches, as on printed charts.
-    g.strokeStyle = "rgba(90,70,50,0.32)";
+    g.strokeStyle = "rgba(241,236,226,0.26)";
     g.beginPath();
     for (let col = 0; col <= chart.cols; col += 10) { const x = Math.round(col * sw * dpr) + 0.5; g.moveTo(x, 0); g.lineTo(x, c.height); }
     for (let r = chart.rows; r >= 0; r -= 10) { const y = Math.round(r * sh * dpr) + 0.5; g.moveTo(0, y); g.lineTo(c.width, y); }
@@ -210,7 +209,7 @@ export class Knitter {
       ctx.strokeStyle = "rgba(255,236,200,0.45)";
       ctx.lineWidth = Math.max(1, lw * 0.3);
       ctx.beginPath(); ctx.moveTo(lw, y - lw * 0.18); ctx.lineTo(this.canvas.width - lw * 2, y - lw * 0.18); ctx.stroke();
-      ctx.fillStyle = "#45586d";
+      ctx.fillStyle = "#E8A08C";
       ctx.beginPath(); ctx.arc(this.canvas.width - lw * 1.6, y, lw * 0.95, 0, Math.PI * 2); ctx.fill();
       if (knitted >= chart.rows && elapsed > chart.rows * ROW_MS + SETTLE_MS) { this.done = true; return true; }
     }

@@ -1,7 +1,8 @@
 // Chart building blocks, shared by the build script (SVG fallback, JSON) and
-// the page (section bands). Colour indexes: 0 wool, 1 brick, 2 slate, 3 oat (ribbing shade).
-export const PALETTE = ["#e8dcc6", "#a3412b", "#45586d", "#d6c6aa"];
-export const PALETTE_NAMES = ["undyed wool", "brick red", "slate blue", "oatmeal"];
+// the page. Colour indexes: 0 slate blue (the ground yarn), 1 undyed wool,
+// 2 brick red, 3 a darker slate for the cast-on and cast-off edges.
+export const PALETTE = ["#3F5872", "#F1ECE2", "#E8A08C", "#33485D"];
+export const PALETTE_NAMES = ["slate blue", "undyed wool", "brick red", "slate blue, dark"];
 
 // Small repeating "peerie" bands: [tile rows], X = yarn colour.
 export const TILES = {
@@ -43,8 +44,13 @@ export class Grid {
     for (let r = 0; r < tile.length; r++) for (let c = 0; c < this.cols; c++) this.set(c, r0 + r, tile[r][c % tile[r].length] === "X" ? colour : bg);
   }
   ribbing(r0, rows) {
-    // k2 p2 rib reads as alternating columns of wool and a shaded purl.
+    // k2 p2 rib reads as alternating columns of ground and a shaded purl.
     for (let r = 0; r < rows; r++) for (let c = 0; c < this.cols; c++) this.set(c, r0 + r, c % 4 < 2 ? 0 : 3);
+  }
+  frame(colour, inset = 1) {
+    const a = inset, b = this.cols - 1 - inset, t = inset, u = this.rows - 1 - inset;
+    for (let c = a; c <= b; c++) { this.set(c, t, colour); this.set(c, u, colour); }
+    for (let r = t; r <= u; r++) { this.set(a, r, colour); this.set(b, r, colour); }
   }
   toJSON() { return { cols: this.cols, rows: this.rows, cells: Array.from(this.cells).join("") }; }
 }

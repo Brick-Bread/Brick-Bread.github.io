@@ -1,28 +1,21 @@
 # Join
 
-The first screen is one object: the server address as a large chip. Hold it and it fills
-over 0.6 s (linear) and copies; click, Enter or Space copy at once. On release it springs
-back with `back.out(1.6)` over 0.3 s. Copying from the big chip "connects": a ticket unfolds
-under it once, on a GSAP CustomBounce ease (strength 0.2). The same chip, smaller, copies
-the address in Projects and the email and Discord handle in Contact.
+One object on a yellow page: the server address, as big as the screen allows. Pressing it
+copies the address; holding it fills it black over 0.6 s and copies when full. Click, Enter
+and Space copy straight away. A polite live region says "Copied." Below the fold is one
+paragraph from brick_bread, a line of ways to reach him, and the Mojang notice.
 
-- Stack: Vite + vanilla TypeScript, GSAP core + CustomEase/CustomBounce, Web Audio for the
-  optional click (off by default, `localStorage["join-sound"]`).
-- Fonts: Big Shoulders (address, project names, pitch), DM Mono (everything else).
-- Content: rendered at build time from `../shared/portfolio.json` (`src/render.ts`).
+- Stack: Vite + vanilla TypeScript, no animation library. Font: Familjen Grotesk only.
+  Colours: #FFE600 ground, #111111 ink.
+- Content is rendered at build time (`src/render.ts`) from `../shared/portfolio.json`;
+  the paragraph is written for this page.
 - Build: `node ../shared/gen-data.mjs && npm install && npm run build` → `../../designs/join/`.
-- Motion toggle (System/On/Off) in `localStorage["join-motion"]`; `?motion=off` forces it off.
+- Reduced motion: no fill or press animation; pressing just copies.
 
 ## Live data
 
-The "online · N players" pill and the server's MOTD in the ticket come from the public
-status API `https://api.mcsrvstat.us/3/play.unstablemc.gg`, fetched client-side after the
-page renders, cached in sessionStorage for 60 s, with a 6 s timeout. On any failure the pill
-stays hidden and the ticket shows no MOTD; nothing is faked. Player names are never shown.
-
-To swap in your own endpoint later, return JSON in the same shape (only these fields are read)
-and change the URL in `status()` in `src/main.ts`:
-
-```json
-{ "online": true, "players": { "online": 8 }, "motd": { "clean": ["line one", "line two"] } }
-```
+"N people on right now" comes from a public status lookup of play.unstablemc.gg, fetched
+after load, cached for 5 minutes in sessionStorage (and then worded "as of N minutes ago").
+If the lookup fails or the server reports offline, the line stays empty. To use your own
+endpoint, change the URL in `players()` in `src/main.ts`; it reads only
+`{ "online": true, "players": { "online": 8 } }`.

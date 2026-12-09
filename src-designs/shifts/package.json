@@ -8,8 +8,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
     "astro": "^7.4.14",
-    "gsap": "^3.15.1",
     "typescript": "^7.0.2"
   }
 }

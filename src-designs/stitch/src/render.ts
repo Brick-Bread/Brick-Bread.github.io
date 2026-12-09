@@ -1,130 +1,108 @@
-// Build-time HTML for every piece of content, so the page reads in full
-// before (or without) any script.
+// Build-time HTML: the sampler (as a static SVG until the canvas takes over)
+// and its key, in the order the motifs sit on the panel.
 import data from "../../shared/portfolio.json";
 import charts from "./generated/charts.json";
-import { Grid, chartSvg, PALETTE, PALETTE_NAMES } from "../scripts/chart.mjs";
+import { Grid, chartSvg } from "../scripts/chart.mjs";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const num = (n: number) => String(n).padStart(2, "0");
 
-function motifSvg(name: keyof typeof charts.motifs, label: string) {
+function swatch(name: keyof typeof charts.motifs) {
   const m = charts.motifs[name];
   const g = new Grid(m.cols, m.rows);
   [...m.cells].forEach((v, i) => (g.cells[i] = +v));
-  return chartSvg(g, { sw: 6, sh: 5, title: label }).replace("<svg ", `<svg class="swatch" role="img" aria-label="${esc(label)}" `);
-}
-
-function band(tile: string, colour: number) {
-  return `<div class="band" data-tile="${tile}" data-colour="${colour}" aria-hidden="true"><canvas></canvas></div>`;
+  return chartSvg(g, { sw: 6, sh: 5 }).replace("<svg ", `<svg class="swatch" aria-hidden="true" focusable="false" `);
 }
 
 export function renderContent() {
   const d = data;
-  const unstable = d.projects.find((p) => p.address) ?? d.projects[0];
-  const discord = unstable.links?.find(([k]) => k === "discord")?.[1];
-  const mail = d.contact.find(([, , h]) => h?.startsWith("mailto:"));
+  const email = d.contact.find(([, , h]) => h?.startsWith("mailto:"))!;
+  const github = d.contact.find(([k]) => k === "github")!;
+  const discordUser = d.contact.find(([k]) => k === "discord")!;
+  const unstable = d.projects.find((p) => p.address)!;
+  const invite = unstable.links?.find(([k]) => k === "discord")?.[1] ?? "";
+  const brickSmp = d.projects.find((p) => p.name === "brickSMP")!;
+  const [game] = d.servers;
   const W = charts.wide, N = charts.narrow;
-  const alt = `Knitted chart: ${d.name} in slate yarn over a row of brick, loaf and server-rack motifs`;
-  const swatchFor = (name: string) => (name === unstable.name ? motifSvg("rack", "Server rack motif") : motifSvg("brick", "Brick motif"));
+  const alt = `A knitted sampler: ${d.name} 2026 in undyed wool on slate blue, over six motifs: a brick, a loaf, a server rack, a controller, a door and a tag.`;
 
-  const hero = `
-  <section class="hero" aria-labelledby="name">
-    <h1 id="name" class="sr">${esc(d.name)}</h1>
-    <figure class="panel" style="--cols:${W.cols};--rows:${W.rows};--ncols:${N.cols};--nrows:${N.rows}">
-      <div class="panel-art" data-panel role="img" aria-label="${esc(alt)}">
-        <picture class="panel-static">
-          <source media="(max-width: 640px)" srcset="chart-narrow.svg" />
-          <img src="chart-wide.svg" alt="" width="${W.cols * 10}" height="${W.rows * 8}" />
-        </picture>
-        <canvas class="panel-canvas" aria-hidden="true"></canvas>
-      </div>
-      <figcaption class="panel-cap">
-        <span class="cap-no charted">01</span>
-        <span class="cap-text">Chart for <b>${esc(d.name)}</b>, <span class="only-wide">${W.cols} × ${W.rows}</span><span class="only-narrow">${N.cols} × ${N.rows}</span> stitches, knitted from the bottom up.</span>
-        <span class="key" aria-label="Chart key">
-          ${[1, 2, 0].map((i) => `<span class="key-item"><span class="key-sw" style="--c:${PALETTE[i]}"></span>${PALETTE_NAMES[i]}</span>`).join("")}
-        </span>
-      </figcaption>
-    </figure>
-    <p class="lede">${esc(d.about[0])}</p>
-  </section>`;
+  const entries: { motifs: (keyof typeof charts.motifs)[]; title: string; body: string[] }[] = [
+    {
+      motifs: [],
+      title: `${d.name}, 2026`,
+      body: [
+        `My name, and the year I made this. I co-own UnstableMC and write its plugins, and since December I've also worked in sales at Sylant.`,
+        `You can write to me at <a href="${email[2]}">${email[1]}</a>, or find me on Discord as ${discordUser[1]}. My code is on <a href="${github[2]}" rel="noopener">GitHub</a>, and the plain version of all this is at <a href="https://brick-bread.me/">brick-bread.me</a>.`,
+      ],
+    },
+    { motifs: ["brick", "loaf"], title: "A brick and a loaf", body: [`For the name.`] },
+    {
+      motifs: ["rack"],
+      title: "The server rack",
+      body: [
+        `UnstableMC runs on a machine I look after: an ${game.cpu} with ${game.cores} cores and ${game.memGiB} GiB of memory. Every game server on it sits in its own Docker container.`,
+        `I write the network's plugins in Java. Some of my plugins are public, like <a href="https://github.com/Brick-Bread/lively-npcs" rel="noopener">lively-npcs</a>: NPCs for Paper that look at you, wave and talk.`,
+      ],
+    },
+    {
+      motifs: ["controller"],
+      title: "The controller",
+      body: [
+        `UnstableMC takes Java, Bedrock and console players on the same map. On Java the address is <strong>${unstable.address}</strong>. On console you add PlayUnstableMC as a friend.`,
+        `The Discord is <a href="${invite}" rel="noopener">${invite.replace(/^https?:\/\//, "")}</a>.`,
+      ],
+    },
+    {
+      motifs: ["door"],
+      title: "The door",
+      body: [
+        `The door is the server I used to play on. It shut down, so I made my own, brickSMP, and kept it going from ${brickSmp.when.replace(" – ", " to ")}. That's how I started making things for Minecraft.`,
+      ],
+    },
+    {
+      motifs: ["tag"],
+      title: "The tag",
+      body: [
+        `The tag is Sylant, a Minecraft and VPS host. I've sold their hosting since December 2026. Server owners tell me what they're running and I help them find the plan that fits.`,
+      ],
+    },
+  ];
 
-  const about = `
-  ${band("diamond", 1)}
-  <section class="sec" id="about" aria-labelledby="about-h">
-    <header class="sec-head"><span class="sec-no charted">02</span><h2 id="about-h">About</h2><p class="sec-sub">pattern notes</p></header>
-    <div class="sec-body prose">${d.about.slice(1).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-  </section>`;
-
-  const projects = `
-  ${band("bricks", 1)}
-  <section class="sec" id="projects" aria-labelledby="projects-h">
-    <header class="sec-head"><span class="sec-no charted">03</span><h2 id="projects-h">Projects</h2><p class="sec-sub">finished objects</p></header>
-    <div class="sec-body projects">
-      ${d.projects
-        .map(
-          (p) => `<article class="project${p === unstable ? " is-main" : ""}">
-        ${swatchFor(p.name)}
-        <div class="project-text">
-          <div class="project-top"><h3>${esc(p.name)}</h3><p class="when">${esc(p.when)}</p></div>
-          <p>${esc(p.description)}</p>
-          <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          ${
-            p.address
-              ? `<div class="join">
-            <button type="button" class="addr" data-copy="${esc(p.address)}"><span class="addr-v">${esc(p.address)}</span><span class="addr-act" data-copy-state>Copy address</span></button>
-            ${discord ? `<a class="discord" href="${esc(discord)}" rel="noopener">Join the ${esc(p.name)} Discord</a>` : ""}
-            <p class="status" data-status hidden></p>
-          </div>`
-              : ""
-          }
-        </div>
-      </article>`,
-        )
-        .join("")}
+  return `
+  <h1 class="sr">${esc(d.name)}</h1>
+  <figure class="sampler" style="--cols:${W.cols};--rows:${W.rows};--ncols:${N.cols};--nrows:${N.rows}">
+    <div class="sampler-art" data-panel role="img" aria-label="${esc(alt)}">
+      <picture class="sampler-static">
+        <source media="(max-width: 600px)" srcset="sampler-narrow.svg" />
+        <img src="sampler-wide.svg" alt="" width="${W.cols * 10}" height="${W.rows * 8}" />
+      </picture>
+      <canvas class="sampler-canvas" aria-hidden="true"></canvas>
     </div>
-  </section>`;
+    <button type="button" class="again" data-again hidden>Knit it again</button>
+  </figure>
 
-  const experience = `
-  ${band("zigzag", 2)}
-  <section class="sec" id="experience" aria-labelledby="exp-h">
-    <header class="sec-head"><span class="sec-no charted">04</span><h2 id="exp-h">Experience</h2><p class="sec-sub">rows worked</p></header>
-    <ol class="sec-body rows">
-      ${d.experience
+  <section class="key" aria-labelledby="key-h">
+    <h2 id="key-h" class="key-h">Key</h2>
+    <ul class="yarns" aria-label="Yarns">
+      <li><span class="sym sym-ground" aria-hidden="true"></span>slate blue, the ground</li>
+      <li><span class="sym sym-wool" aria-hidden="true">O</span>undyed wool</li>
+      <li><span class="sym sym-red" aria-hidden="true">X</span>brick red</li>
+    </ul>
+    <ol class="entries">
+      ${entries
         .map(
-          (j, i) => `<li class="row">
-        <p class="row-no"><span class="charted">${num(d.experience.length - i)}</span></p>
-        <div>
-          <h3>${esc(j.title)}<span class="at">, ${esc(j.place)}</span></h3>
-          <p class="when">${esc(j.when)}</p>
-          <ul>${j.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>
+          (e) => `<li class="entry">
+        <div class="entry-motifs${e.motifs.length ? "" : " is-name"}">${e.motifs.map(swatch).join("")}</div>
+        <div class="entry-text">
+          <h3>${esc(e.title)}</h3>
+          ${e.body.map((p) => `<p>${p}</p>`).join("")}
         </div>
       </li>`,
         )
         .join("")}
     </ol>
-  </section>`;
+  </section>
 
-  const skills = `
-  ${band("ladder", 2)}
-  <section class="sec" id="skills" aria-labelledby="skills-h">
-    <header class="sec-head"><span class="sec-no charted">05</span><h2 id="skills-h">Skills</h2><p class="sec-sub">materials</p></header>
-    <dl class="sec-body materials">
-      ${d.skills.map(([g, items]) => `<div><dt>${esc(g as string)}</dt><dd>${(items as string[]).map((s) => `<span>${esc(s)}</span>`).join("")}</dd></div>`).join("")}
-    </dl>
-  </section>`;
-
-  const contact = `
-  ${band("checks", 1)}
-  <section class="sec contact" id="contact" aria-labelledby="contact-h">
-    <header class="sec-head"><span class="sec-no charted">06</span><h2 id="contact-h">Contact</h2><p class="sec-sub">cast off</p></header>
-    <div class="sec-body">
-      ${mail ? `<a class="pitch" href="${esc(mail[2]!)}">${esc(d.pitch)}</a>` : `<p class="pitch">${esc(d.pitch)}</p>`}
-      <dl class="contacts">
-        ${d.contact.map(([k, v, h]) => `<div><dt>${esc(k)}</dt><dd>${h ? `<a href="${esc(h)}"${h.startsWith("http") ? ' rel="noopener"' : ""}>${esc(v)}</a>` : esc(v)}</dd></div>`).join("")}
-      </dl>
-    </div>
-  </section>`;
-
-  return hero + about + projects + experience + skills + contact;
+  <footer class="selvedge">
+    <p class="label">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </footer>`;
 }

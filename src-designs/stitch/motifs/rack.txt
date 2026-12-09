@@ -1,17 +1,17 @@
-# A small server rack: three units, each with a status light. S = slate, B = brick
+# A small server rack: three units, each with a status light. W = wool, R = brick red
 ................
-..SSSSSSSSSSSS..
-..S..........S..
-..S.SSSSSS.B.S..
-..S..........S..
-..SSSSSSSSSSSS..
-..S..........S..
-..S.SSSSSS.B.S..
-..S..........S..
-..SSSSSSSSSSSS..
-..S..........S..
-..S.SSSSSS.B.S..
-..S..........S..
-..SSSSSSSSSSSS..
-..S..........S..
-..S..........S..
+..WWWWWWWWWWWW..
+..W..........W..
+..W.WWWWWW.R.W..
+..W..........W..
+..WWWWWWWWWWWW..
+..W..........W..
+..W.WWWWWW.R.W..
+..W..........W..
+..WWWWWWWWWWWW..
+..W..........W..
+..W.WWWWWW.R.W..
+..W..........W..
+..WWWWWWWWWWWW..
+..W..........W..
+..W..........W..
