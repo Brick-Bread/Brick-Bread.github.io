@@ -1,0 +1,192 @@
+import "./style.css";
+import { schemeCss, swatch, type Style } from "./scheme";
+import { WALLS, shapePolygon, type Wall } from "./walls";
+
+type Mode = "system" | "light" | "dark";
+type State = { wall: string; seed: string; style: Style; mode: Mode; custom?: boolean };
+
+const KEY = "bb-wallpaper";
+const root = document.documentElement;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => el.querySelector<T>(s)!;
+const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll<T>(s)];
+
+const sheet = $<HTMLDialogElement>("#picker");
+const schemeEl = $<HTMLStyleElement>("#scheme");
+const art = $<HTMLButtonElement>(".art");
+const artImg = $<HTMLImageElement>("img", art);
+const swatchesEl = $(".swatches");
+const colorInput = $<HTMLInputElement>(".any input");
+const checkIcon = $(".segmented .i").outerHTML;
+
+const wallById = (id: string) => WALLS.find((w) => w.id === id) ?? WALLS[0];
+
+let state: State = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "tonal", mode: "system" };
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (saved && typeof saved.seed === "string") state = { ...state, ...saved };
+} catch {}
+
+/* ---------- rendering the state ---------- */
+
+function press(sel: string, attr: string, value: string) {
+  for (const b of $$(sel)) b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value));
+}
+
+function renderSwatches(w: Wall) {
+  swatchesEl.innerHTML = w.seeds
+    .map((seed, i) => {
+      const [a, b, c] = swatch(seed, state.style);
+      return `<button type="button" class="sw" data-seed="${seed}" aria-pressed="${!state.custom && seed === state.seed}" aria-label="Colour ${i + 1}" style="--a:${a};--b:${b};--c:${c}">${checkIcon}</button>`;
+    })
+    .join("");
+}
+
+let turn = 0;
+function renderWall(w: Wall, animate: boolean) {
+  const caption = $(".hero-art figcaption");
+  $(".wall-name", caption).textContent = w.name;
+  $(".wall-credit", caption).textContent = w.credit ?? "";
+  art.style.setProperty("--shape", shapePolygon(w.shape));
+  if (artImg.getAttribute("src")?.includes(w.file)) return;
+  const next = new Image();
+  next.src = `./w/${w.file}-1000.webp`;
+  const swap = () => {
+    artImg.src = next.src;
+    artImg.alt = w.alt;
+    artImg.style.objectPosition = w.focus;
+    art.classList.remove("swap");
+  };
+  if (!animate || reduce.matches) {
+    swap();
+    return;
+  }
+  turn += 1;
+  art.style.rotate = `${turn * 45}deg`;
+  artImg.style.rotate = `${-turn * 45}deg`;
+  art.classList.add("swap");
+  next.decode().then(swap, swap);
+}
+
+function apply(animate: boolean) {
+  const w = wallById(state.wall);
+  const css = schemeCss(state.seed, state.style);
+  schemeEl.textContent = css;
+  if (state.mode === "system") delete root.dataset.mode;
+  else root.dataset.mode = state.mode;
+  press(".wall", "data-wall", state.wall);
+  press(".segmented [data-style]", "data-style", state.style);
+  press(".segmented [data-mode]", "data-mode", state.mode);
+  renderSwatches(w);
+  renderWall(w, animate);
+  colorInput.value = state.seed;
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...state, css }));
+  } catch {}
+}
+
+/** Re-theme with a circular reveal from where the change came from. */
+function change(patch: Partial<State>, from?: { x: number; y: number }) {
+  const run = () => {
+    state = { ...state, ...patch };
+    apply(true);
+  };
+  const vt = (document as Document & { startViewTransition?: (cb: () => void) => unknown }).startViewTransition;
+  if (!vt || reduce.matches) return run();
+  root.style.setProperty("--vx", `${from?.x ?? innerWidth / 2}px`);
+  root.style.setProperty("--vy", `${from?.y ?? innerHeight / 2}px`);
+  vt.call(document, run);
+}
+
+const centre = (el: Element) => {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+};
+
+apply(false);
+
+/* ---------- picker ---------- */
+
+for (const b of $$("[data-open-picker]")) b.addEventListener("click", () => sheet.showModal());
+sheet.addEventListener("click", (e) => {
+  if (e.target === sheet) sheet.close(); // backdrop
+});
+
+sheet.addEventListener("click", (e) => {
+  const t = (e.target as Element).closest<HTMLButtonElement>("button");
+  if (!t) return;
+  if (t.dataset.wall) {
+    const w = wallById(t.dataset.wall);
+    if (w.id !== state.wall || state.custom) change({ wall: w.id, seed: w.seeds[0], custom: false }, centre(t));
+  } else if (t.dataset.seed) {
+    change({ seed: t.dataset.seed, custom: false }, centre(t));
+  } else if (t.dataset.style) {
+    change({ style: t.dataset.style as Style }, centre(t));
+  } else if (t.dataset.mode) {
+    change({ mode: t.dataset.mode as Mode }, centre(t));
+  }
+});
+
+// The colour input fires continuously while dragging; theme once per frame, no reveal.
+let pending = 0;
+colorInput.addEventListener("input", () => {
+  cancelAnimationFrame(pending);
+  pending = requestAnimationFrame(() => {
+    state = { ...state, seed: colorInput.value, custom: true };
+    apply(false);
+  });
+});
+
+/* ---------- light / dark ---------- */
+
+for (const b of $$(".mode")) {
+  b.addEventListener("click", () => {
+    const dark = state.mode === "dark" || (state.mode === "system" && systemDark.matches);
+    change({ mode: dark ? "light" : "dark" }, centre(b));
+  });
+}
+
+/* ---------- copy ---------- */
+
+const snack = $(".snackbar");
+let snackTimer = 0;
+function toast(text: string) {
+  snack.textContent = text;
+  snack.classList.add("show");
+  clearTimeout(snackTimer);
+  snackTimer = window.setTimeout(() => {
+    snack.classList.remove("show");
+    window.setTimeout(() => (snack.textContent = ""), 300);
+  }, 2600);
+}
+for (const b of $$<HTMLButtonElement>("[data-copy]")) {
+  b.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy!);
+      toast(b.dataset.copied || "Copied");
+    } catch {
+      toast(`Couldn't copy. It's ${b.dataset.copy}`);
+    }
+  });
+}
+
+/* ---------- which section you're reading ---------- */
+
+const sections = $$("main section[id]");
+const seen = new Map<string, number>();
+const io = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+    // The last section in reading order that is meaningfully on screen.
+    let current = sections[0].id;
+    for (const s of sections) if ((seen.get(s.id) ?? 0) > 0.25) current = s.id;
+    if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
+    for (const a of $$<HTMLAnchorElement>(".nav-item")) {
+      if (a.hash === `#${current}`) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+  },
+  { threshold: [0, 0.25, 0.5, 1], rootMargin: "-10% 0px -45% 0px" },
+);
+for (const s of sections) io.observe(s);

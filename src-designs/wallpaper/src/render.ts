@@ -1,0 +1,255 @@
+// Build-time renderer: every word of the page is in the initial HTML, and the
+// default colour scheme is baked into <head>, so nothing waits on script.
+import { readFileSync } from "node:fs";
+import data from "../../shared/portfolio.json" with { type: "json" };
+import { schemeCss, swatch, STYLES } from "./scheme";
+import { WALLS, shapePolygon } from "./walls";
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** Material Symbols (Rounded, 400), inlined. */
+function icon(name: string) {
+  const svg = readFileSync(
+    new URL(`../node_modules/@material-symbols/svg-400/rounded/${name}.svg`, import.meta.url),
+    "utf8",
+  );
+  const d = /d="([^"]+)"/.exec(svg)![1];
+  return `<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+
+type Contact = [string, string, string?];
+const contact = data.contact as Contact[];
+const get = (k: string) => contact.find((c) => c[0] === k)!;
+const email = get("email");
+const github = get("github");
+const discord = get("discord");
+const [unstable, bricksmp] = data.projects;
+const address = unstable.address ?? "play.unstablemc.gg";
+const invite = unstable.links?.find((l) => l[0] === "discord")?.[1] ?? "";
+
+export const DEFAULT = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "tonal" as const };
+
+const NAV: [string, string, string][] = [
+  ["top", "Overview", "home"],
+  ["servers", "Servers", "dns"],
+  ["work", "Work", "work"],
+  ["tools", "Tools", "code"],
+  ["about", "About", "person"],
+];
+
+const nav = (cls: string) => `
+  <nav class="${cls}" aria-label="Sections">
+    ${NAV.map(
+      ([id, label, ic], i) =>
+        `<a href="#${id}" class="nav-item"${i === 0 ? ' aria-current="location"' : ""}><span class="pill">${icon(ic)}</span><span class="nav-label">${label}</span></a>`,
+    ).join("")}
+  </nav>`;
+
+const identity = `
+  <a href="#top" class="me">
+    <img src="./w/pfp-192.webp" alt="" width="48" height="48" />
+    <span><strong>brick_bread</strong><span>he/they</span></span>
+  </a>`;
+
+const modeButton = `
+  <button type="button" class="icon-btn mode" aria-label="Switch light and dark" title="Switch light and dark">
+    <span class="to-dark">${icon("dark_mode")}</span><span class="to-light">${icon("light_mode")}</span>
+  </button>`;
+
+const styleButton = (cls: string) => `
+  <button type="button" class="${cls}" data-open-picker aria-haspopup="dialog">${icon("palette")}<span>Wallpaper and style</span></button>`;
+
+function picker() {
+  const walls = WALLS.map(
+    (w, i) => `
+      <button type="button" class="wall" data-wall="${w.id}" aria-pressed="${i === 0}" style="--shape:${shapePolygon(w.shape)}">
+        <img src="./w/${w.file}-240.webp" alt="" loading="lazy" style="object-position:${w.focus}" />
+        <span>${esc(w.name)}</span>
+      </button>`,
+  ).join("");
+  return `
+<dialog class="sheet" id="picker" aria-labelledby="picker-title">
+  <form method="dialog" class="sheet-in">
+    <span class="handle" aria-hidden="true"></span>
+    <div class="sheet-head">
+      <h2 id="picker-title">Wallpaper and style</h2>
+      <button class="icon-btn" value="close" aria-label="Close">${icon("close")}</button>
+    </div>
+    <p class="hint">Every colour on this page comes from the wallpaper. Pick one, then pick which of its colours leads.</p>
+    <div class="walls" role="group" aria-label="Wallpaper">${walls}</div>
+    <h3 id="colors-title">Wallpaper colours</h3>
+    <div class="swatches" role="group" aria-labelledby="colors-title">${swatchesHtml(WALLS[0].seeds, DEFAULT.seed, DEFAULT.style)}</div>
+    <h3>Style</h3>
+    <div class="segmented" role="group" aria-label="Style">
+      ${STYLES.map(([id, label], i) => `<button type="button" data-style="${id}" aria-pressed="${i === 0}">${icon("check")}${label}</button>`).join("")}
+    </div>
+    <h3>Theme</h3>
+    <div class="segmented" role="group" aria-label="Theme">
+      ${["system", "light", "dark"].map((m, i) => `<button type="button" data-mode="${m}" aria-pressed="${i === 0}">${icon("check")}${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}
+    </div>
+    <label class="any">
+      <span>Or any colour</span>
+      <input type="color" value="${DEFAULT.seed}" />
+    </label>
+  </form>
+</dialog>`;
+}
+
+/** Default swatches for the first wallpaper, so the sheet is right before script runs. */
+export function swatchesHtml(seeds: string[], selected: string, style: Parameters<typeof swatch>[1]) {
+  return seeds
+    .map((seed, i) => {
+      const [a, b, c] = swatch(seed, style);
+      return `<button type="button" class="sw" data-seed="${seed}" aria-pressed="${seed === selected}" aria-label="Colour ${i + 1}" style="--a:${a};--b:${b};--c:${c}">${icon("check")}</button>`;
+    })
+    .join("");
+}
+
+export function headCss() {
+  return schemeCss(DEFAULT.seed, DEFAULT.style);
+}
+
+export function render() {
+  const w0 = WALLS[0];
+  const exp = data.experience.filter((e) => e.place !== bricksmp.name); // brickSMP has its own card
+  const skills = data.skills as [string, string[]][];
+  const skillNames: Record<string, string> = {
+    languages: "Languages",
+    minecraft: "Minecraft",
+    infra: "Infrastructure",
+    web: "Web",
+  };
+
+  return `
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="rail" aria-label="Profile and navigation">
+    ${identity}
+    ${nav("rail-nav")}
+    <div class="rail-foot">
+      <ul class="links">
+        <li><a href="${esc(email[2] ?? "")}">${icon("mail")}<span>Email</span></a></li>
+        <li><a href="${esc(github[2] ?? "")}" rel="noopener">${icon("code")}<span>GitHub</span>${icon("arrow_outward")}</a></li>
+        <li><button type="button" data-copy="${esc(discord[1])}" data-copied="Copied my Discord username">${icon("chat")}<span>Discord: ${esc(discord[1])}</span>${icon("content_copy")}</button></li>
+      </ul>
+      <div class="rail-tools">
+        ${styleButton("tonal-btn")}
+        ${modeButton}
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    ${identity}
+    <div class="topbar-tools">
+      <button type="button" class="icon-btn" data-open-picker aria-haspopup="dialog" aria-label="Wallpaper and style">${icon("palette")}</button>
+      ${modeButton}
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <h1 id="name">brick_bread<span class="dot">.</span></h1>
+        <p class="role">Co-owner and lead developer at UnstableMC</p>
+        <p class="lead">I write the plugins people play on at UnstableMC, and I keep the machine under them running. Since December I've also been selling hosting at Sylant.</p>
+        <div class="actions">
+          <a class="btn filled" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
+          <a class="btn text" href="#servers">See the servers</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <button type="button" class="art" data-open-picker aria-haspopup="dialog" aria-label="Change the wallpaper" style="--shape:${shapePolygon(w0.shape)}">
+          <img src="./w/${w0.file}-1000.webp" alt="${esc(w0.alt)}" width="1000" height="1000" style="object-position:${w0.focus}" />
+        </button>
+        <figcaption><span class="wall-name">${esc(w0.name)}</span><span class="wall-credit"></span></figcaption>
+      </figure>
+    </section>
+
+    <section id="servers" class="section" aria-labelledby="servers-h">
+      <h2 id="servers-h">Servers I've run.</h2>
+      <article class="card feature">
+        <img class="cover" src="./w/spawn-1200.webp" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" />
+        <div class="card-body">
+          <p class="when">${esc(unstable.when)}</p>
+          <h3>${esc(unstable.name)}</h3>
+          <p>${esc(unstable.description)}</p>
+          <p>Java and Bedrock players join on the address below. On console, add PlayUnstableMC as a friend.</p>
+          <div class="chips" aria-label="Built with">${unstable.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+          <div class="card-actions">
+            <button type="button" class="address" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}">
+              <code>${esc(address)}</code>${icon("content_copy")}<span class="vh">Copy the server address</span>
+            </button>
+            <a class="btn tonal" href="${esc(invite)}" rel="noopener">Join the Discord${icon("arrow_outward")}</a>
+          </div>
+        </div>
+      </article>
+      <article class="card small">
+        <div class="year" aria-hidden="true" style="clip-path:${shapePolygon([9, 0.07])}">1st</div>
+        <div class="card-body">
+          <p class="when">${esc(bricksmp.when)}</p>
+          <h3>${esc(bricksmp.name)}</h3>
+          <p>${esc(bricksmp.description)}</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-h">
+      <h2 id="work-h">Work.</h2>
+      <ol class="timeline">
+        ${exp
+          .map(
+            (e, i) => `
+        <li class="${i < 2 ? "now" : ""}">
+          <div class="t-head">
+            <div><h3>${esc(e.title)}</h3><p class="place">${esc(e.place)}</p></div>
+            <p class="t-date">${esc(e.when)}</p>
+          </div>
+          <ul class="points">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          ${
+            e.place === "UnstableMC"
+              ? `<div class="media">
+            <figure><img src="./w/hall-1000.webp" width="1000" height="489" loading="lazy" alt="A domed hall on UnstableMC seen from above during a KitPvP event, with the event scoreboard on screen" /><figcaption>A KitPvP event on UnstableMC, 29 Oct 2026</figcaption></figure>
+            <figure class="stat"><img src="./w/stats-tps-bar-2026-10-28.webp" width="420" height="96" loading="lazy" alt="The in-game status bar: RAM 1.3 of 13.6 GB, TPS 20.00, MSPT 0.63, ping 30 ms" /><figcaption>20.00 TPS and 0.63 MSPT, 28 Oct 2026</figcaption></figure>
+          </div>`
+              : ""
+          }
+        </li>`,
+          )
+          .join("")}
+      </ol>
+    </section>
+
+    <section id="tools" class="section" aria-labelledby="tools-h">
+      <h2 id="tools-h">What I use.</h2>
+      <div class="card tools">
+        ${skills
+          .map(
+            ([k, list]) => `
+        <div class="group">
+          <h3>${esc(skillNames[k] ?? k)}</h3>
+          <ul class="chips">${list.map((s) => `<li class="chip">${esc(s)}</li>`).join("")}</ul>
+        </div>`,
+          )
+          .join("")}
+      </div>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-h">
+      <h2 id="about-h">About me.</h2>
+      <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))}</p>
+      <p>The game box has 16 cores and 62 GB of RAM, and every game server on it runs in its own Docker container. I set that up, and I look after it.</p>
+      <p>Email is the best way to reach me: <a href="${esc(email[2] ?? "")}">${esc(email[1])}</a>. I'm also <a href="${esc(github[2] ?? "")}" rel="noopener">Brick-Bread on GitHub</a> and ${esc(discord[1])} on Discord.</p>
+      <footer class="colophon">
+        <p>Set in Google Sans Flex. Colours are worked out in your browser from the wallpaper you pick, the same way Android does it. The Far Lands shot is footage by ezals for UnstableMC.</p>
+        <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+      </footer>
+    </section>
+  </main>
+
+  ${nav("bar-nav")}
+</div>
+${picker()}
+<div class="snackbar" role="status" aria-live="polite"></div>`;
+}

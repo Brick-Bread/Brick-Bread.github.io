@@ -1,0 +1,21 @@
+{
+  "name": "design-wallpaper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mcu": "rolldown node_modules/@material/material-color-utilities/index.js --file scripts/mcu.gen.mjs --format esm",
+    "seeds": "node scripts/seeds.mjs /root/portfolio-assets/web/brand-unstablemc-wallpaper.webp /root/portfolio-assets/web/brand-brick-bread-pfp.webp /root/portfolio-assets/web/build-spawn-towers.webp /root/portfolio-assets/web/clip-farlands_broll-poster.webp /root/portfolio-assets/web/build-iso-city.webp",
+    "dev": "npm run mcu && vite",
+    "build": "npm run mcu && tsc --noEmit && vite build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans-flex": "^5.3.5",
+    "@material-symbols/svg-400": "^0.51.0",
+    "@material/material-color-utilities": "^0.4.0"
+  }
+}

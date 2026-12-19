@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="brick_bread runs UnstableMC and writes its plugins. A Material You page whose colours come from a wallpaper you pick." />
+    <link rel="preload" href="./fonts/google-sans-flex-latin-rond-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="./w/pfp-192.webp" />
+    <title>brick_bread — Wallpaper</title>
+    <style id="scheme"><!--SCHEME--></style>
+    <script>
+      // Restore a saved wallpaper scheme before first paint.
+      try {
+        var p = JSON.parse(localStorage.getItem("bb-wallpaper") || "null");
+        if (p && p.css) document.getElementById("scheme").textContent = p.css;
+        if (p && (p.mode === "light" || p.mode === "dark")) document.documentElement.dataset.mode = p.mode;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+<!--CONTENT-->
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
