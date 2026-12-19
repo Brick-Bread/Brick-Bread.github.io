@@ -1,1 +1,0 @@
-{ "compilerOptions": { "resolveJsonModule": true, "strict": true, "module": "esnext", "moduleResolution": "bundler", "target": "es2022", "verbatimModuleSyntax": true, "skipLibCheck": true } }

@@ -1018,6 +1018,225 @@ h2 {
   padding: 0;
 }
 
+
+/* ---------- motion ----------
+   Nothing here hides content: entrances only move or scale things that are
+   already visible, and all of it is switched off under reduced motion. */
+
+h2 .dot,
+h1 .dot {
+  display: inline-block;
+  color: var(--md-primary);
+}
+
+/* The hero picture morphs from a plain circle into its shape on load. */
+@keyframes art-in {
+  from {
+    clip-path: var(--shape-0);
+    scale: 0.86;
+  }
+}
+.art {
+  animation: art-in 1200ms var(--spring-slow);
+}
+
+@keyframes dot-hop {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 0 -0.32em; }
+  55% { translate: 0 0; }
+  72% { translate: 0 -0.09em; }
+}
+h1 .dot {
+  animation: dot-hop 1000ms 350ms var(--ease-emph);
+}
+
+/* Springy hover and press states. */
+.card {
+  transition: border-radius 500ms var(--spring-fast);
+}
+.card:hover {
+  border-radius: 36px;
+}
+.timeline > li {
+  transition:
+    border-radius 500ms var(--spring-fast),
+    background-color 200ms linear;
+}
+.timeline > li:hover {
+  border-radius: 36px;
+}
+.feature .cover,
+.media img,
+.shots img {
+  transition:
+    scale 600ms var(--ease-emph),
+    border-radius 500ms var(--spring-fast);
+}
+.feature:hover .cover {
+  scale: 1.015;
+  border-radius: 28px;
+}
+.chip {
+  transition:
+    border-radius 400ms var(--spring-fast),
+    scale 400ms var(--spring-fast),
+    background-color 200ms linear;
+}
+.chip:hover {
+  border-radius: 16px;
+  scale: 1.06;
+}
+.btn .i,
+.links .i {
+  transition:
+    translate 400ms var(--spring-fast),
+    rotate 400ms var(--spring-fast);
+}
+.btn:hover .i:last-child,
+.links a:hover .i:last-child {
+  translate: 2px -2px;
+}
+.btn.filled:hover .i {
+  rotate: -12deg;
+  translate: 0 -1px;
+}
+.year {
+  transition: rotate 900ms var(--spring-slow), scale 600ms var(--spring-fast);
+}
+.small:hover .year {
+  rotate: 40deg;
+  scale: 1.08;
+}
+.me:hover strong {
+  font-variation-settings: "ROND" 100, "wght" 800;
+}
+@keyframes pop {
+  0% { scale: 0.6; }
+  60% { scale: 1.15; }
+  100% { scale: 1; }
+}
+.nav-item[aria-current] .pill .i {
+  animation: pop 450ms var(--spring-fast);
+}
+
+/* Copy button: the copy icon turns into a tick. */
+.swap-icon {
+  display: grid;
+}
+.swap-icon .i {
+  grid-area: 1 / 1;
+  transition:
+    scale 400ms var(--spring-fast),
+    rotate 400ms var(--spring-fast);
+}
+.swap-icon .i:last-child {
+  scale: 0;
+  rotate: -90deg;
+}
+.copied .swap-icon .i:first-child {
+  scale: 0;
+  rotate: 90deg;
+}
+.copied .swap-icon .i:last-child {
+  scale: 1;
+  rotate: 0deg;
+}
+.address.copied {
+  border-radius: 999px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+/* Scroll-driven: tied to the scrollbar, so it only moves while you scroll. */
+@supports (animation-timeline: view()) {
+  @keyframes rise {
+    from {
+      translate: 0 28px;
+      scale: 0.97;
+    }
+  }
+  .card,
+  .timeline > li,
+  .about-copy > p,
+  .colophon {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+
+  @keyframes dot-drop {
+    from {
+      translate: 0 -1.2em;
+      scale: 1.8;
+    }
+    70% {
+      translate: 0 0.08em;
+      scale: 1;
+    }
+  }
+  h2 .dot {
+    animation: dot-drop linear both;
+    animation-timeline: view();
+    animation-range: entry 40% cover 35%;
+  }
+
+  @keyframes chip-in {
+    from {
+      scale: 0.5;
+    }
+  }
+  .tools .chip {
+    animation: chip-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i) * 6%) entry calc(45% + var(--i) * 6%);
+  }
+
+  @keyframes stamp {
+    from {
+      scale: 0.6;
+      rotate: -8deg;
+    }
+  }
+  .t-date {
+    animation: stamp linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 30%;
+  }
+
+  @keyframes pan {
+    from { object-position: 50% 25%; }
+    to { object-position: 50% 75%; }
+  }
+  .feature .cover {
+    animation: pan linear both;
+    animation-timeline: view();
+  }
+
+  /* The hero shape turns as you scroll away from it; the picture stays upright. */
+  @keyframes turn {
+    to { transform: rotate(50deg) scale(0.92); }
+  }
+  @keyframes unturn {
+    to { transform: rotate(-50deg); }
+  }
+  .art {
+    animation:
+      art-in 1200ms var(--spring-slow),
+      turn linear both;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 0 80vh;
+  }
+  .art img {
+    animation: unturn linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 80vh;
+  }
+  .year {
+    animation: turn linear both;
+    animation-timeline: view();
+  }
+}
+
 /* ---------- re-theme reveal ---------- */
 
 ::view-transition-old(root),

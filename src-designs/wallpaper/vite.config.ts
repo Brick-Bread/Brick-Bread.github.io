@@ -1,9 +1,7 @@
 import { defineConfig } from "vite";
 import { headCss, render } from "./src/render";
 
-// LIVE=1 builds the copy served at brick-bread.me/ (see scripts/publish-live.mjs);
-// otherwise it builds the gallery copy at /designs/wallpaper/.
-const live = process.env.LIVE === "1";
+// Builds the site served at brick-bread.me/; scripts/publish-live.mjs copies it into the repo root.
 
 const liveHead = `<link rel="canonical" href="https://brick-bread.me/" />
     <meta property="og:type" content="website" />
@@ -26,8 +24,7 @@ export default defineConfig({
         order: "pre",
         handler: (html) => {
           let out = html.replace("<!--SCHEME-->", headCss()).replace("<!--CONTENT-->", render());
-          if (live)
-            out = out
+          out = out
               .replace('<meta name="robots" content="noindex" />', liveHead)
               .replace("<title>brick_bread — Wallpaper</title>", "<title>brick_bread</title>");
           return out;
@@ -36,7 +33,7 @@ export default defineConfig({
     },
   ],
   build: {
-    outDir: live ? "../../.live-build" : "../../designs/wallpaper",
+    outDir: "../../.live-build",
     emptyOutDir: true,
     target: "es2022",
     assetsInlineLimit: 0,

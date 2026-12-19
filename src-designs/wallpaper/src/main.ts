@@ -165,6 +165,8 @@ for (const b of $$<HTMLButtonElement>("[data-copy]")) {
     try {
       await navigator.clipboard.writeText(b.dataset.copy!);
       toast(b.dataset.copied || "Copied");
+      b.classList.add("copied");
+      window.setTimeout(() => b.classList.remove("copied"), 1600);
     } catch {
       toast(`Couldn't copy. It's ${b.dataset.copy}`);
     }

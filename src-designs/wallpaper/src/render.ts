@@ -157,7 +157,7 @@ export function render() {
         </div>
       </div>
       <figure class="hero-art">
-        <button type="button" class="art" data-open-picker aria-haspopup="dialog" aria-label="Change the wallpaper" style="--shape:${shapePolygon(w0.shape)}">
+        <button type="button" class="art" data-open-picker aria-haspopup="dialog" aria-label="Change the wallpaper" style="--shape:${shapePolygon(w0.shape)};--shape-0:${shapePolygon([w0.shape[0], 0])}">
           <img src="./w/${w0.file}-1000.webp" alt="${esc(w0.alt)}" width="1000" height="1000" style="object-position:${w0.focus}" />
         </button>
         <figcaption><span class="wall-name">${esc(w0.name)}</span><span class="wall-credit"></span><span class="wall-hint">The page takes its colours from this picture. Click it to pick another.</span></figcaption>
@@ -165,7 +165,7 @@ export function render() {
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-h">
-      <h2 id="projects-h">What I've made.</h2>
+      <h2 id="projects-h">What I've made<span class="dot">.</span></h2>
       <div class="server-grid">
       <article class="card feature">
         <img class="cover" src="./w/spawn-1200.webp" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" />
@@ -177,7 +177,7 @@ export function render() {
           <div class="chips" aria-label="Built with">${unstable.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
           <div class="card-actions">
             <button type="button" class="address" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}">
-              <code>${esc(address)}</code>${icon("content_copy")}<span class="vh">Copy the server address</span>
+              <code>${esc(address)}</code><span class="swap-icon">${icon("content_copy")}${icon("check")}</span><span class="vh">Copy the server address</span>
             </button>
             <a class="btn tonal" href="${esc(invite)}" rel="noopener">Join the Discord${icon("arrow_outward")}</a>
           </div>
@@ -212,7 +212,7 @@ export function render() {
     </section>
 
     <section id="work" class="section" aria-labelledby="work-h">
-      <h2 id="work-h">Work.</h2>
+      <h2 id="work-h">Work<span class="dot">.</span></h2>
       <ol class="timeline">
         ${exp
           .map(
@@ -238,14 +238,14 @@ export function render() {
     </section>
 
     <section id="tools" class="section" aria-labelledby="tools-h">
-      <h2 id="tools-h">What I use.</h2>
+      <h2 id="tools-h">What I use<span class="dot">.</span></h2>
       <div class="card tools">
         ${skills
           .map(
             ([k, list]) => `
         <div class="group">
           <h3>${esc(skillNames[k] ?? k)}</h3>
-          <ul class="chips">${list.map((s) => `<li class="chip">${esc(s)}</li>`).join("")}</ul>
+          <ul class="chips">${list.map((s, i) => `<li class="chip" style="--i:${i}">${esc(s)}</li>`).join("")}</ul>
         </div>`,
           )
           .join("")}
@@ -253,7 +253,7 @@ export function render() {
     </section>
 
     <section id="about" class="section about" aria-labelledby="about-h">
-      <h2 id="about-h">About me.</h2>
+      <h2 id="about-h">About me<span class="dot">.</span></h2>
       <div class="about-copy">
       <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))}</p>
       <p>The game box has 16 cores and 62 GB of RAM, and every game server on it runs in its own Docker container. I set that up, and I look after it.</p>

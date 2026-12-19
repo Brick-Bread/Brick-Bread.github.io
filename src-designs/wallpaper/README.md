@@ -16,12 +16,14 @@ the wallpaper in an M3 shape that morphs when it changes.
   originals in /root/portfolio-assets/web). The default scheme is baked into `<head>` at build.
 - Stack: Vite + vanilla TypeScript. Font: Google Sans Flex only (the wght+ROND latin subset,
   71 KB, OFL). Icons: Material Symbols Rounded, inlined at build.
-- Motion: spring easings via `linear()`; shape morphs on buttons, swatches and the hero;
-  re-theming is a circular View Transition from the control you pressed. All of it is off
-  under `prefers-reduced-motion`.
-- Build: `node ../shared/gen-data.mjs && npm install && npm run build` → `../../designs/wallpaper/`.
-- **This is the live site.** `npm run build:live` builds with `LIVE=1` (indexable, canonical and
-  Open Graph tags, title "brick_bread") and `scripts/publish-live.mjs` copies it into the repo root
+- Motion: spring easings via `linear()`; shape morphs on buttons, cards, chips, swatches and the
+  hero (which morphs in from a circle on load); re-theming is a circular View Transition from the
+  control you pressed. Scroll-driven animations (`animation-timeline`, behind `@supports`) lift
+  cards into place, drop the heading dots, pop the chips and turn the hero shape as you scroll;
+  they only translate or scale, so nothing is hidden without them. All of it is off under
+  `prefers-reduced-motion`.
+- **This is the live site.** Build: `node ../shared/gen-data.mjs && npm install && npm run build`.
+  It builds with canonical and Open Graph tags and `scripts/publish-live.mjs` copies it into the repo root
   (`index.html`, `assets/`, `fonts/`, `w/`). `og.png` at the root is a 1200×630 capture of the page.
   The old terminal portfolio lives at `/terminal/` and still reads `/data.js`.
 - The default wallpaper is brick_bread's skin. The picker opens from the hero picture only.
