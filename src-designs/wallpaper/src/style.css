@@ -939,18 +939,13 @@ h2 {
   font-size: 0.8125rem;
   align-self: start;
 }
-.gauge path {
-  fill: none;
-  stroke-width: 12;
-  stroke-linecap: round;
+.regions circle {
+  fill: var(--md-primary);
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.gauge .track {
-  stroke: var(--md-secondary-container);
-}
-.gauge .fill {
-  stroke: var(--md-primary);
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--v));
+.regions circle:nth-child(3n) {
+  fill: var(--md-tertiary);
 }
 .bars rect {
   fill: var(--md-tertiary);
@@ -1483,13 +1478,13 @@ h1 .dot {
     animation-range: entry 0% cover 40%;
   }
 
-  @keyframes gauge-fill {
-    from { stroke-dashoffset: 100; }
+  @keyframes dot-in {
+    from { scale: 0; }
   }
-  .gauge .fill {
-    animation: gauge-fill linear both;
+  .regions circle {
+    animation: dot-in linear both;
     animation-timeline: view();
-    animation-range: entry 20% cover 45%;
+    animation-range: entry calc(5% + var(--i) * 0.8%) cover calc(20% + var(--i) * 0.6%);
   }
 
   @keyframes bar-grow {

@@ -234,6 +234,38 @@ async function players() {
 }
 players();
 
+/* ---------- Discord members, live from the public invite ---------- */
+
+async function discordCount() {
+  const big = document.querySelector<HTMLElement>('[data-discord="members"]');
+  const sub = document.querySelector<HTMLElement>('[data-discord="sub"]');
+  if (!big || !sub) return;
+  const KEY_D = "bb-discord";
+  type Seen = { members: number; online: number; at: number };
+  let seen: Seen | null = null;
+  try {
+    const c = JSON.parse(sessionStorage.getItem(KEY_D) || "null");
+    if (c && Date.now() - c.at < 5 * 60_000) seen = c;
+  } catch {}
+  if (!seen) {
+    try {
+      const res = await fetch("https://discord.com/api/v10/invites/joinunstable?with_counts=true");
+      if (!res.ok) return;
+      const d = await res.json();
+      if (typeof d.approximate_member_count !== "number") return;
+      seen = { members: d.approximate_member_count, online: d.approximate_presence_count ?? 0, at: Date.now() };
+      sessionStorage.setItem(KEY_D, JSON.stringify(seen));
+    } catch {
+      return; // keep the dated figure that's already on the page
+    }
+  }
+  const mins = Math.round((Date.now() - seen.at) / 60_000);
+  const when = mins < 1 ? "right now" : `${mins} minute${mins === 1 ? "" : "s"} ago`;
+  big.textContent = seen.members.toLocaleString("en-GB");
+  sub.textContent = `${seen.online.toLocaleString("en-GB")} online ${when}.`;
+}
+discordCount();
+
 /* ---------- scroll-driven animation where CSS can't do it (Firefox) ---------- */
 
 if (!CSS.supports("animation-timeline: view()") && !reduce.matches) startScrollFallback();

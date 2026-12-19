@@ -7,7 +7,7 @@ window.PORTFOLIO = {
   // Shown next to the ASCII banner, neofetch style.
   info: [
     ["Role", "Co-owner & Lead Developer, UnstableMC"],
-    ["Work", "Sales Representative, Sylant"],
+    ["Work", "Sales Manager, Sylant"],
     ["Stack", "Java, Python, Skript"],
     ["Host", "Debian 13 · 16 cores · 62 GB RAM · Docker"],
     ["Status", "Building UnstableMC, selling Sylant hosting"],
@@ -49,7 +49,7 @@ window.PORTFOLIO = {
   experience: [
     {
       when: "Dec 2026 – present",
-      title: "Sales Representative",
+      title: "Sales Manager",
       place: "Sylant",
       points: [
         "Help server owners choose the right Minecraft or VPS plan for what they're running.",

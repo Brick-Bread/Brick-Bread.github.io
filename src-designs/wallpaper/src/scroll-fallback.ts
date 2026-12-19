@@ -63,9 +63,9 @@ const SPECS: Spec[] = [
     range: () => [["entry", 0], ["cover", 0.4]],
   },
   {
-    sel: ".gauge .fill",
-    frames: [{ strokeDashoffset: "100" }, { strokeDashoffset: "0" }],
-    range: () => [["entry", 0.2], ["cover", 0.45]],
+    sel: ".regions circle",
+    frames: [{ scale: "0" }, { scale: "1" }],
+    range: (_el, i) => [["entry", 0.05 + i * 0.008], ["cover", 0.2 + i * 0.006]],
   },
   {
     sel: ".bars rect",
