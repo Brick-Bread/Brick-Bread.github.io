@@ -113,12 +113,13 @@ export function headCss() {
 export function render() {
   const w0 = WALLS[0];
   const exp = data.experience.filter((e) => e.place !== bricksmp.name); // brickSMP has its own card
-  const skills = data.skills as [string, string[]][];
+  const skills = [...(data.skills as [string, string[]][]), ["ai", ["Claude", "Claude Code"]] as [string, string[]]];
   const skillNames: Record<string, string> = {
     languages: "Languages",
     minecraft: "Minecraft",
     infra: "Infrastructure",
     web: "Web",
+    ai: "AI",
   };
 
   return `
@@ -169,6 +170,7 @@ export function render() {
 
     <section id="servers" class="section" aria-labelledby="servers-h">
       <h2 id="servers-h">Servers I've run.</h2>
+      <div class="server-grid">
       <article class="card feature">
         <img class="cover" src="./w/spawn-1200.webp" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" />
         <div class="card-body">
@@ -193,6 +195,7 @@ export function render() {
           <p>${esc(bricksmp.description)}</p>
         </div>
       </article>
+      </div>
     </section>
 
     <section id="work" class="section" aria-labelledby="work-h">
@@ -238,9 +241,12 @@ export function render() {
 
     <section id="about" class="section about" aria-labelledby="about-h">
       <h2 id="about-h">About me.</h2>
+      <div class="about-copy">
       <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))}</p>
       <p>The game box has 16 cores and 62 GB of RAM, and every game server on it runs in its own Docker container. I set that up, and I look after it.</p>
+      <p>I'm good at working with Claude. I use it for a lot of what I build, this page included.</p>
       <p>Email is the best way to reach me: <a href="${esc(email[2] ?? "")}">${esc(email[1])}</a>. I'm also <a href="${esc(github[2] ?? "")}" rel="noopener">Brick-Bread on GitHub</a> and ${esc(discord[1])} on Discord.</p>
+      </div>
       <footer class="colophon">
         <p>Set in Google Sans Flex. Colours are worked out in your browser from the wallpaper you pick, the same way Android does it. The Far Lands shot is footage by ezals for UnstableMC.</p>
         <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>

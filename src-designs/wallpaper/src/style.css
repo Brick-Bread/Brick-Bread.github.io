@@ -138,9 +138,7 @@ img {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
   gap: 0 48px;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 16px 32px 16px 16px;
+  padding: 16px 48px 16px 16px;
 }
 
 .rail {
@@ -336,7 +334,8 @@ img {
 
 main {
   padding: 56px 0 96px;
-  max-width: 880px;
+  width: 100%;
+  max-width: 1640px;
   outline: none;
 }
 
@@ -714,7 +713,7 @@ h2 {
   font-size: 1.0625rem;
   line-height: 1.65;
 }
-.about > p + p {
+.about-copy > p + p {
   margin-top: 16px;
 }
 .colophon {
@@ -992,6 +991,109 @@ h2 {
   }
   to {
     clip-path: circle(150vmax at var(--vx, 50%) var(--vy, 50%));
+  }
+}
+
+/* ---------- wide screens: spread out instead of sitting in a column ---------- */
+
+@media (min-width: 1200px) {
+  .shell {
+    gap: 0 64px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    min-height: min(78vh, 760px);
+    gap: 64px;
+  }
+  h1 {
+    font-size: clamp(4.5rem, 6.2vw, 8rem);
+  }
+  .role {
+    font-size: clamp(1.375rem, 1.6vw, 1.875rem);
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.25vw, 1.375rem);
+  }
+  .hero-art {
+    width: min(100%, 600px);
+  }
+  .server-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .server-grid .card + .card {
+    margin-top: 0;
+  }
+  .small {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    padding: 24px 16px 16px;
+  }
+  .small .year {
+    margin-left: 12px;
+  }
+  .timeline > li {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr);
+    gap: 8px 40px;
+    padding: 28px 32px;
+  }
+  .t-head {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 12px;
+    grid-row: 1 / span 2;
+  }
+  .points {
+    margin-top: 0;
+  }
+  .media {
+    margin-top: 12px;
+  }
+  .tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 32px;
+  }
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    gap: 0 64px;
+    align-items: start;
+  }
+  .about h2 {
+    grid-column: 1 / -1;
+  }
+  .about-copy p {
+    font-size: 1.1875rem;
+  }
+  .colophon {
+    margin-top: 0;
+    padding: 24px 28px;
+    border-top: 0;
+    border-radius: 28px;
+    background: var(--md-surface-container-low);
+  }
+}
+
+@media (min-width: 1600px) {
+  .tools {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .feature .cover {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+  .feature .card-body {
+    padding: 24px 28px;
+    align-self: center;
   }
 }
 
