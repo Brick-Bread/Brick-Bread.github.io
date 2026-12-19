@@ -261,7 +261,7 @@ export function render() {
       <p>Email is the best way to reach me: <a href="${esc(email[2] ?? "")}">${esc(email[1])}</a>. I'm also <a href="${esc(github[2] ?? "")}" rel="noopener">Brick-Bread on GitHub</a> and ${esc(discord[1])} on Discord.</p>
       </div>
       <footer class="colophon">
-        <p>Set in Google Sans Flex. Colours are worked out in your browser from the wallpaper you pick, the same way Android does it. The Far Lands shot is footage by ezals for UnstableMC.</p>
+        <p>Set in Google Sans Flex. Colours are worked out in your browser from the wallpaper you pick, the same way Android does it. The other wallpapers are UnstableMC's: the key art, and trailer footage by ezals.</p>
         <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
       </footer>
     </section>

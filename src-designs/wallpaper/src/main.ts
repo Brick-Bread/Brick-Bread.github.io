@@ -1,11 +1,12 @@
 import "./style.css";
 import { schemeCss, swatch, type Style } from "./scheme";
 import { WALLS, shapePolygon, type Wall } from "./walls";
+import { startScrollFallback } from "./scroll-fallback";
 
 type Mode = "system" | "light" | "dark";
 type State = { wall: string; seed: string; style: Style; mode: Mode; custom?: boolean };
 
-const KEY = "bb-wallpaper-2";
+const KEY = "bb-wallpaper-3";
 const root = document.documentElement;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
@@ -192,3 +193,7 @@ const io = new IntersectionObserver(
   { threshold: [0, 0.25, 0.5, 1], rootMargin: "-10% 0px -45% 0px" },
 );
 for (const s of sections) io.observe(s);
+
+/* ---------- scroll-driven animation where CSS can't do it (Firefox) ---------- */
+
+if (!CSS.supports("animation-timeline: view()") && !reduce.matches) startScrollFallback();

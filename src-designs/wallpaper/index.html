@@ -12,7 +12,7 @@
     <script>
       // Restore a saved wallpaper scheme before first paint.
       try {
-        var p = JSON.parse(localStorage.getItem("bb-wallpaper-2") || "null");
+        var p = JSON.parse(localStorage.getItem("bb-wallpaper-3") || "null");
         if (p && p.css) document.getElementById("scheme").textContent = p.css;
         if (p && (p.mode === "light" || p.mode === "dark")) document.documentElement.dataset.mode = p.mode;
       } catch (e) {}

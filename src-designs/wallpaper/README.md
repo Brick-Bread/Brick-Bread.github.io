@@ -1,9 +1,10 @@
 # Wallpaper
 
 A Material 3 Expressive page, laid out like harry-w.dev: a sticky profile and navigation
-rail on the left, then overview, servers, work, tools and about. Every colour on it is a
-Material You role (`--md-*`) generated from a wallpaper: the UnstableMC banner, brick_bread's
-skin, the spawn, the Far Lands (footage: ezals / UnstableMC) or a city build. The hero shows
+rail on the left, then overview, projects, work, tools and about. Every colour on it is a
+Material You role (`--md-*`) generated from a wallpaper: brick_bread's skin (the default), the
+UnstableMC Lorebook key art, or trailer shots of the capital, the spawn and the amplified plains
+(footage: ezals / UnstableMC). The hero shows
 the wallpaper in an M3 shape that morphs when it changes.
 
 - "Wallpaper and style" opens a bottom sheet like Android's picker: five wallpapers, up to

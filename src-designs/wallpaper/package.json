@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "mcu": "rolldown node_modules/@material/material-color-utilities/index.js --file scripts/mcu.gen.mjs --format esm",
-    "seeds": "node scripts/seeds.mjs /root/portfolio-assets/web/brand-unstablemc-wallpaper.webp /root/portfolio-assets/web/brand-brick-bread-pfp.webp /root/portfolio-assets/web/build-spawn-towers.webp /root/portfolio-assets/web/clip-farlands_broll-poster.webp /root/portfolio-assets/web/build-iso-city.webp",
+    "seeds": "node scripts/seeds.mjs /root/portfolio-assets/web/brand-brick-bread-pfp.webp /root/portfolio-assets/web/promo-lorebook-city.webp /root/portfolio-assets/web/clip-capitalcity_broll-poster.webp /root/portfolio-assets/web/clip-spawn_broll-poster.webp /root/portfolio-assets/web/clip-amplified_plains_broll-poster.webp",
     "dev": "npm run mcu && vite",
     "build": "npm run mcu && tsc --noEmit && vite build && node scripts/publish-live.mjs"
   },

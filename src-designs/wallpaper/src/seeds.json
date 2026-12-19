@@ -1,32 +1,32 @@
 {
-  "brand-unstablemc-wallpaper": [
-    "#7d40c9",
-    "#3ec672",
-    "#252c33",
-    "#9e7f84"
-  ],
   "brand-brick-bread-pfp": [
     "#191031",
     "#161c21",
-    "#af467d",
-    "#18223c"
+    "#ae457d",
+    "#18223d"
   ],
-  "build-spawn-towers": [
-    "#a4cefd",
-    "#528a45",
-    "#5f387e",
-    "#463826"
+  "promo-lorebook-city": [
+    "#57b1f0",
+    "#16fd11",
+    "#58a2aa",
+    "#162790"
   ],
-  "clip-farlands_broll-poster": [
-    "#407e88",
-    "#5e432d",
-    "#98b5f9",
-    "#47512f"
+  "clip-capitalcity_broll-poster": [
+    "#e6d0a7",
+    "#a39ba2",
+    "#9f6154",
+    "#8b93ae"
   ],
-  "build-iso-city": [
-    "#34383b",
-    "#9b5329",
-    "#68998a",
-    "#726364"
+  "clip-spawn_broll-poster": [
+    "#adc9fc",
+    "#508835",
+    "#92171b",
+    "#7e5888"
+  ],
+  "clip-amplified_plains_broll-poster": [
+    "#9c5a1e",
+    "#499b2a",
+    "#8cb0fa",
+    "#757d80"
   ]
 }
