@@ -235,7 +235,7 @@ export function render() {
         </div>
         <div class="notch-demo" aria-hidden="true">
           <div class="desk">
-            <div class="pill open">
+            <div class="np-pill open">
               <div class="pill-closed"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="pill-time">25:00</span></div>
               <div class="pill-open">
                 <div class="tile music"><span class="label">Now playing</span><span class="art-sq"></span><span class="bar"><i></i></span><span class="controls"><b></b><b class="play"></b><b></b></span></div>

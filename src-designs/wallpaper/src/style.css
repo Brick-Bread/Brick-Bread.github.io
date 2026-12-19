@@ -651,7 +651,7 @@ h2 {
     radial-gradient(100% 80% at 90% 10%, var(--md-primary-container), transparent 65%),
     var(--md-secondary-container);
 }
-.pill {
+.np-pill {
   --ink: #ececf1;
   position: absolute;
   top: 12px;
@@ -669,7 +669,7 @@ h2 {
     height 700ms var(--spring-slow),
     border-radius 700ms var(--spring-slow);
 }
-.pill.open {
+.np-pill.open {
   width: min(calc(100% - 24px), 540px);
   height: 196px;
   border-radius: 28px;
@@ -683,7 +683,7 @@ h2 {
   padding: 0 16px;
   transition: opacity 200ms linear;
 }
-.pill.open .pill-closed {
+.np-pill.open .pill-closed {
   opacity: 0;
 }
 .pill-time {
@@ -724,7 +724,7 @@ h2 {
     opacity 200ms linear,
     translate 500ms var(--spring-fast);
 }
-.pill.open .pill-open {
+.np-pill.open .pill-open {
   opacity: 1;
   translate: 0 0;
   transition-delay: 250ms;
@@ -1967,7 +1967,7 @@ h1 .dot {
   .desk {
     height: 340px;
   }
-  .pill.open {
+  .np-pill.open {
     height: 300px;
   }
   .pill-open {

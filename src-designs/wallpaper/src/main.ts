@@ -268,7 +268,7 @@ discordCount();
 
 /* ---------- Notch drawing: closed until it scrolls into view, then it opens ---------- */
 
-const pill = document.querySelector<HTMLElement>(".notch-demo .pill");
+const pill = document.querySelector<HTMLElement>(".notch-demo .np-pill");
 if (pill && !reduce.matches && "IntersectionObserver" in window) {
   pill.classList.remove("open");
   const io = new IntersectionObserver(
