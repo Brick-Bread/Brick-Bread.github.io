@@ -878,6 +878,22 @@ h2 {
   font-size: 0.875rem;
   color: var(--md-on-surface-variant);
 }
+.promo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.promo .i {
+  width: 16px;
+  height: 16px;
+}
 .place-note {
   margin-top: 2px;
   font-size: 0.8125rem;

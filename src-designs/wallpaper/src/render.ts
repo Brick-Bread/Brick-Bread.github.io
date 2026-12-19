@@ -256,7 +256,7 @@ export function render() {
             (e, i) => `
         <li class="${i < 2 ? "now" : ""}">
           <div class="t-head">
-            <div><h3>${esc(e.title)}</h3><p class="place">${esc(e.place)}</p>${e.place === "Sylant" ? `<p class="place-note">A Minecraft and VPS hosting company.</p>` : ""}</div>
+            <div><h3>${esc(e.title)}</h3><p class="place">${esc(e.place)}</p>${e.place === "Sylant" ? `<p class="place-note">A Minecraft and VPS hosting company.</p><p class="promo">${icon("trending_up")}Promoted from sales representative</p>` : ""}</div>
             <p class="t-date">${esc(e.when)}</p>
           </div>
           <ul class="points">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
