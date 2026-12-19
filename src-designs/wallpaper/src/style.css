@@ -2389,3 +2389,44 @@ main > section {
     }
   }
 }
+
+/* ---------- page transitions: the next page waits smaller and dimmed, then grows in ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (min-height: 640px) {
+    main > section {
+      view-timeline: --page block;
+    }
+    @keyframes deck {
+      entry 0% {
+        scale: 0.86;
+        opacity: 0.25;
+        filter: blur(2px);
+      }
+      entry 100% {
+        scale: 1;
+        opacity: 1;
+        filter: blur(0);
+      }
+      exit 0% {
+        scale: 1;
+        opacity: 1;
+        filter: blur(0);
+      }
+      exit 100% {
+        scale: 0.86;
+        opacity: 0.25;
+        filter: blur(2px);
+      }
+    }
+    main > section > * {
+      animation: deck linear both;
+      animation-timeline: --page;
+      transform-origin: 50% 50%;
+    }
+    /* the hero picture already turns with scroll; give its frame the deck motion instead */
+    main > section.hero > * {
+      animation-range: normal;
+    }
+  }
+}
