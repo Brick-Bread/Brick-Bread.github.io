@@ -311,19 +311,23 @@ img {
 .rail-tools .icon-btn {
   background: var(--md-surface-container-highest);
 }
+.mode > span {
+  display: grid;
+  place-items: center;
+}
 .mode .to-light,
 :root[data-mode="dark"] .mode .to-dark {
   display: none;
 }
 :root[data-mode="dark"] .mode .to-light {
-  display: block;
+  display: grid;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode="light"]) .mode .to-dark {
     display: none;
   }
   :root:not([data-mode="light"]) .mode .to-light {
-    display: block;
+    display: grid;
   }
 }
 
