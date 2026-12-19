@@ -233,10 +233,17 @@ export function render() {
             <a class="btn text" href="https://brick-bread.github.io/WNotch" rel="noopener">Notch's site</a>
           </div>
         </div>
-        <div class="shots">
-          <figure class="shot-glass"><img src="./w/notch-glass.webp" width="642" height="300" loading="lazy" alt="Notch opened with the smoked glass theme: an agents row showing OpenChamber, a Pomodoro timer, and the date" /><figcaption>The glass theme, 2 Nov 2026</figcaption></figure>
-          <figure class="shot-claude"><img src="./w/notch-claude.webp" width="900" height="515" loading="lazy" alt="Notch's Terminal tab running Claude Code, with buttons to open more Claude, Codex or shell tabs" /><figcaption>Claude Code in Notch's terminal tab, 1 Oct 2026</figcaption></figure>
-          <figure class="shot-server"><img src="./w/notch-server.webp" width="900" height="150" loading="lazy" alt="A Notch tab for the brickSMP server: running, 14% CPU, 2.8 of 12 GB memory, 3.1 of 20 GB disk, up 9 h 24 min" /><figcaption>brickSMP's server tab, 2 Oct 2026</figcaption></figure>
+        <div class="notch-demo" aria-hidden="true">
+          <div class="desk">
+            <div class="pill open">
+              <div class="pill-closed"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="pill-time">25:00</span></div>
+              <div class="pill-open">
+                <div class="tile music"><span class="label">Now playing</span><span class="art-sq"></span><span class="bar"><i></i></span><span class="controls"><b></b><b class="play"></b><b></b></span></div>
+                <div class="tile timer"><span class="label">Timer</span><span class="big-t">25:00</span><span class="chips-row"><em>Pomodoro</em><em>5 min</em><em>15 min</em></span></div>
+                <div class="tile agents"><span class="label">Agents</span><span class="agent"><span class="dot-live"></span>Claude Code</span><span class="agent"><span class="dot-idle"></span>Codex</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </article>
     </section>
@@ -249,14 +256,27 @@ export function render() {
             (e, i) => `
         <li class="${i < 2 ? "now" : ""}">
           <div class="t-head">
-            <div><h3>${esc(e.title)}</h3><p class="place">${esc(e.place)}</p></div>
+            <div><h3>${esc(e.title)}</h3><p class="place">${esc(e.place)}</p>${e.place === "Sylant" ? `<p class="place-note">A Minecraft and VPS hosting company.</p>` : ""}</div>
             <p class="t-date">${esc(e.when)}</p>
           </div>
           <ul class="points">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
           ${
             e.place === "UnstableMC"
-              ? `<div class="media">
-            <figure><img src="./w/hall-1000.webp" width="1000" height="489" loading="lazy" alt="A domed hall on UnstableMC seen from above during a KitPvP event, with the event scoreboard on screen" /><figcaption>A KitPvP event on UnstableMC, 29 Oct 2026</figcaption></figure>
+              ? `<div class="plugins">
+            <p class="plugins-lead"><strong>75 plugins</strong> in the UnstableMC repo, written with Claude Code. A few of them:</p>
+            <ul>
+              ${[
+                ["UnstableKoth", "King of the Hill with a timer that adds up across captures. It replaced LxKoth."],
+                ["UnstableJobs", "Seven jobs with levels 1 to 50, plus three daily quests."],
+                ["UnstableTranslate", "Translates chat into your language, under the original, only for you."],
+                ["UnstableLootDrops", "A glowing loot chest lands every 90 minutes, away from player bases."],
+                ["UnstableVillagers", "Stops villagers losing their trades on Folia."],
+                ["UnstableBedrockNet", "A Geyser extension that tunes Bedrock connections so they stop timing out."],
+              ]
+                .map(([n, d], i) => `<li style="--i:${i}"><strong>${n}</strong><span>${d}</span></li>`)
+                .join("")}
+            </ul>
+            <p class="plugins-foot">Before the 14 Nov launch I moved the SMP to Canvas, a Folia fork, and ported every Skript script to Java.</p>
           </div>`
               : ""
           }
