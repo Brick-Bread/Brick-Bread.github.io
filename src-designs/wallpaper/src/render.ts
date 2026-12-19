@@ -111,11 +111,9 @@ export function render() {
   const w0 = WALLS[0];
   const exp = data.experience.filter((e) => e.place !== bricksmp.name); // brickSMP is a line in the UnstableMC card
   const skills = [...(data.skills as [string, string[]][]).flatMap(([, l]) => l), "Claude Code"];
-  const plugins: [string, string][] = [
-    ["UnstableKoth", "King of the Hill with a timer that adds up across captures."],
-    ["UnstableTranslate", "Translates chat into your language, only for you."],
-    ["UnstableLootDrops", "A glowing loot chest lands every 90 minutes, away from bases."],
-  ];
+  const plugins = ["UnstableKoth", "UnstableJobs", "UnstableTranslate", "UnstableLootDrops", "UnstableCrates", "UnstableVillagers"];
+  const umcJob = exp.find((e) => e.place === "UnstableMC")!;
+  const sylantJob = exp.find((e) => e.place === "Sylant")!;
 
   return `
 <a class="skip" href="#main">Skip to content</a>
@@ -211,28 +209,34 @@ export function render() {
 
     <section id="experience" class="section" aria-labelledby="experience-h">
       <h2 id="experience-h">Experience<span class="dot">.</span></h2>
-      <ol class="timeline">
-        ${exp
-          .map(
-            (e) => `
-        <li class="now">
-          <div class="t-head">
-            <div><h3>${esc(e.title)}</h3><p class="place">${esc(e.place)}</p>${e.place === "Sylant" ? `<p class="promo">${icon("trending_up")}Promoted from sales representative</p>` : ""}</div>
-            <p class="t-date">${esc(e.when)}</p>
-          </div>
-          <p class="points">${esc(e.points[0])}</p>
-          ${
-            e.place === "UnstableMC"
-              ? `<div class="plugins">
-            <p class="plugins-lead"><strong>75 plugins</strong> so far, written with Claude Code. Three of them:</p>
-            <ul>${plugins.map(([n, d], i) => `<li style="--i:${i}"><strong>${n}</strong><span>${d}</span></li>`).join("")}</ul>
-          </div>`
-              : ""
-          }
-        </li>`,
-          )
-          .join("")}
+      <ol class="xp-line" aria-label="Timeline">
+        <li style="--i:0"><span class="xp-when">2024</span><span class="xp-what">Started brickSMP, my first server</span></li>
+        <li style="--i:1"><span class="xp-when">Sep 2026</span><span class="xp-what">Co-owner of UnstableMC</span></li>
+        <li style="--i:2"><span class="xp-when">14 Nov 2026</span><span class="xp-what">SMP launch, 58 online at once</span></li>
+        <li style="--i:3"><span class="xp-when">Dec 2026</span><span class="xp-what">Joined Sylant, now sales manager</span></li>
       </ol>
+      <div class="xp-grid">
+        <article class="xp xp-umc">
+          <img class="xp-logo" src="./w/unstablemc-logo.webp" width="520" height="160" alt="UnstableMC" loading="lazy" />
+          <div class="xp-head">
+            <h3>${esc(umcJob.title)}</h3>
+            <p class="xp-date">${esc(umcJob.when)}</p>
+          </div>
+          <p class="xp-text">${esc(umcJob.points[0])} ${esc(umcJob.points[1] ?? "")}</p>
+          <div class="xp-count"><span class="xp-num">75</span><span>plugins so far, written with Claude Code</span></div>
+          <ul class="xp-plugins" aria-label="Some of the plugins">${plugins.map((n, i) => `<li style="--i:${i}">${n}</li>`).join("")}</ul>
+        </article>
+        <article class="xp xp-sylant">
+          <span class="xp-badge" aria-hidden="true" style="clip-path:${shapePolygon([8, 0.09])}">${icon("storefront")}</span>
+          <div class="xp-head">
+            <h3>${esc(sylantJob.title)}</h3>
+            <p class="xp-date">${esc(sylantJob.when)}</p>
+          </div>
+          <p class="xp-place">Sylant, a Minecraft and VPS hosting company</p>
+          <p class="promo">${icon("trending_up")}Promoted from sales representative</p>
+          <p class="xp-text">${esc(sylantJob.points[0])}</p>
+        </article>
+      </div>
     </section>
 
     <section id="about" class="section about" aria-labelledby="about-h">
