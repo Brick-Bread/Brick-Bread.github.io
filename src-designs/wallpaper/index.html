@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,6 +15,7 @@
         var p = JSON.parse(localStorage.getItem("bb-wallpaper-3") || "null");
         if (p && p.css) document.getElementById("scheme").textContent = p.css;
         if (p && (p.mode === "light" || p.mode === "dark")) document.documentElement.dataset.mode = p.mode;
+        if (p && p.mode === "system") delete document.documentElement.dataset.mode;
       } catch (e) {}
     </script>
   </head>

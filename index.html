@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,10 +25,11 @@
         var p = JSON.parse(localStorage.getItem("bb-wallpaper-3") || "null");
         if (p && p.css) document.getElementById("scheme").textContent = p.css;
         if (p && (p.mode === "light" || p.mode === "dark")) document.documentElement.dataset.mode = p.mode;
+        if (p && p.mode === "system") delete document.documentElement.dataset.mode;
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-B318TlNo.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cm3qgTWu.css">
+    <script type="module" crossorigin src="./assets/index-BIFtNlg5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-dse_scVj.css">
   </head>
   <body>
 
@@ -44,6 +45,13 @@
   <nav class="rail-nav" aria-label="Sections">
     <a href="#top" class="nav-item" aria-current="location"><span class="pill"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M220-180h150v-220q0-12.75 8.63-21.38Q387.25-430 400-430h160q12.75 0 21.38 8.62Q590-412.75 590-400v220h150v-390L480-765 220-570v390Zm-60 0v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H560q-12.75 0-21.37-8.63Q530-137.25 530-150v-220H430v220q0 12.75-8.62 21.37Q412.75-120 400-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Zm320-293Z"/></svg></span><span class="nav-label">Overview</span></a><a href="#projects" class="nav-item"><span class="pill"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M286.88-717q-20.88 0-35.38 14.62-14.5 14.62-14.5 35.5 0 20.88 14.62 35.38 14.62 14.5 35.5 14.5 20.88 0 35.38-14.62 14.5-14.62 14.5-35.5 0-20.88-14.62-35.38-14.62-14.5-35.5-14.5Zm0 414q-20.88 0-35.38 14.62-14.5 14.62-14.5 35.5 0 20.88 14.62 35.38 14.62 14.5 35.5 14.5 20.88 0 35.38-14.62 14.5-14.62 14.5-35.5 0-20.88-14.62-35.38-14.62-14.5-35.5-14.5ZM154-839h651q16 0 25.5 9.5t9.5 25.81V-535q0 17.42-9.5 29.21T805-494H154q-15 0-24.5-11.79T120-535v-268.69q0-16.31 9.5-25.81T154-839Zm26 60v225h600v-225H180Zm-26 353h647q15 0 27 12.5t12 28.53V-121q0 20-12 30.5T801-80H159q-16 0-27.5-10.5T120-121v-263.97q0-16.03 9.5-28.53T154-426Zm26 60v226h600v-226H180Zm0-413v225-225Zm0 413v226-226Z"/></svg></span><span class="nav-label">Projects</span></a><a href="#work" class="nav-item"><span class="pill"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M140-120q-24 0-42-18t-18-42v-480q0-24 18-42t42-18h180v-100q0-24 18-42t42-18h200q24 0 42 18t18 42v100h180q24 0 42 18t18 42v480q0 24-18 42t-42 18H140Zm0-60h680v-480H140v480Zm240-540h200v-100H380v100ZM140-180v-480 480Z"/></svg></span><span class="nav-label">Work</span></a><a href="#tools" class="nav-item"><span class="pill"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m166-482 176 176q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L101-461q-5-5-7-10t-2-11q0-6 2-11t7-10l200-200q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L166-482Zm628 0L618-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l197 197q5 5 7 10t2 11q0 6-2 11t-7 10L659-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l177-177Z"/></svg></span><span class="nav-label">Tools</span></a><a href="#about" class="nav-item"><span class="pill"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-220v-34q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v34q0 25-17.5 42.5T740-160H220q-25 0-42.5-17.5T160-220Zm60 0h520v-34q0-16-9.5-30.5T707-306q-64-31-117-42.5T480-360q-57 0-111 11.5T252-306q-14 7-23 21.5t-9 30.5v34Zm324.5-346.5Q570-592 570-631t-25.5-64.5Q519-721 480-721t-64.5 25.5Q390-670 390-631t25.5 64.5Q441-541 480-541t64.5-25.5ZM480-631Zm0 411Z"/></svg></span><span class="nav-label">About</span></a>
   </nav>
+    <section class="now-card" aria-labelledby="now-h">
+      <h2 id="now-h">Right now</h2>
+      <ul>
+        <li><span class="pulse" aria-hidden="true"></span><span><strong>UnstableMC</strong>Co-owner, lead developer</span></li>
+        <li><span class="pulse" aria-hidden="true"></span><span><strong>Sylant</strong>Sales</span></li>
+      </ul>
+    </section>
     <div class="rail-foot">
       <ul class="links">
         <li><a href="mailto:brick_bbread@proton.me"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm680-525L496-473q-4 2-7.5 3.5T480-468q-5 0-8.5-1.5T464-473L140-685v465h680v-465ZM480-522l336-218H145l335 218ZM140-685v7-39.32.73V-740v23-.91V-678v-7 465-465Z"/></svg><span>Email</span></a></li>
@@ -83,6 +91,9 @@
           <a class="btn filled" href="mailto:brick_bbread@proton.me"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm680-525L496-473q-4 2-7.5 3.5T480-468q-5 0-8.5-1.5T464-473L140-685v465h680v-465ZM480-522l336-218H145l335 218ZM140-685v7-39.32.73V-740v23-.91V-678v-7 465-465Z"/></svg>Email me</a>
           <a class="btn text" href="#projects">See what I've made</a>
         </div>
+        <button type="button" class="live-chip" data-copy="play.unstablemc.gg" data-copied="Copied play.unstablemc.gg" hidden>
+          <span class="pulse" aria-hidden="true"></span><span class="live-text"></span><span class="swap-icon"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></svg><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg></span>
+        </button>
       </div>
       <figure class="hero-art">
         <button type="button" class="art" data-open-picker aria-haspopup="dialog" aria-label="Change the wallpaper" style="--shape:polygon(100.00% 50.00%,99.51% 53.25%,98.14% 56.34%,96.12% 59.17%,93.79% 61.73%,91.53% 64.10%,89.61% 66.41%,88.21% 68.84%,87.32% 71.54%,86.78% 74.58%,86.35% 77.89%,85.70% 81.31%,84.59% 84.59%,82.84% 87.44%,80.42% 89.64%,77.43% 91.05%,74.07% 91.70%,70.58% 91.74%,67.17% 91.46%,63.99% 91.20%,61.06% 91.26%,58.32% 91.84%,55.66% 92.99%,52.92% 94.56%,50.00% 96.30%,46.86% 97.83%,43.57% 98.81%,40.26% 98.97%,37.09% 98.17%,34.22% 96.48%,31.74% 94.08%,29.63% 91.30%,27.78% 88.49%,25.99% 85.93%,24.05% 83.82%,21.79% 82.17%,19.12% 80.88%,16.09% 79.74%,12.89% 78.48%,9.80% 76.86%,7.13% 74.75%,5.16% 72.11%,4.07% 69.03%,3.85% 65.67%,4.36% 62.23%,5.30% 58.89%,6.34% 55.75%,7.12% 52.81%,7.41% 50.00%,7.12% 47.19%,6.34% 44.25%,5.30% 41.11%,4.36% 37.77%,3.85% 34.33%,4.07% 30.97%,5.16% 27.89%,7.13% 25.25%,9.80% 23.14%,12.89% 21.52%,16.09% 20.26%,19.12% 19.12%,21.79% 17.83%,24.05% 16.18%,25.99% 14.07%,27.78% 11.51%,29.63% 8.70%,31.74% 5.92%,34.22% 3.52%,37.09% 1.83%,40.26% 1.03%,43.57% 1.19%,46.86% 2.17%,50.00% 3.70%,52.92% 5.44%,55.66% 7.01%,58.32% 8.16%,61.06% 8.74%,63.99% 8.80%,67.17% 8.54%,70.58% 8.26%,74.07% 8.30%,77.43% 8.95%,80.42% 10.36%,82.84% 12.56%,84.59% 15.41%,85.70% 18.69%,86.35% 22.11%,86.78% 25.42%,87.32% 28.46%,88.21% 31.16%,89.61% 33.59%,91.53% 35.90%,93.79% 38.27%,96.12% 40.83%,98.14% 43.66%,99.51% 46.75%);--shape-0:polygon(100.00% 50.00%,99.89% 53.27%,99.57% 56.53%,99.04% 59.75%,98.30% 62.94%,97.35% 66.07%,96.19% 69.13%,94.84% 72.11%,93.30% 75.00%,91.57% 77.78%,89.67% 80.44%,87.59% 82.97%,85.36% 85.36%,82.97% 87.59%,80.44% 89.67%,77.78% 91.57%,75.00% 93.30%,72.11% 94.84%,69.13% 96.19%,66.07% 97.35%,62.94% 98.30%,59.75% 99.04%,56.53% 99.57%,53.27% 99.89%,50.00% 100.00%,46.73% 99.89%,43.47% 99.57%,40.25% 99.04%,37.06% 98.30%,33.93% 97.35%,30.87% 96.19%,27.89% 94.84%,25.00% 93.30%,22.22% 91.57%,19.56% 89.67%,17.03% 87.59%,14.64% 85.36%,12.41% 82.97%,10.33% 80.44%,8.43% 77.78%,6.70% 75.00%,5.16% 72.11%,3.81% 69.13%,2.65% 66.07%,1.70% 62.94%,0.96% 59.75%,0.43% 56.53%,0.11% 53.27%,0.00% 50.00%,0.11% 46.73%,0.43% 43.47%,0.96% 40.25%,1.70% 37.06%,2.65% 33.93%,3.81% 30.87%,5.16% 27.89%,6.70% 25.00%,8.43% 22.22%,10.33% 19.56%,12.41% 17.03%,14.64% 14.64%,17.03% 12.41%,19.56% 10.33%,22.22% 8.43%,25.00% 6.70%,27.89% 5.16%,30.87% 3.81%,33.93% 2.65%,37.06% 1.70%,40.25% 0.96%,43.47% 0.43%,46.73% 0.11%,50.00% 0.00%,53.27% 0.11%,56.53% 0.43%,59.75% 0.96%,62.94% 1.70%,66.07% 2.65%,69.13% 3.81%,72.11% 5.16%,75.00% 6.70%,77.78% 8.43%,80.44% 10.33%,82.97% 12.41%,85.36% 14.64%,87.59% 17.03%,89.67% 19.56%,91.57% 22.22%,93.30% 25.00%,94.84% 27.89%,96.19% 30.87%,97.35% 33.93%,98.30% 37.06%,99.04% 40.25%,99.57% 43.47%,99.89% 46.73%)">
@@ -119,6 +130,19 @@
           <p>My first server, started after a server I used to play on shut down. It's what got me into Minecraft development.</p>
         </div>
       </article>
+      <article class="card stats" aria-labelledby="stats-h">
+        <h3 id="stats-h">UnstableMC in numbers</h3>
+        <div class="stat">
+          <svg class="gauge" viewBox="0 0 120 70" aria-hidden="true"><path class="track" d="M10 62 A50 50 0 0 1 110 62"/><path class="fill" d="M10 62 A50 50 0 0 1 110 62" pathLength="100" style="--v:100"/></svg>
+          <p><span class="big">20.00</span> TPS</p>
+          <p class="sub">The most a server can tick, at 0.63 MSPT. 28 Oct 2026</p>
+        </div>
+        <div class="stat">
+          <svg class="bars" viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="52" width="8" height="14" rx="3" style="--i:0"/><rect x="14" y="48" width="8" height="18" rx="3" style="--i:1"/><rect x="26" y="44" width="8" height="22" rx="3" style="--i:2"/><rect x="38" y="39" width="8" height="27" rx="3" style="--i:3"/><rect x="50" y="33" width="8" height="33" rx="3" style="--i:4"/><rect x="62" y="26" width="8" height="40" rx="3" style="--i:5"/><rect x="74" y="20" width="8" height="46" rx="3" style="--i:6"/><rect x="86" y="14" width="8" height="52" rx="3" style="--i:7"/><rect x="98" y="8" width="8" height="58" rx="3" style="--i:8"/><rect x="110" y="2" width="8" height="64" rx="3" style="--i:9"/></svg>
+          <p><span class="big">1,065</span> Discord members</p>
+          <p class="sub">Climbing since late October. 7 Nov 2026</p>
+        </div>
+      </article>
       </div>
       <article class="card notch">
         <div class="card-body">
@@ -139,7 +163,7 @@
       </article>
     </section>
 
-    <section id="work" class="section" aria-labelledby="work-h">
+    <section id="work" class="section band" aria-labelledby="work-h">
       <h2 id="work-h">Work<span class="dot">.</span></h2>
       <ol class="timeline">
         
@@ -159,7 +183,6 @@
           <ul class="points"><li>Write the network's custom plugins.</li><li>Run the self-hosted infrastructure it lives on.</li></ul>
           <div class="media">
             <figure><img src="./w/hall-1000.webp" width="1000" height="489" loading="lazy" alt="A domed hall on UnstableMC seen from above during a KitPvP event, with the event scoreboard on screen" /><figcaption>A KitPvP event on UnstableMC, 29 Oct 2026</figcaption></figure>
-            <figure class="stat"><img src="./w/stats-tps-bar-2026-10-28.webp" width="420" height="96" loading="lazy" alt="The in-game status bar: RAM 1.3 of 13.6 GB, TPS 20.00, MSPT 0.63, ping 30 ms" /><figcaption>20.00 TPS and 0.63 MSPT, 28 Oct 2026</figcaption></figure>
           </div>
         </li>
       </ol>
@@ -171,22 +194,27 @@
         
         <div class="group">
           <h3>Languages</h3>
+          <p class="note">Java and Skript for UnstableMC's plugins.</p>
           <ul class="chips"><li class="chip" style="--i:0">Java</li><li class="chip" style="--i:1">Python</li><li class="chip" style="--i:2">Skript</li><li class="chip" style="--i:3">JavaScript</li><li class="chip" style="--i:4">TypeScript</li></ul>
         </div>
         <div class="group">
           <h3>Minecraft</h3>
+          <p class="note">The server software UnstableMC and my test servers run on.</p>
           <ul class="chips"><li class="chip" style="--i:0">Paper</li><li class="chip" style="--i:1">Folia</li><li class="chip" style="--i:2">Velocity</li><li class="chip" style="--i:3">Minestom</li><li class="chip" style="--i:4">Bedrock</li></ul>
         </div>
         <div class="group">
           <h3>Infrastructure</h3>
+          <p class="note">The machines underneath: one Docker container per game server.</p>
           <ul class="chips"><li class="chip" style="--i:0">Linux</li><li class="chip" style="--i:1">Docker</li><li class="chip" style="--i:2">nginx</li><li class="chip" style="--i:3">Tailscale</li><li class="chip" style="--i:4">MariaDB</li></ul>
         </div>
         <div class="group">
           <h3>Web</h3>
+          <p class="note">This site, and the UnstableMC and BrickWorks sites.</p>
           <ul class="chips"><li class="chip" style="--i:0">HTML</li><li class="chip" style="--i:1">CSS</li><li class="chip" style="--i:2">Astro</li></ul>
         </div>
         <div class="group">
           <h3>AI</h3>
+          <p class="note">Most of what I build, with a tab for it in Notch.</p>
           <ul class="chips"><li class="chip" style="--i:0">Claude</li><li class="chip" style="--i:1">Claude Code</li></ul>
         </div>
       </div>
@@ -200,11 +228,16 @@
       <p>I'm good at working with Claude. I use it for a lot of what I build, this page included, and Notch has a terminal tab so Claude Code sits one click away at the top of my screen.</p>
       <p>Email is the best way to reach me: <a href="mailto:brick_bbread@proton.me">brick_bbread@proton.me</a>. I'm also <a href="https://github.com/Brick-Bread" rel="noopener">Brick-Bread on GitHub</a> and brick_bread on Discord.</p>
       </div>
-      <footer class="colophon">
+    </section>
+
+    <footer class="site-foot">
+      <div>
+        <p class="foot-name">brick_bread<span class="dot">.</span></p>
         <p>Set in Google Sans Flex. Colours are worked out in your browser from the wallpaper you pick, the same way Android does it. The other wallpapers are UnstableMC's: the key art, and trailer footage by ezals.</p>
         <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-      </footer>
-    </section>
+      </div>
+      <a class="btn tonal top" href="#top"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-686 223-459q-9 9-21 9t-21-9q-9-9-9-21t9-21l278-278q5-5 10-7t11-2q6 0 11 2t10 7l278 278q9 9 9 21t-9 21q-9 9-21 9t-21-9L510-686v496q0 13-8.5 21.5T480-160q-13 0-21.5-8.5T450-190v-496Z"/></svg>Back to top</a>
+    </footer>
   </main>
 
   
@@ -250,7 +283,7 @@
     </div>
     <h3>Theme</h3>
     <div class="segmented" role="group" aria-label="Theme">
-      <button type="button" data-mode="system" aria-pressed="true"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>System</button><button type="button" data-mode="light" aria-pressed="false"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="false"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>Dark</button>
+      <button type="button" data-mode="system" aria-pressed="false"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>System</button><button type="button" data-mode="light" aria-pressed="false"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>Light</button><button type="button" data-mode="dark" aria-pressed="true"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>Dark</button>
     </div>
     <label class="any">
       <span>Or any colour</span>

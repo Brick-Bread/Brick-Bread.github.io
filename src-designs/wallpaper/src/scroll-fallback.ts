@@ -55,6 +55,24 @@ const SPECS: Spec[] = [
     range: () => [["cover", 0], ["cover", 1]],
   },
   {
+    sel: "main h2",
+    frames: [
+      { fontVariationSettings: '"ROND" 100, "wght" 420' },
+      { fontVariationSettings: '"ROND" 100, "wght" 780' },
+    ],
+    range: () => [["entry", 0], ["cover", 0.4]],
+  },
+  {
+    sel: ".gauge .fill",
+    frames: [{ strokeDashoffset: "100" }, { strokeDashoffset: "0" }],
+    range: () => [["entry", 0.2], ["cover", 0.45]],
+  },
+  {
+    sel: ".bars rect",
+    frames: [{ scale: "1 0.1" }, { scale: "1 1" }],
+    range: (_el, i) => [["entry", 0.1 + i * 0.04], ["cover", 0.3 + i * 0.03]],
+  },
+  {
     sel: ".art",
     frames: [{ transform: "none" }, { transform: "rotate(50deg) scale(0.92)" }],
     range: () => "root",

@@ -84,7 +84,7 @@ function picker() {
     </div>
     <h3>Theme</h3>
     <div class="segmented" role="group" aria-label="Theme">
-      ${["system", "light", "dark"].map((m, i) => `<button type="button" data-mode="${m}" aria-pressed="${i === 0}">${icon("check")}${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}
+      ${["system", "light", "dark"].map((m) => `<button type="button" data-mode="${m}" aria-pressed="${m === "dark"}">${icon("check")}${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}
     </div>
     <label class="any">
       <span>Or any colour</span>
@@ -112,6 +112,13 @@ export function render() {
   const w0 = WALLS[0];
   const exp = data.experience.filter((e) => e.place !== bricksmp.name); // brickSMP has its own card
   const skills = [...(data.skills as [string, string[]][]), ["ai", ["Claude", "Claude Code"]] as [string, string[]]];
+  const skillNotes: Record<string, string> = {
+    languages: "Java and Skript for UnstableMC's plugins.",
+    minecraft: "The server software UnstableMC and my test servers run on.",
+    infra: "The machines underneath: one Docker container per game server.",
+    web: "This site, and the UnstableMC and BrickWorks sites.",
+    ai: "Most of what I build, with a tab for it in Notch.",
+  };
   const skillNames: Record<string, string> = {
     languages: "Languages",
     minecraft: "Minecraft",
@@ -126,6 +133,13 @@ export function render() {
   <aside class="rail" aria-label="Profile and navigation">
     ${identity}
     ${nav("rail-nav")}
+    <section class="now-card" aria-labelledby="now-h">
+      <h2 id="now-h">Right now</h2>
+      <ul>
+        <li><span class="pulse" aria-hidden="true"></span><span><strong>UnstableMC</strong>Co-owner, lead developer</span></li>
+        <li><span class="pulse" aria-hidden="true"></span><span><strong>Sylant</strong>Sales</span></li>
+      </ul>
+    </section>
     <div class="rail-foot">
       <ul class="links">
         <li><a href="${esc(email[2] ?? "")}">${icon("mail")}<span>Email</span></a></li>
@@ -155,6 +169,9 @@ export function render() {
           <a class="btn filled" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
           <a class="btn text" href="#projects">See what I've made</a>
         </div>
+        <button type="button" class="live-chip" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}" hidden>
+          <span class="pulse" aria-hidden="true"></span><span class="live-text"></span><span class="swap-icon">${icon("content_copy")}${icon("check")}</span>
+        </button>
       </div>
       <figure class="hero-art">
         <button type="button" class="art" data-open-picker aria-haspopup="dialog" aria-label="Change the wallpaper" style="--shape:${shapePolygon(w0.shape)};--shape-0:${shapePolygon([w0.shape[0], 0])}">
@@ -191,6 +208,19 @@ export function render() {
           <p>${esc(bricksmp.description)}</p>
         </div>
       </article>
+      <article class="card stats" aria-labelledby="stats-h">
+        <h3 id="stats-h">UnstableMC in numbers</h3>
+        <div class="stat">
+          <svg class="gauge" viewBox="0 0 120 70" aria-hidden="true"><path class="track" d="M10 62 A50 50 0 0 1 110 62"/><path class="fill" d="M10 62 A50 50 0 0 1 110 62" pathLength="100" style="--v:100"/></svg>
+          <p><span class="big">20.00</span> TPS</p>
+          <p class="sub">The most a server can tick, at 0.63 MSPT. 28 Oct 2026</p>
+        </div>
+        <div class="stat">
+          <svg class="bars" viewBox="0 0 120 70" aria-hidden="true">${[14, 18, 22, 27, 33, 40, 46, 52, 58, 64].map((h, i) => `<rect x="${i * 12 + 2}" y="${66 - h}" width="8" height="${h}" rx="3" style="--i:${i}"/>`).join("")}</svg>
+          <p><span class="big">1,065</span> Discord members</p>
+          <p class="sub">Climbing since late October. 7 Nov 2026</p>
+        </div>
+      </article>
       </div>
       <article class="card notch">
         <div class="card-body">
@@ -211,7 +241,7 @@ export function render() {
       </article>
     </section>
 
-    <section id="work" class="section" aria-labelledby="work-h">
+    <section id="work" class="section band" aria-labelledby="work-h">
       <h2 id="work-h">Work<span class="dot">.</span></h2>
       <ol class="timeline">
         ${exp
@@ -227,7 +257,6 @@ export function render() {
             e.place === "UnstableMC"
               ? `<div class="media">
             <figure><img src="./w/hall-1000.webp" width="1000" height="489" loading="lazy" alt="A domed hall on UnstableMC seen from above during a KitPvP event, with the event scoreboard on screen" /><figcaption>A KitPvP event on UnstableMC, 29 Oct 2026</figcaption></figure>
-            <figure class="stat"><img src="./w/stats-tps-bar-2026-10-28.webp" width="420" height="96" loading="lazy" alt="The in-game status bar: RAM 1.3 of 13.6 GB, TPS 20.00, MSPT 0.63, ping 30 ms" /><figcaption>20.00 TPS and 0.63 MSPT, 28 Oct 2026</figcaption></figure>
           </div>`
               : ""
           }
@@ -245,6 +274,7 @@ export function render() {
             ([k, list]) => `
         <div class="group">
           <h3>${esc(skillNames[k] ?? k)}</h3>
+          <p class="note">${esc(skillNotes[k] ?? "")}</p>
           <ul class="chips">${list.map((s, i) => `<li class="chip" style="--i:${i}">${esc(s)}</li>`).join("")}</ul>
         </div>`,
           )
@@ -260,11 +290,16 @@ export function render() {
       <p>I'm good at working with Claude. I use it for a lot of what I build, this page included, and Notch has a terminal tab so Claude Code sits one click away at the top of my screen.</p>
       <p>Email is the best way to reach me: <a href="${esc(email[2] ?? "")}">${esc(email[1])}</a>. I'm also <a href="${esc(github[2] ?? "")}" rel="noopener">Brick-Bread on GitHub</a> and ${esc(discord[1])} on Discord.</p>
       </div>
-      <footer class="colophon">
+    </section>
+
+    <footer class="site-foot">
+      <div>
+        <p class="foot-name">brick_bread<span class="dot">.</span></p>
         <p>Set in Google Sans Flex. Colours are worked out in your browser from the wallpaper you pick, the same way Android does it. The other wallpapers are UnstableMC's: the key art, and trailer footage by ezals.</p>
         <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-      </footer>
-    </section>
+      </div>
+      <a class="btn tonal top" href="#top">${icon("arrow_upward")}Back to top</a>
+    </footer>
   </main>
 
   ${nav("bar-nav")}

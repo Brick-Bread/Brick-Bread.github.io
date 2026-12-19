@@ -23,7 +23,7 @@ const checkIcon = $(".segmented .i").outerHTML;
 
 const wallById = (id: string) => WALLS.find((w) => w.id === id) ?? WALLS[0];
 
-let state: State = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "tonal", mode: "system" };
+let state: State = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "tonal", mode: "dark" }; // dark suits the skin palette
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || "null");
   if (saved && typeof saved.seed === "string") state = { ...state, ...saved };
@@ -177,22 +177,62 @@ for (const b of $$<HTMLButtonElement>("[data-copy]")) {
 /* ---------- which section you're reading ---------- */
 
 const sections = $$("main section[id]");
-const seen = new Map<string, number>();
-const io = new IntersectionObserver(
-  (entries) => {
-    for (const e of entries) seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
-    // The last section in reading order that is meaningfully on screen.
-    let current = sections[0].id;
-    for (const s of sections) if ((seen.get(s.id) ?? 0) > 0.25) current = s.id;
-    if (innerHeight + scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
-    for (const a of $$<HTMLAnchorElement>(".nav-item")) {
-      if (a.hash === `#${current}`) a.setAttribute("aria-current", "location");
-      else a.removeAttribute("aria-current");
+let navQueued = false;
+function markCurrent() {
+  navQueued = false;
+  // The last section whose top has passed 40% of the way down the screen.
+  let current = sections[0].id;
+  for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.4) current = s.id;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].id;
+  for (const a of $$<HTMLAnchorElement>(".nav-item")) {
+    if (a.hash === `#${current}`) {
+      if (!a.hasAttribute("aria-current")) a.setAttribute("aria-current", "location");
+    } else a.removeAttribute("aria-current");
+  }
+}
+addEventListener(
+  "scroll",
+  () => {
+    if (!navQueued) {
+      navQueued = true;
+      requestAnimationFrame(markCurrent);
     }
   },
-  { threshold: [0, 0.25, 0.5, 1], rootMargin: "-10% 0px -45% 0px" },
+  { passive: true },
 );
-for (const s of sections) io.observe(s);
+markCurrent();
+
+/* ---------- players online, from a public status lookup ---------- */
+
+async function players() {
+  const chip = document.querySelector<HTMLButtonElement>(".live-chip");
+  if (!chip) return;
+  const KEY_P = "bb-players";
+  type Seen = { n: number; at: number };
+  let seen: Seen | null = null;
+  try {
+    const c = JSON.parse(sessionStorage.getItem(KEY_P) || "null");
+    if (c && Date.now() - c.at < 5 * 60_000) seen = c;
+  } catch {}
+  if (!seen) {
+    try {
+      const res = await fetch("https://api.mcsrvstat.us/3/play.unstablemc.gg");
+      const d = await res.json();
+      if (!d.online || typeof d.players?.online !== "number") return;
+      seen = { n: d.players.online, at: Date.now() };
+      sessionStorage.setItem(KEY_P, JSON.stringify(seen));
+    } catch {
+      return; // the server or the lookup didn't answer; show nothing
+    }
+  }
+  const mins = Math.round((Date.now() - seen.at) / 60_000);
+  const when = mins < 1 ? "right now" : `${mins} minute${mins === 1 ? "" : "s"} ago`;
+  const who = seen.n === 0 ? "Nobody" : `${seen.n} ${seen.n === 1 ? "person" : "people"}`;
+  chip.querySelector(".live-text")!.textContent = `${who} on play.unstablemc.gg ${when}`;
+  chip.setAttribute("aria-label", `${who} on play.unstablemc.gg ${when}. Copy the address`);
+  chip.hidden = false;
+}
+players();
 
 /* ---------- scroll-driven animation where CSS can't do it (Firefox) ---------- */
 
