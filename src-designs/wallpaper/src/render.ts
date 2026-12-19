@@ -32,7 +32,7 @@ export const DEFAULT = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "ton
 
 const NAV: [string, string, string][] = [
   ["top", "Overview", "home"],
-  ["servers", "Servers", "dns"],
+  ["projects", "Projects", "dns"],
   ["work", "Work", "work"],
   ["tools", "Tools", "code"],
   ["about", "About", "person"],
@@ -57,8 +57,6 @@ const modeButton = `
     <span class="to-dark">${icon("dark_mode")}</span><span class="to-light">${icon("light_mode")}</span>
   </button>`;
 
-const styleButton = (cls: string) => `
-  <button type="button" class="${cls}" data-open-picker aria-haspopup="dialog">${icon("palette")}<span>Wallpaper and style</span></button>`;
 
 function picker() {
   const walls = WALLS.map(
@@ -135,7 +133,6 @@ export function render() {
         <li><button type="button" data-copy="${esc(discord[1])}" data-copied="Copied my Discord username">${icon("chat")}<span>Discord: ${esc(discord[1])}</span>${icon("content_copy")}</button></li>
       </ul>
       <div class="rail-tools">
-        ${styleButton("tonal-btn")}
         ${modeButton}
       </div>
     </div>
@@ -144,7 +141,6 @@ export function render() {
   <header class="topbar">
     ${identity}
     <div class="topbar-tools">
-      <button type="button" class="icon-btn" data-open-picker aria-haspopup="dialog" aria-label="Wallpaper and style">${icon("palette")}</button>
       ${modeButton}
     </div>
   </header>
@@ -157,19 +153,19 @@ export function render() {
         <p class="lead">I write the plugins people play on at UnstableMC, and I keep the machine under them running. Since December I've also been selling hosting at Sylant.</p>
         <div class="actions">
           <a class="btn filled" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
-          <a class="btn text" href="#servers">See the servers</a>
+          <a class="btn text" href="#projects">See what I've made</a>
         </div>
       </div>
       <figure class="hero-art">
         <button type="button" class="art" data-open-picker aria-haspopup="dialog" aria-label="Change the wallpaper" style="--shape:${shapePolygon(w0.shape)}">
           <img src="./w/${w0.file}-1000.webp" alt="${esc(w0.alt)}" width="1000" height="1000" style="object-position:${w0.focus}" />
         </button>
-        <figcaption><span class="wall-name">${esc(w0.name)}</span><span class="wall-credit"></span></figcaption>
+        <figcaption><span class="wall-name">${esc(w0.name)}</span><span class="wall-credit"></span><span class="wall-hint">The page takes its colours from this picture. Click it to pick another.</span></figcaption>
       </figure>
     </section>
 
-    <section id="servers" class="section" aria-labelledby="servers-h">
-      <h2 id="servers-h">Servers I've run.</h2>
+    <section id="projects" class="section" aria-labelledby="projects-h">
+      <h2 id="projects-h">What I've made.</h2>
       <div class="server-grid">
       <article class="card feature">
         <img class="cover" src="./w/spawn-1200.webp" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" />
@@ -196,6 +192,23 @@ export function render() {
         </div>
       </article>
       </div>
+      <article class="card notch">
+        <div class="card-body">
+          <p class="when">Since October 2026</p>
+          <h3>Notch</h3>
+          <p>A dynamic notch for Windows 11. It's a small pill at the top of the screen that opens up to show what's playing, a timer, your calendar, and the coding agents you have running. It stays on top without stealing focus, and it gets out of the way of fullscreen games.</p>
+          <p>It's written in C# and open source under MIT. I've also written plugins for it: glass and Catppuccin themes, a music visualiser for the glow, PayNow store alerts, a Calagopus panel view, and an UnstableMC one that shows players online and the next KOTH.</p>
+          <div class="card-actions">
+            <a class="btn tonal" href="https://github.com/Brick-Bread/WNotch" rel="noopener">Source on GitHub${icon("arrow_outward")}</a>
+            <a class="btn text" href="https://brick-bread.github.io/WNotch" rel="noopener">Notch's site</a>
+          </div>
+        </div>
+        <div class="shots">
+          <figure class="shot-glass"><img src="./w/notch-glass.webp" width="642" height="300" loading="lazy" alt="Notch opened with the smoked glass theme: an agents row showing OpenChamber, a Pomodoro timer, and the date" /><figcaption>The glass theme, 2 Nov 2026</figcaption></figure>
+          <figure class="shot-claude"><img src="./w/notch-claude.webp" width="900" height="515" loading="lazy" alt="Notch's Terminal tab running Claude Code, with buttons to open more Claude, Codex or shell tabs" /><figcaption>Claude Code in Notch's terminal tab, 1 Oct 2026</figcaption></figure>
+          <figure class="shot-server"><img src="./w/notch-server.webp" width="900" height="150" loading="lazy" alt="A Notch tab for the brickSMP server: running, 14% CPU, 2.8 of 12 GB memory, 3.1 of 20 GB disk, up 9 h 24 min" /><figcaption>brickSMP's server tab, 2 Oct 2026</figcaption></figure>
+        </div>
+      </article>
     </section>
 
     <section id="work" class="section" aria-labelledby="work-h">
@@ -244,7 +257,7 @@ export function render() {
       <div class="about-copy">
       <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))}</p>
       <p>The game box has 16 cores and 62 GB of RAM, and every game server on it runs in its own Docker container. I set that up, and I look after it.</p>
-      <p>I'm good at working with Claude. I use it for a lot of what I build, this page included.</p>
+      <p>I'm good at working with Claude. I use it for a lot of what I build, this page included, and Notch has a terminal tab so Claude Code sits one click away at the top of my screen.</p>
       <p>Email is the best way to reach me: <a href="${esc(email[2] ?? "")}">${esc(email[1])}</a>. I'm also <a href="${esc(github[2] ?? "")}" rel="noopener">Brick-Bread on GitHub</a> and ${esc(discord[1])} on Discord.</p>
       </div>
       <footer class="colophon">

@@ -468,6 +468,10 @@ h1 .dot {
   font-weight: 600;
   color: var(--md-on-surface);
 }
+.wall-hint {
+  flex-basis: 100%;
+  margin-top: 2px;
+}
 
 /* ---------- sections ---------- */
 
@@ -601,6 +605,41 @@ h2 {
   font-size: 2rem;
   font-weight: 760;
   font-variation-settings: var(--round);
+}
+
+/* ---------- notch ---------- */
+
+.notch {
+  margin-top: 16px;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+.notch .card-body {
+  padding: 20px;
+}
+.shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 8px;
+  align-items: start;
+}
+.shots figure {
+  padding: 8px 8px 10px;
+  border-radius: 22px;
+  background: #0b0b0d;
+}
+.shots img {
+  width: 100%;
+  border-radius: 14px;
+}
+.shots figcaption {
+  margin: 8px 6px 0;
+  font-size: 0.8125rem;
+  color: #c9c9cf;
+}
+.shot-server {
+  grid-column: 1 / -1;
 }
 
 /* ---------- work ---------- */
@@ -1077,6 +1116,16 @@ h2 {
   }
 }
 
+@media (min-width: 1400px) {
+  .notch {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+  }
+  .notch .card-body {
+    padding: 24px 28px;
+  }
+}
+
 @media (min-width: 1600px) {
   .tools {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1185,7 +1234,8 @@ h2 {
     grid-template-columns: 1fr;
     padding: 24px;
   }
-  .media {
+  .media,
+  .shots {
     grid-template-columns: 1fr;
   }
   .timeline > li {

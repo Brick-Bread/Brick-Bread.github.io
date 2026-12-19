@@ -15,6 +15,15 @@ const s = seeds as Record<string, string[]>;
 
 export const WALLS: Wall[] = [
   {
+    id: "skin",
+    file: "brand-brick-bread-pfp",
+    name: "My skin",
+    alt: "brick_bread's Minecraft skin, dark hair and a dark hoodie, with a pink rim light",
+    focus: "50% 40%",
+    shape: [7, 0.08],
+    seeds: s["brand-brick-bread-pfp"],
+  },
+  {
     id: "unstablemc",
     file: "brand-unstablemc-wallpaper",
     name: "UnstableMC",
@@ -22,15 +31,6 @@ export const WALLS: Wall[] = [
     focus: "27% 50%",
     shape: [12, 0.055],
     seeds: s["brand-unstablemc-wallpaper"],
-  },
-  {
-    id: "skin",
-    file: "brand-brick-bread-pfp",
-    name: "My skin",
-    alt: "brick_bread's Minecraft skin, dark hair and a dark hoodie, with a pink rim light",
-    focus: "50% 40%",
-    shape: [0, 0],
-    seeds: s["brand-brick-bread-pfp"],
   },
   {
     id: "spawn",

@@ -5,7 +5,7 @@ import { WALLS, shapePolygon, type Wall } from "./walls";
 type Mode = "system" | "light" | "dark";
 type State = { wall: string; seed: string; style: Style; mode: Mode; custom?: boolean };
 
-const KEY = "bb-wallpaper";
+const KEY = "bb-wallpaper-2";
 const root = document.documentElement;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const systemDark = matchMedia("(prefers-color-scheme: dark)");

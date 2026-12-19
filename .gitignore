@@ -5,3 +5,4 @@ node_modules/
 src-designs/shared/portfolio.json
 .svelte-kit/
 .astro/
+.live-build/
