@@ -46,9 +46,6 @@ function renderSwatches(w: Wall) {
 
 let turn = 0;
 function renderWall(w: Wall, animate: boolean) {
-  const caption = $(".hero-art figcaption");
-  $(".wall-name", caption).textContent = w.name;
-  $(".wall-credit", caption).textContent = w.credit ?? "";
   art.style.setProperty("--shape", shapePolygon(w.shape));
   if (artImg.getAttribute("src")?.includes(w.file)) return;
   const next = new Image();
@@ -181,9 +178,10 @@ let navQueued = false;
 function markCurrent() {
   navQueued = false;
   // The last section whose top has passed 40% of the way down the screen.
-  let current = sections[0].id;
-  for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.4) current = s.id;
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].id;
+  const key = (s: HTMLElement) => s.dataset.nav ?? s.id;
+  let current = key(sections[0]);
+  for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.4) current = key(s);
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = key(sections[sections.length - 1]);
   for (const a of $$<HTMLAnchorElement>(".nav-item")) {
     if (a.hash === `#${current}`) {
       if (!a.hasAttribute("aria-current")) a.setAttribute("aria-current", "location");
@@ -262,7 +260,7 @@ async function discordCount() {
   const mins = Math.round((Date.now() - seen.at) / 60_000);
   const when = mins < 1 ? "right now" : `${mins} minute${mins === 1 ? "" : "s"} ago`;
   big.textContent = seen.members.toLocaleString("en-GB");
-  sub.textContent = `${seen.online.toLocaleString("en-GB")} online ${when}.`;
+  sub.textContent = `, ${seen.online.toLocaleString("en-GB")} online ${when}`;
 }
 discordCount();
 
@@ -296,3 +294,44 @@ if (pill && !reduce.matches && "IntersectionObserver" in window) {
 /* ---------- scroll-driven animation where CSS can't do it (Firefox) ---------- */
 
 if (!CSS.supports("animation-timeline: view()") && !reduce.matches) startScrollFallback();
+
+/* ---------- one page per wheel gesture (desktop) ---------- */
+
+const paged = matchMedia("(min-width: 900px) and (min-height: 640px)");
+let lockUntil = 0;
+let lastWheel = 0;
+addEventListener(
+  "wheel",
+  (e) => {
+    const now = performance.now();
+    const quietFor = now - lastWheel;
+    lastWheel = now;
+    if (!paged.matches || e.ctrlKey || sheet.open || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const pages = $$("main > section");
+    const dir = Math.sign(e.deltaY);
+    if (!dir) return;
+    const tops = pages.map((s) => s.getBoundingClientRect().top + scrollY);
+    // The page we're on: the last one whose top is at or above the middle of the screen.
+    let i = 0;
+    tops.forEach((t, j) => {
+      if (t <= scrollY + innerHeight / 2) i = j;
+    });
+    const page = pages[i];
+    const top = tops[i];
+    const bottom = top + page.offsetHeight;
+    // A page taller than the screen scrolls normally until you reach its edge.
+    if (dir > 0 && scrollY + innerHeight < bottom - 2) return;
+    if (dir < 0 && scrollY > top + 2 && page.offsetHeight > innerHeight + 2) return;
+    e.preventDefault();
+    // One gesture, one page: wait out the animation and any trackpad momentum.
+    if (now < lockUntil || quietFor < 120) {
+      lockUntil = Math.max(lockUntil, now);
+      return;
+    }
+    const j = Math.min(pages.length - 1, Math.max(0, i + dir));
+    if (j === i) return;
+    lockUntil = now + 750;
+    scrollTo({ top: tops[j], behavior: reduce.matches ? "auto" : "smooth" });
+  },
+  { passive: false },
+);

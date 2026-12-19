@@ -1,7 +1,7 @@
 # Wallpaper
 
 A Material 3 Expressive page, laid out like harry-w.dev: a sticky profile and navigation
-rail on the left, then overview, projects, work, tools and about. Every colour on it is a
+rail on the left, then overview, projects, experience and about. Every colour on it is a
 Material You role (`--md-*`) generated from a wallpaper: brick_bread's skin (the default), the
 UnstableMC Lorebook key art, or trailer shots of the capital, the spawn and the amplified plains
 (footage: ezals / UnstableMC). The hero shows
@@ -30,3 +30,10 @@ the wallpaper in an M3 shape that morphs when it changes.
 - The default wallpaper is brick_bread's skin. The picker opens from the hero picture only.
 - Notch shots are brick_bread's own screenshots from their Nextcloud (1–2 Oct and 2 Nov 2026),
   cropped to the app. They confirmed Notch is their work; nothing else from that folder is used.
+
+- Layout (Dec 2026, after "too much going on"): one full-screen page per section, CSS scroll snapping
+  (mandatory on desktop, proximity on phones) plus a wheel handler in `main.ts` so one wheel or
+  trackpad gesture moves exactly one page; pages taller than the screen scroll normally inside.
+- Live numbers: players online from a public status lookup, Discord members and online from
+  Discord's public invite counts (discord.gg/joinunstable). Both cache 5 minutes and fall back
+  to nothing / the dated figure.

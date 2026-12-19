@@ -1920,7 +1920,7 @@ h1 .dot {
     inset: auto 0 0;
     z-index: 5;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
     background: var(--md-surface-container);
   }
@@ -2025,5 +2025,114 @@ h1 .dot {
   ::view-transition-new(root) {
     transition-duration: 0s !important;
     animation: none !important;
+  }
+}
+
+/* ---------- calmer layout (Dec 2026) ---------- */
+
+.rail .rail-tools {
+  margin-top: auto;
+}
+.hero .lead {
+  margin-top: 16px;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  color: var(--md-on-surface);
+  max-width: 34ch;
+}
+.hero .actions .live-chip {
+  margin-top: 0;
+}
+.stats {
+  align-content: center;
+  gap: 24px;
+  padding: 28px;
+}
+.stat {
+  display: block;
+}
+.stat .big {
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  line-height: 1;
+  font-weight: 780;
+  font-variation-settings: var(--round);
+  color: var(--md-on-surface);
+  margin: 0 0 6px;
+}
+.stat p {
+  font-size: 0.875rem;
+  color: var(--md-on-surface-variant);
+}
+p.points {
+  margin-top: 12px;
+  padding-left: 0;
+  color: var(--md-on-surface-variant);
+}
+.skills {
+  margin-top: 24px;
+}
+.foot-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 4px 0;
+}
+.foot-links a,
+.foot-links button {
+  color: var(--md-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.foot-links a:hover,
+.foot-links button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.site-foot .legal {
+  font-size: 0.8125rem;
+}
+.notch .card-body > p:not(.when) {
+  max-width: 48ch;
+}
+
+/* ---------- one section per screen, snapping between them ---------- */
+
+html {
+  scroll-snap-type: y proximity;
+}
+main > section {
+  scroll-snap-align: start;
+}
+@media (min-width: 900px) and (min-height: 640px) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+  }
+  main {
+    padding: 0;
+  }
+  main > section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 0;
+  }
+  main > section.hero {
+    display: grid;
+    align-content: center;
+    padding: 32px 0;
+  }
+  .about .site-foot {
+    margin-top: 48px;
+  }
+}
+@media (max-width: 899px) {
+  .hero {
+    min-height: calc(100svh - 160px);
+    align-content: center;
   }
 }
