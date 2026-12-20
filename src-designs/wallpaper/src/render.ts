@@ -137,9 +137,7 @@ export function render() {
         <p class="lead">I write the plugins people play on at UnstableMC, and I keep the machine under them running.</p>
         <div class="actions">
           <a class="btn filled" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
-          <button type="button" class="live-chip" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}" hidden>
-            <span class="pulse" aria-hidden="true"></span><span class="live-text"></span><span class="swap-icon">${icon("content_copy")}${icon("check")}</span>
-          </button>
+
         </div>
       </div>
       <figure class="hero-art">
@@ -167,6 +165,9 @@ export function render() {
           </div>
         </article>
         <article class="card stats" aria-label="UnstableMC in numbers">
+          <button type="button" class="live-chip" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}" hidden>
+            <span class="pulse" aria-hidden="true"></span><span class="live-text"></span><span class="swap-icon">${icon("content_copy")}${icon("check")}</span>
+          </button>
           <div class="stat">
             <p class="big">58</p>
             <p>players online at once, our peak at the SMP launch on 14 Nov 2026</p>

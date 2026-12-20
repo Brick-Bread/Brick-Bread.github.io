@@ -226,7 +226,7 @@ async function players() {
   const mins = Math.round((Date.now() - seen.at) / 60_000);
   const when = mins < 1 ? "right now" : `${mins} minute${mins === 1 ? "" : "s"} ago`;
   const who = seen.n === 0 ? "Nobody" : `${seen.n} ${seen.n === 1 ? "person" : "people"}`;
-  chip.querySelector(".live-text")!.textContent = `${who} on play.unstablemc.gg ${when}`;
+  chip.querySelector(".live-text")!.textContent = `${who} playing ${when}`;
   chip.setAttribute("aria-label", `${who} on play.unstablemc.gg ${when}. Copy the address`);
   chip.hidden = false;
 }
