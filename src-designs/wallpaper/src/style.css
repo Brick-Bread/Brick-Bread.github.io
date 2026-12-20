@@ -2422,7 +2422,7 @@ main > section {
     main > section > * {
       animation: deck linear both;
       animation-timeline: --page;
-      transform-origin: 50% 0;
+      transform-origin: 0 0;
     }
     /* the hero picture already turns with scroll; give its frame the deck motion instead */
     main > section.hero > * {
@@ -3179,4 +3179,77 @@ main > section {
   -webkit-mask-image: none;
   mask-image: none;
   object-position: 50% 40%;
+}
+
+/* ---------- layout polish ---------- */
+
+@media (min-width: 1200px) {
+  .hero {
+    grid-template-columns: minmax(0, 640px) minmax(0, 400px);
+    justify-content: space-between;
+    max-width: 1180px;
+  }
+  .hero-art {
+    justify-self: center;
+  }
+}
+@media (min-width: 1200px) and (min-height: 640px) {
+  #notch .notch .card-body {
+    padding: 28px 32px;
+  }
+  #notch .notch h3 {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    margin-bottom: 14px;
+  }
+  #notch .notch .card-body > p:not(.when) {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--md-on-surface-variant);
+  }
+  #notch .desk {
+    display: grid;
+  }
+  #notch .np-pill {
+    top: 18px;
+  }
+  #notch .np-pill.open {
+    width: min(calc(100% - 48px), 680px);
+    height: min(calc(100% - 48px), 300px);
+    border-radius: 34px;
+  }
+  #notch .pill-open {
+    inset: 14px;
+    gap: 10px;
+  }
+  #notch .tile {
+    padding: 16px;
+    border-radius: 22px;
+  }
+  #notch .tile .label {
+    font-size: 0.8125rem;
+  }
+  #notch .big-t {
+    font-size: 2.5rem;
+  }
+  #notch .music {
+    grid-template-columns: 76px 1fr;
+    grid-template-rows: auto 76px auto;
+  }
+  #notch .art-sq {
+    width: 76px;
+    height: 76px;
+    border-radius: 16px;
+  }
+  #notch .controls b {
+    width: 28px;
+    height: 28px;
+  }
+  #notch .agent {
+    padding: 10px 12px;
+    font-size: 0.875rem;
+  }
+  #notch .chips-row em {
+    font-size: 0.75rem;
+    padding: 4px 9px;
+  }
 }
