@@ -3841,3 +3841,162 @@ a.ct-card[role="button"] {
     height: 330px;
   }
 }
+
+/* ---------- touch and phones ---------- */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ripple (added by main.ts on press). */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  pointer-events: none;
+  scale: 0;
+  animation: ripple 550ms var(--ease-emph) forwards;
+}
+@keyframes ripple {
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .btn.tonal,
+  .address,
+  .ab-contact .btn,
+  .hero .actions .btn,
+  .pj-body .btn.tonal {
+    min-height: 48px;
+    height: auto;
+  }
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+  }
+  /* Inline text links and the username button get a 44px-tall hit area without changing the text. */
+  .ct-copy,
+  .ct-more a,
+  .foot-links a,
+  .site-foot .top {
+    position: relative;
+  }
+  .ct-copy::after,
+  .ct-more a::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    top: 50%;
+    height: 44px;
+    translate: 0 -50%;
+  }
+  .ct-more {
+    line-height: 2;
+  }
+}
+
+/* Hover looks only for real pointers, so a tap doesn't leave things stuck "hovered". */
+@media (hover: none) {
+  .card:hover,
+  .xt:hover,
+  .ct-card:hover,
+  .timeline > li:hover {
+    border-radius: 28px;
+  }
+  .pj:hover .pj-media > img,
+  .xt:hover .xt-art img,
+  .xt:hover .xt-umc img,
+  .xt:hover .logo-mask,
+  .ab-art:hover img,
+  .art:hover img,
+  .tool:hover,
+  .tool:hover .bi,
+  .tool:hover .i,
+  .chip:hover,
+  .xt:hover .xt-shape span {
+    scale: none;
+    rotate: none;
+  }
+  .xt:hover .xt-shape span .i {
+    rotate: none;
+  }
+  .btn:hover .i:last-child,
+  .btn.filled:hover .i {
+    translate: none;
+    rotate: none;
+  }
+  .tool:hover {
+    border-radius: 14px;
+    background: var(--md-surface-container);
+  }
+  .tool:hover .bi,
+  .tool:hover .i {
+    color: var(--md-on-surface);
+  }
+  /* Pressed states instead */
+  .card:active,
+  .xt:active,
+  .ct-card:active {
+    scale: 0.985;
+    transition: scale 120ms linear;
+  }
+}
+
+@media (max-width: 899px) {
+  html {
+    scroll-snap-type: none;
+    scroll-padding-top: 76px;
+  }
+  body {
+    font-size: 1rem;
+  }
+  .topbar {
+    padding-top: max(8px, env(safe-area-inset-top));
+    transition: translate 320ms var(--ease-emph), box-shadow 200ms linear;
+  }
+  .topbar.scrolled {
+    background: var(--md-surface-container);
+  }
+  .bar-nav {
+    transition: translate 320ms var(--ease-emph);
+  }
+  html.bars-hidden .topbar {
+    translate: 0 -100%;
+  }
+  html.bars-hidden .bar-nav {
+    translate: 0 100%;
+  }
+  .bar-nav .nav-item {
+    min-height: 56px;
+    align-content: center;
+  }
+  .sheet {
+    touch-action: pan-y;
+  }
+  .sheet.dragging {
+    transition: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .sheet .handle,
+  .sheet .sheet-head,
+  .sheet .hint {
+    touch-action: none;
+  }
+  .sheet .handle {
+    width: 40px;
+    height: 5px;
+    margin: 12px auto 10px;
+  }
+}

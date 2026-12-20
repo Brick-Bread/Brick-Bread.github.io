@@ -162,6 +162,7 @@ for (const b of $$<HTMLButtonElement>("[data-copy]")) {
   b.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(b.dataset.copy!);
+      navigator.vibrate?.(12);
       toast(b.dataset.copied || "Copied");
       b.classList.add("copied");
       window.setTimeout(() => b.classList.remove("copied"), 1600);
@@ -452,3 +453,105 @@ document.addEventListener("click", (e) => {
 });
 
 friendInvite();
+
+/* ---------- touch: ripples, hide bars on scroll, swipe the sheet away, browser colour ---------- */
+
+const RIPPLE = ".btn, .address, .icon-btn, .nav-item, .ct-card, .live-chip, .wall, .sw, .segmented button, .xt, .pj, .tool, .art";
+document.addEventListener("pointerdown", (e) => {
+  if (reduce.matches || e.button !== 0) return;
+  const host = (e.target as Element).closest<HTMLElement>(RIPPLE);
+  if (!host) return;
+  const target = host.classList.contains("nav-item") ? host.querySelector<HTMLElement>(".pill") ?? host : host;
+  const r = target.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 2.2;
+  const dot = document.createElement("span");
+  dot.className = "ripple";
+  dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+  if (getComputedStyle(target).position === "static") target.classList.add("ripple-host");
+  target.style.overflow = target.style.overflow || "hidden";
+  target.appendChild(dot);
+  dot.addEventListener("animationend", () => dot.remove());
+});
+
+// Phones: the top bar and bottom nav slide away while you scroll down, and come back on the way up.
+const compact = matchMedia("(max-width: 899px)");
+const topbar = document.querySelector<HTMLElement>(".topbar");
+let lastY = scrollY;
+let barsQueued = false;
+addEventListener(
+  "scroll",
+  () => {
+    if (barsQueued) return;
+    barsQueued = true;
+    requestAnimationFrame(() => {
+      barsQueued = false;
+      const y = scrollY;
+      const dy = y - lastY;
+      if (!compact.matches) {
+        root.classList.remove("bars-hidden");
+      } else if (y < 80 || innerHeight + y >= document.documentElement.scrollHeight - 8) {
+        root.classList.remove("bars-hidden");
+      } else if (dy > 6 && performance.now() > barsPinnedUntil) {
+        root.classList.add("bars-hidden");
+      } else if (dy < -6) {
+        root.classList.remove("bars-hidden");
+      }
+      topbar?.classList.toggle("scrolled", y > 8);
+      if (Math.abs(dy) > 6) lastY = y;
+    });
+  },
+  { passive: true },
+);
+// Tapping the nav brings the bars back and keeps them while the page scrolls there.
+let barsPinnedUntil = 0;
+for (const a of $$(".bar-nav .nav-item"))
+  a.addEventListener("click", () => {
+    root.classList.remove("bars-hidden");
+    barsPinnedUntil = performance.now() + 1200;
+  });
+
+// The picker sheet can be swiped down to close.
+{
+  let startY = 0;
+  let dy = 0;
+  let dragging = false;
+  sheet.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    if (!(e.target as Element).closest(".handle, .sheet-head, .hint")) return;
+    startY = e.clientY;
+    dy = 0;
+    dragging = true;
+    try {
+      sheet.setPointerCapture(e.pointerId);
+    } catch {}
+  });
+  sheet.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    dy = Math.max(0, e.clientY - startY);
+    if (dy > 4) {
+      sheet.classList.add("dragging");
+      sheet.style.translate = `0 ${dy}px`;
+    }
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false;
+    sheet.classList.remove("dragging");
+    sheet.style.translate = "";
+    if (dy > 110) sheet.close();
+  };
+  sheet.addEventListener("pointerup", end);
+  sheet.addEventListener("pointercancel", end);
+}
+
+// The browser's address bar takes the page colour (the static theme-color is the Discord embed accent).
+function syncThemeColour() {
+  const m = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (!m) return;
+  const c = getComputedStyle(root).getPropertyValue(compact.matches ? "--md-surface" : "--md-surface").trim();
+  if (c) m.content = c;
+}
+syncThemeColour();
+new MutationObserver(syncThemeColour).observe(schemeEl, { childList: true, characterData: true, subtree: true });
+new MutationObserver(syncThemeColour).observe(root, { attributes: true, attributeFilter: ["data-mode"] });
+systemDark.addEventListener("change", syncThemeColour);
