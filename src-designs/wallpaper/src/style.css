@@ -2619,3 +2619,53 @@ main > section {
     margin-bottom: 12px;
   }
 }
+
+/* ---------- pages are a little shorter than the screen, so the next one peeks in ---------- */
+
+@media (min-width: 900px) and (min-height: 640px) {
+  main > section {
+    min-height: 86vh;
+    min-height: 86dvh;
+    justify-content: flex-start;
+    padding: clamp(40px, 8vh, 88px) 0 24px;
+  }
+  main > section.hero {
+    min-height: 86vh;
+    min-height: 86dvh;
+    align-content: center;
+    padding: 24px 0;
+  }
+  main > section:last-of-type {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+@media (min-width: 900px) and (max-height: 940px) {
+  .xp-shots {
+    max-width: 480px;
+    margin-top: 10px;
+  }
+  .xp-shots img {
+    aspect-ratio: 3 / 1;
+    border-radius: 14px;
+  }
+  .xp-credit {
+    display: none;
+  }
+  .xp-list > li {
+    padding: 12px 4px;
+  }
+  .xp-list .xp-text {
+    font-size: 0.96875rem;
+    line-height: 1.5;
+  }
+  .xp-list h3 {
+    font-size: 1.3125rem;
+  }
+}
+@media (max-width: 899px) {
+  .hero {
+    min-height: calc(100svh - 64px - 80px - 72px);
+    padding-bottom: 24px;
+  }
+}
