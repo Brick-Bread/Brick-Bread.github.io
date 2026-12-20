@@ -27,6 +27,9 @@ const discord = get("discord");
 const [unstable, bricksmp] = data.projects;
 const address = unstable.address ?? "play.unstablemc.gg";
 const invite = unstable.links?.find((l) => l[0] === "discord")?.[1] ?? "";
+// brick_bread's Discord friend invite. These expire after 7 days; main.ts checks it and
+// falls back to copying the username when it has expired.
+const FRIEND_INVITE = "https://discord.gg/AuRzWeZB";
 
 export const DEFAULT = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "tonal" as const };
 
@@ -137,7 +140,7 @@ export function render() {
         <h1 id="name">brick_bread<span class="dot">.</span></h1>
         <p class="lead">I write the plugins people play on at UnstableMC, and I keep the machine under them running.</p>
         <div class="actions">
-          <button type="button" class="btn filled" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}. Add me on Discord and send a DM">${icon("chat")}DM me on Discord</button>
+          <a class="btn filled" href="${FRIEND_INVITE}" rel="noopener" data-friend-invite data-username="${esc(discord[1])}">${icon("chat")}DM me on Discord</a>
           <a class="btn tonal" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
 
         </div>
@@ -256,12 +259,12 @@ export function render() {
       <h2 id="contact-h">Contact me<span class="dot">.</span></h2>
       <p class="ct-lead">The quickest way to reach me is a DM on Discord. Email works too, it just takes me longer to reply.</p>
       <div class="ct-grid">
-        <button type="button" class="ct-card ct-discord" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}. Add me on Discord and send a DM">
+        <a class="ct-card ct-discord" href="${FRIEND_INVITE}" rel="noopener" data-friend-invite data-username="${esc(discord[1])}">
           <span class="ct-top"><span class="ct-icon">${icon("chat")}</span><span class="ct-badge">Fastest reply</span></span>
           <span class="ct-kind">Discord</span>
           <span class="ct-handle">${esc(discord[1])}</span>
-          <span class="ct-action"><span class="swap-icon">${icon("content_copy")}${icon("check")}</span>Copy my username, then send a DM</span>
-        </button>
+          <span class="ct-action" data-invite-label>${icon("person_add")}Add me as a friend, then send a DM</span>
+        </a>
         <a class="ct-card ct-email" href="${esc(email[2] ?? "")}">
           <span class="ct-top"><span class="ct-icon">${icon("mail")}</span></span>
           <span class="ct-kind">Email</span>
@@ -269,7 +272,7 @@ export function render() {
           <span class="ct-action">${icon("arrow_outward")}Write me an email</span>
         </a>
       </div>
-      <p class="ct-more">My code is on <a href="${esc(github[2] ?? "")}" rel="noopener">GitHub as Brick-Bread</a>.</p>
+      <p class="ct-more">Or add me by username: <button type="button" class="ct-copy" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}">${esc(discord[1])}${icon("content_copy")}</button>. My code is on <a href="${esc(github[2] ?? "")}" rel="noopener">GitHub as Brick-Bread</a>.</p>
       <footer class="site-foot slim">
         <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Wallpapers other than my skin are UnstableMC's, the trailer shots by ezals.</p>
         <a class="btn text top" href="#top">${icon("arrow_upward")}Back to top</a>

@@ -3380,3 +3380,22 @@ main > section {
     padding: 22px;
   }
 }
+
+.ct-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--md-primary);
+}
+.ct-copy .i {
+  width: 16px;
+  height: 16px;
+}
+.ct-copy:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+a.ct-card[role="button"] {
+  cursor: pointer;
+}
