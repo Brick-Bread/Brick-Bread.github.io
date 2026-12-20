@@ -35,6 +35,7 @@ const NAV: [string, string, string][] = [
   ["projects", "Projects", "dns"],
   ["experience", "Experience", "work"],
   ["about", "About", "person"],
+  ["contact", "Contact", "mail"],
 ];
 
 const nav = (cls: string) => `
@@ -245,16 +246,30 @@ export function render() {
         <div class="ab-body">
           <p class="ab-lead">I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
           <p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that pulled me into Minecraft development. Now I co-own UnstableMC and run sales at Sylant. I'm also good at working with Claude, and this page was built with it.</p>
-          <p class="ab-reach">The quickest way to reach me is a DM on Discord, I'm <strong>${esc(discord[1])}</strong>. Email works too, it just takes me longer to reply.</p>
-          <div class="ab-contact">
-            <button type="button" class="btn filled" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}. Add me on Discord and send a DM">${icon("chat")}DM me on Discord${icon("content_copy")}</button>
-            <a class="btn tonal" href="${esc(email[2] ?? "")}">${icon("mail")}${esc(email[1])}</a>
-            <a class="btn tonal" href="${esc(github[2] ?? "")}" rel="noopener">GitHub${icon("arrow_outward")}</a>
-          </div>
           <p class="ab-label">Tools I use</p>
           <ul class="chips skills" aria-label="Tools I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>
         </div>
       </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact me<span class="dot">.</span></h2>
+      <p class="ct-lead">The quickest way to reach me is a DM on Discord. Email works too, it just takes me longer to reply.</p>
+      <div class="ct-grid">
+        <button type="button" class="ct-card ct-discord" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}. Add me on Discord and send a DM">
+          <span class="ct-top"><span class="ct-icon">${icon("chat")}</span><span class="ct-badge">Fastest reply</span></span>
+          <span class="ct-kind">Discord</span>
+          <span class="ct-handle">${esc(discord[1])}</span>
+          <span class="ct-action"><span class="swap-icon">${icon("content_copy")}${icon("check")}</span>Copy my username, then send a DM</span>
+        </button>
+        <a class="ct-card ct-email" href="${esc(email[2] ?? "")}">
+          <span class="ct-top"><span class="ct-icon">${icon("mail")}</span></span>
+          <span class="ct-kind">Email</span>
+          <span class="ct-handle">${esc(email[1])}</span>
+          <span class="ct-action">${icon("arrow_outward")}Write me an email</span>
+        </a>
+      </div>
+      <p class="ct-more">My code is on <a href="${esc(github[2] ?? "")}" rel="noopener">GitHub as Brick-Bread</a>.</p>
       <footer class="site-foot slim">
         <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Wallpapers other than my skin are UnstableMC's, the trailer shots by ezals.</p>
         <a class="btn text top" href="#top">${icon("arrow_upward")}Back to top</a>
