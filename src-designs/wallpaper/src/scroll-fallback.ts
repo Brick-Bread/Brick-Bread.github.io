@@ -65,6 +65,11 @@ const SPECS: Spec[] = [
     range: (_el, i) => [["entry", i * 0.05], ["entry", 0.6 + i * 0.05]],
   },
   {
+    sel: ".tool",
+    frames: [{ scale: "0.5" }, { scale: "1" }],
+    range: (_el, i) => [["entry", i * 0.02], ["entry", 0.4 + i * 0.02]],
+  },
+  {
     sel: "main h2",
     frames: [
       { fontVariationSettings: '"ROND" 100, "wght" 420' },

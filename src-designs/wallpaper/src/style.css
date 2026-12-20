@@ -3399,3 +3399,190 @@ main > section {
 a.ct-card[role="button"] {
   cursor: pointer;
 }
+
+/* ---------- brand logos ---------- */
+
+.bi {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex: none;
+}
+.bi-img {
+  display: block;
+  background: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.ct-icon .bi {
+  width: 28px;
+  height: 28px;
+}
+.ct-more .gh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ct-more .gh .bi {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- tools grid ---------- */
+
+.tools-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+.tool {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border-radius: 18px;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface-variant);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    border-radius 450ms var(--spring-fast),
+    background-color 200ms linear,
+    color 200ms linear,
+    scale 450ms var(--spring-fast);
+}
+.tool .bi,
+.tool .i {
+  width: 26px;
+  height: 26px;
+  color: var(--md-on-surface);
+  transition: color 200ms linear, scale 450ms var(--spring-fast);
+}
+.tool:hover {
+  border-radius: 26px;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  scale: 1.04;
+}
+.tool:hover .bi,
+.tool:hover .i {
+  color: var(--brand);
+  scale: 1.12;
+}
+@supports (animation-timeline: view()) {
+  .tool {
+    animation: chip-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i) * 2%) entry calc(40% + var(--i) * 2%);
+  }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .tool {
+    padding: 10px 4px 9px;
+    gap: 6px;
+  }
+  .tool .bi,
+  .tool .i {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* tools in labelled rows */
+.tool-groups {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tool-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.tool-label {
+  font-size: 0.8125rem !important;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+}
+.tool-row .tools-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.tool-row .tool {
+  grid-auto-flow: column;
+  justify-content: start;
+  justify-items: start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+.tool-row .tool .bi,
+.tool-row .tool .i {
+  width: 20px;
+  height: 20px;
+}
+.tool-row .tool span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tool-row .tool:hover {
+  border-radius: 22px;
+}
+@media (min-width: 900px) and (min-height: 640px) {
+  .ab-art {
+    max-height: 58vh;
+  }
+}
+@media (max-width: 899px) {
+  .tool-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .tool-row .tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .tool-groups {
+    grid-template-columns: auto repeat(5, max-content);
+    column-gap: 6px;
+    row-gap: 6px;
+    align-items: center;
+  }
+  .tool-row,
+  .tool-row .tools-grid {
+    display: contents;
+  }
+  .tool-label {
+    padding-right: 10px;
+  }
+}
+.tool-row .tool {
+  background: var(--md-surface-container);
+}
+.tool-row .tool:hover {
+  background: var(--md-surface-container-highest);
+}
+.tool-row .tool span:last-child {
+  overflow: visible;
+}
+@media (max-width: 899px) {
+  .tool-row .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

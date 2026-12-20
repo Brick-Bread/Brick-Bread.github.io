@@ -4,9 +4,21 @@ import { readFileSync } from "node:fs";
 import data from "../../shared/portfolio.json" with { type: "json" };
 import { schemeCss, swatch, STYLES } from "./scheme";
 import { WALLS, shapePolygon } from "./walls";
+import * as si from "simple-icons";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+type SimpleIcon = { path: string; hex: string };
+/** Brand logos: simple-icons (CC0) by key, PaperMC's own SVGs (MIT) by file name. */
+function brand(key: string): { svg: string; hex: string } {
+  const ic = (si as unknown as Record<string, SimpleIcon>)[key];
+  if (ic) return { svg: `<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.path}"/></svg>`, hex: `#${ic.hex}` };
+  const raw = readFileSync(new URL(`../logos/${key}.svg`, import.meta.url), "utf8")
+    .replace(/<\?xml[^>]*>/, "")
+    .replace(/<svg/, '<svg class="bi" aria-hidden="true"');
+  return { svg: raw, hex: "#4f9cf9" };
+}
 
 /** Material Symbols (Rounded, 400), inlined. */
 function icon(name: string) {
@@ -111,9 +123,39 @@ export function headCss() {
   return schemeCss(DEFAULT.seed, DEFAULT.style);
 }
 
+const TOOL_LOGOS: Record<string, string> = {
+  Java: "siOpenjdk", Python: "siPython", JavaScript: "siJavascript", TypeScript: "siTypescript",
+  Paper: "paper", Folia: "folia", Velocity: "velocity", Linux: "siLinux", Docker: "siDocker",
+  nginx: "siNginx", Tailscale: "siTailscale", MariaDB: "siMariadb", HTML: "siHtml5", CSS: "siCss",
+  Astro: "siAstro", "Claude Code": "siClaude",
+};
+const TOOL_ICONS: Record<string, string> = { Skript: "description", Bedrock: "devices" };
+
+/** A brand colour that stays readable on the dark theme, else the theme's primary. */
+function hoverColour(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return lum < 0.3 ? "var(--md-primary)" : hex;
+}
+
+function toolTile(name: string, i: number) {
+  let art = "";
+  let colour = "var(--md-primary)";
+  if (name === "Minestom") art = `<span class="bi bi-img" style="-webkit-mask-image:url(./w/minestom.png);mask-image:url(./w/minestom.png)"></span>`;
+  else if (TOOL_LOGOS[name]) {
+    const b = brand(TOOL_LOGOS[name]);
+    art = b.svg;
+    colour = hoverColour(b.hex);
+  } else art = icon(TOOL_ICONS[name] ?? "code");
+  return `<li class="tool" style="--i:${i};--brand:${colour}">${art}<span>${esc(name)}</span></li>`;
+}
+
 export function render() {
   const w0 = WALLS[0];
-    const skills = [...(data.skills as [string, string[]][]).flatMap(([, l]) => l), "Claude Code"];
+    const groupNames: Record<string, string> = { languages: "Languages", minecraft: "Minecraft", infra: "Infrastructure", web: "Web and AI" };
+  const toolGroups = (data.skills as [string, string[]][]).map(
+    ([k, l]) => [groupNames[k] ?? k, k === "web" ? [...l, "Claude Code"] : l] as [string, string[]],
+  );
 
 
   return `
@@ -249,8 +291,9 @@ export function render() {
         <div class="ab-body">
           <p class="ab-lead">I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
           <p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that pulled me into Minecraft development. Now I co-own UnstableMC and run sales at Sylant. I'm also good at working with Claude, and this page was built with it.</p>
-          <p class="ab-label">Tools I use</p>
-          <ul class="chips skills" aria-label="Tools I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>
+          <div class="tool-groups">${toolGroups
+            .map(([label, list], g) => `<div class="tool-row"><p class="tool-label">${label}</p><ul class="tools-grid" aria-label="${label}">${list.map((n, i) => toolTile(n, g * 5 + i)).join("")}</ul></div>`)
+            .join("")}</div>
         </div>
       </div>
     </section>
@@ -260,19 +303,19 @@ export function render() {
       <p class="ct-lead">The quickest way to reach me is a DM on Discord. Email works too, it just takes me longer to reply.</p>
       <div class="ct-grid">
         <a class="ct-card ct-discord" href="${FRIEND_INVITE}" rel="noopener" data-friend-invite data-username="${esc(discord[1])}">
-          <span class="ct-top"><span class="ct-icon">${icon("chat")}</span><span class="ct-badge">Fastest reply</span></span>
+          <span class="ct-top"><span class="ct-icon">${brand("siDiscord").svg}</span><span class="ct-badge">Fastest reply</span></span>
           <span class="ct-kind">Discord</span>
           <span class="ct-handle">${esc(discord[1])}</span>
           <span class="ct-action" data-invite-label>${icon("person_add")}Add me as a friend, then send a DM</span>
         </a>
         <a class="ct-card ct-email" href="${esc(email[2] ?? "")}">
-          <span class="ct-top"><span class="ct-icon">${icon("mail")}</span></span>
+          <span class="ct-top"><span class="ct-icon">${brand("siProtonmail").svg}</span></span>
           <span class="ct-kind">Email</span>
           <span class="ct-handle">${esc(email[1])}</span>
           <span class="ct-action">${icon("arrow_outward")}Write me an email</span>
         </a>
       </div>
-      <p class="ct-more">Or add me by username: <button type="button" class="ct-copy" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}">${esc(discord[1])}${icon("content_copy")}</button>. My code is on <a href="${esc(github[2] ?? "")}" rel="noopener">GitHub as Brick-Bread</a>.</p>
+      <p class="ct-more">Or add me by username: <button type="button" class="ct-copy" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}">${esc(discord[1])}${icon("content_copy")}</button>. My code is on <a class="gh" href="${esc(github[2] ?? "")}" rel="noopener">${brand("siGithub").svg}GitHub as Brick-Bread</a>.</p>
       <footer class="site-foot slim">
         <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Wallpapers other than my skin are UnstableMC's, the trailer shots by ezals.</p>
         <a class="btn text top" href="#top">${icon("arrow_upward")}Back to top</a>
