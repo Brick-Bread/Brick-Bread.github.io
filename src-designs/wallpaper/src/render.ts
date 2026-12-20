@@ -196,13 +196,13 @@ export function render() {
 
     <section id="projects" class="section" aria-labelledby="projects-h">
       <h2 id="projects-h">What I've made<span class="dot">.</span></h2>
-      <div class="server-grid">
-        <article class="card feature">
-          <img class="cover" src="./w/spawn-1200.webp" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" />
-          <div class="card-body">
+      <div class="pj-grid">
+        <article class="card pj pj-umc">
+          <div class="pj-media"><img src="./w/spawn-1200.webp" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" /></div>
+          <div class="pj-body">
             <p class="when">${esc(unstable.when)}</p>
             <h3>${esc(unstable.name)}</h3>
-            <p>A Minecraft network for Java, Bedrock and console players. I co-own it, write its plugins and run the self-hosted machine it lives on. Before it I ran brickSMP (2024 to 2026), my first server, which I started after one I played on shut down.</p>
+            <p>A Minecraft network for Java, Bedrock and console players. I co-own it, write its plugins and run the self-hosted machine it lives on.</p>
             <div class="card-actions">
               <button type="button" class="address" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}">
                 <code>${esc(address)}</code><span class="swap-icon">${icon("content_copy")}${icon("check")}</span><span class="vh">Copy the server address</span>
@@ -211,45 +211,45 @@ export function render() {
             </div>
           </div>
         </article>
-        <article class="card stats" aria-label="UnstableMC in numbers">
-          <button type="button" class="live-chip" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}" hidden>
-            <span class="pulse" aria-hidden="true"></span><span class="live-text"></span><span class="swap-icon">${icon("content_copy")}${icon("check")}</span>
-          </button>
-          <div class="stat">
-            <p class="big">58</p>
-            <p>players online at once, our peak at the SMP launch on 14 Nov 2026</p>
-          </div>
-          <div class="stat">
-            <p class="big" data-discord="members">1,065</p>
-            <p>Discord members<span data-discord="sub"> by 7 Nov 2026</span></p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="notch" class="section" data-nav="projects" aria-label="Notch">
-      <article class="card notch">
-        <div class="card-body">
-          <p class="when">Since October 2026</p>
-          <h3>Notch</h3>
-          <p>A dynamic notch for Windows 11: a small pill at the top of the screen that opens to show music, a timer and your coding agents. Written in C#, open source under MIT.</p>
-          <div class="card-actions">
-            <a class="btn tonal" href="https://github.com/Brick-Bread/WNotch" rel="noopener">Source on GitHub${icon("arrow_outward")}</a>
-          </div>
-        </div>
-        <div class="notch-demo" aria-hidden="true">
-          <div class="desk">
-            <div class="np-pill open">
-              <div class="pill-closed"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="pill-time">25:00</span></div>
-              <div class="pill-open">
-                <div class="tile music"><span class="label">Now playing</span><span class="art-sq"></span><span class="bar"><i></i></span><span class="controls"><b></b><b class="play"></b><b></b></span></div>
-                <div class="tile timer"><span class="label">Timer</span><span class="big-t">25:00</span><span class="chips-row"><em>Pomodoro</em><em>5 min</em><em>15 min</em></span></div>
-                <div class="tile agents"><span class="label">Agents</span><span class="agent"><span class="dot-live"></span>Claude Code</span><span class="agent"><span class="dot-idle"></span>Codex</span></div>
+        <article class="card pj pj-notch">
+          <div class="pj-media">
+            <div class="notch-demo" aria-hidden="true">
+              <div class="desk">
+                <div class="np-pill open">
+                  <div class="pill-closed"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="pill-time">25:00</span></div>
+                  <div class="pill-open">
+                    <div class="tile music"><span class="label">Now playing</span><span class="art-sq"></span><span class="bar"><i></i></span><span class="controls"><b></b><b class="play"></b><b></b></span></div>
+                    <div class="tile timer"><span class="label">Timer</span><span class="big-t">25:00</span><span class="chips-row"><em>Pomodoro</em><em>5 min</em><em>15 min</em></span></div>
+                    <div class="tile agents"><span class="label">Agents</span><span class="agent"><span class="dot-live"></span>Claude Code</span><span class="agent"><span class="dot-idle"></span>Codex</span></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          <div class="pj-body">
+            <p class="when">Since October 2026</p>
+            <h3>Notch</h3>
+            <p>A dynamic notch for Windows 11: a small pill at the top of the screen that opens to show music, a timer and your coding agents. Written in C#, open source under MIT.</p>
+            <div class="card-actions">
+              <a class="btn tonal" href="https://github.com/Brick-Bread/WNotch" rel="noopener">Source on GitHub${icon("arrow_outward")}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="st-strip" aria-label="UnstableMC in numbers">
+        <div class="st st-live" hidden>
+          <p class="st-n"><span class="pulse" aria-hidden="true"></span><span data-live-n></span></p>
+          <p class="st-l">playing on UnstableMC <span data-live-when></span></p>
         </div>
-      </article>
+        <div class="st">
+          <p class="st-n">58</p>
+          <p class="st-l">online at once, our peak at the SMP launch on 14 Nov 2026</p>
+        </div>
+        <div class="st">
+          <p class="st-n" data-discord="members">1,065</p>
+          <p class="st-l">Discord members<span data-discord="sub"> by 7 Nov 2026</span></p>
+        </div>
+      </div>
     </section>
 
     <section id="experience" class="section" aria-labelledby="experience-h">

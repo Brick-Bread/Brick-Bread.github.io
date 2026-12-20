@@ -203,8 +203,8 @@ markCurrent();
 /* ---------- players online, from a public status lookup ---------- */
 
 async function players() {
-  const chip = document.querySelector<HTMLButtonElement>(".live-chip");
-  if (!chip) return;
+  const tile = document.querySelector<HTMLElement>(".st-live");
+  if (!tile) return;
   const KEY_P = "bb-players";
   type Seen = { n: number; at: number };
   let seen: Seen | null = null;
@@ -224,11 +224,9 @@ async function players() {
     }
   }
   const mins = Math.round((Date.now() - seen.at) / 60_000);
-  const when = mins < 1 ? "right now" : `${mins} minute${mins === 1 ? "" : "s"} ago`;
-  const who = seen.n === 0 ? "Nobody" : `${seen.n} ${seen.n === 1 ? "person" : "people"}`;
-  chip.querySelector(".live-text")!.textContent = `${who} playing ${when}`;
-  chip.setAttribute("aria-label", `${who} on play.unstablemc.gg ${when}. Copy the address`);
-  chip.hidden = false;
+  tile.querySelector("[data-live-n]")!.textContent = String(seen.n);
+  tile.querySelector("[data-live-when]")!.textContent = mins < 1 ? "right now" : `${mins} minute${mins === 1 ? "" : "s"} ago`;
+  tile.hidden = false;
 }
 players();
 
