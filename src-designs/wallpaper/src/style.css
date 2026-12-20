@@ -3168,3 +3168,15 @@ main > section {
     gap: 36px;
   }
 }
+
+/* about picture: a plain arch, no frame */
+.ab-art {
+  border-radius: 999px 999px 32px 32px;
+  background: none;
+  box-shadow: none;
+}
+.ab-art img {
+  -webkit-mask-image: none;
+  mask-image: none;
+  object-position: 50% 40%;
+}
