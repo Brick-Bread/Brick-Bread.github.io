@@ -111,7 +111,6 @@ export function render() {
   const w0 = WALLS[0];
   const exp = data.experience.filter((e) => e.place !== bricksmp.name); // brickSMP is a line in the UnstableMC card
   const skills = [...(data.skills as [string, string[]][]).flatMap(([, l]) => l), "Claude Code"];
-  const plugins = ["UnstableKoth", "UnstableJobs", "UnstableTranslate", "UnstableLootDrops", "UnstableCrates", "UnstableVillagers"];
   const umcJob = exp.find((e) => e.place === "UnstableMC")!;
   const sylantJob = exp.find((e) => e.place === "Sylant")!;
 
@@ -215,35 +214,35 @@ export function render() {
         <li style="--i:2"><span class="xp-when">14 Nov 2026</span><span class="xp-what">SMP launch, 58 online at once</span></li>
         <li style="--i:3"><span class="xp-when">Dec 2026</span><span class="xp-what">Joined Sylant, now sales manager</span></li>
       </ol>
-      <div class="xp-grid">
-        <article class="xp xp-umc">
-          <img class="xp-logo" src="./w/unstablemc-logo.webp" width="520" height="160" alt="UnstableMC" loading="lazy" />
-          <div class="xp-head">
-            <h3>${esc(umcJob.title)}</h3>
-            <p class="xp-date">${esc(umcJob.when)}</p>
+      <ul class="xp-list">
+        <li>
+          <span class="xp-tile xp-tile-icon">${icon("dns")}</span>
+          <div class="xp-main">
+            <div class="xp-row">
+              <h3>${esc(umcJob.title)} <span class="xp-at">at UnstableMC</span></h3>
+              <p class="xp-date">${esc(umcJob.when)}</p>
+            </div>
+            <p class="xp-text">I write the network's plugins and run the self-hosted machine it lives on. That's 75 plugins so far, including King of the Hill, jobs and daily quests, chat translation and loot drops.</p>
           </div>
-          <p class="xp-text">${esc(umcJob.points[0])} ${esc(umcJob.points[1] ?? "")}</p>
-          <div class="xp-count"><span class="xp-num">75</span><span>plugins so far, written with Claude Code</span></div>
-          <ul class="xp-plugins" aria-label="Some of the plugins">${plugins.map((n, i) => `<li style="--i:${i}">${n}</li>`).join("")}</ul>
-        </article>
-        <article class="xp xp-sylant">
-          <span class="xp-badge" aria-hidden="true" style="clip-path:${shapePolygon([8, 0.09])}">${icon("storefront")}</span>
-          <div class="xp-head">
-            <h3>${esc(sylantJob.title)}</h3>
-            <p class="xp-date">${esc(sylantJob.when)}</p>
+        </li>
+        <li>
+          <span class="xp-tile xp-tile-icon">${icon("storefront")}</span>
+          <div class="xp-main">
+            <div class="xp-row">
+              <h3>${esc(sylantJob.title)} <span class="xp-at">at Sylant</span></h3>
+              <p class="xp-date">${esc(sylantJob.when)}</p>
+            </div>
+            <p class="xp-text">Sylant is a Minecraft and VPS hosting company. I started as a sales representative and was promoted to manager. ${esc(sylantJob.points[0])}</p>
           </div>
-          <p class="xp-place">Sylant, a Minecraft and VPS hosting company</p>
-          <p class="promo">${icon("trending_up")}Promoted from sales representative</p>
-          <p class="xp-text">${esc(sylantJob.points[0])}</p>
-        </article>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <section id="about" class="section about" aria-labelledby="about-h">
       <h2 id="about-h">About me<span class="dot">.</span></h2>
       <div class="about-copy">
         <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))} The game box has 16 cores and 62 GB of RAM, and every game server on it runs in its own Docker container.</p>
-        <p>I'm good at working with Claude, and I use it for most of what I build, this page included.</p>
+        <p>I'm also good at working with Claude. This page was built with it.</p>
       </div>
       <ul class="chips skills" aria-label="What I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>
       <footer class="site-foot">
