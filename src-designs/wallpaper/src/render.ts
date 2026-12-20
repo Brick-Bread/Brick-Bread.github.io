@@ -5,6 +5,10 @@ import data from "../../shared/portfolio.json" with { type: "json" };
 import { schemeCss, swatch, STYLES } from "./scheme";
 import { WALLS, shapePolygon } from "./walls";
 import * as si from "simple-icons";
+import copy from "./copy.json" with { type: "json" };
+
+/** Body text lives in copy.json so it can be edited without touching the layout. */
+const T = (k: keyof typeof copy) => copy[k].text;
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -180,7 +184,7 @@ export function render() {
     <section id="top" class="hero" aria-labelledby="name">
       <div class="hero-copy">
         <h1 id="name">brick_bread<span class="dot">.</span></h1>
-        <p class="lead">I write the plugins people play on at UnstableMC, and I keep the machine under them running.</p>
+        <p class="lead">${esc(T("hero.lead"))}</p>
         <div class="actions">
           <a class="btn filled" href="${FRIEND_INVITE}" rel="noopener" data-friend-invite data-username="${esc(discord[1])}">${icon("chat")}DM me on Discord</a>
           <a class="btn tonal" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
@@ -202,7 +206,7 @@ export function render() {
           <div class="pj-body">
             <p class="when">${esc(unstable.when)}</p>
             <h3>${esc(unstable.name)}</h3>
-            <p>A Minecraft network for Java, Bedrock and console players. I co-own it, write its plugins and run the self-hosted machine it lives on.</p>
+            <p>${esc(T("projects.unstablemc"))}</p>
             <div class="card-actions">
               <button type="button" class="address" data-copy="${esc(address)}" data-copied="Copied ${esc(address)}">
                 <code>${esc(address)}</code><span class="swap-icon">${icon("content_copy")}${icon("check")}</span><span class="vh">Copy the server address</span>
@@ -229,7 +233,7 @@ export function render() {
           <div class="pj-body">
             <p class="when">Since October 2026</p>
             <h3>Notch</h3>
-            <p>A dynamic notch for Windows 11: a small pill at the top of the screen that opens to show music, a timer and your coding agents. Written in C#, open source under MIT.</p>
+            <p>${esc(T("projects.notch"))}</p>
             <div class="card-actions">
               <a class="btn tonal" href="https://github.com/Brick-Bread/WNotch" rel="noopener">Source on GitHub${icon("arrow_outward")}</a>
             </div>
@@ -243,7 +247,7 @@ export function render() {
         </div>
         <div class="st">
           <p class="st-n">58</p>
-          <p class="st-l">online at once, our peak at the SMP launch on 14 Nov 2026</p>
+          <p class="st-l">${esc(T("stats.peak"))}</p>
         </div>
         <div class="st">
           <p class="st-n" data-discord="members">1,065</p>
@@ -260,7 +264,7 @@ export function render() {
           <div class="xt-body">
             <p class="xt-co">UnstableMC <span>Sep 2026 to now</span></p>
             <h3>Co-owner and lead developer</h3>
-            <p>I build the plugins players use every day, from King of the Hill to jobs, quests and chat translation. 75 so far. I also run the machine underneath, with every game server in its own Docker container.</p>
+            <p>${esc(T("experience.unstablemc"))}</p>
           </div>
         </li>
         <li class="xt">
@@ -268,7 +272,7 @@ export function render() {
           <div class="xt-body">
             <p class="xt-co">Sylant <span>Dec 2026 to now</span></p>
             <h3>Sales manager</h3>
-            <p>Sylant is a Minecraft and VPS host. I joined in sales and was promoted to manager. I help server owners find hosting that fits what they're running.</p>
+            <p>${esc(T("experience.sylant"))}</p>
           </div>
         </li>
         <li class="xt">
@@ -276,7 +280,7 @@ export function render() {
           <div class="xt-body">
             <p class="xt-co">brickSMP <span>2024 to 2026</span></p>
             <h3>Owner</h3>
-            <p>My first server. I started it after the one I played on shut down, and it's where I learned Minecraft development.</p>
+            <p>${esc(T("experience.bricksmp"))}</p>
           </div>
         </li>
       </ul>
@@ -289,8 +293,8 @@ export function render() {
           <img src="./w/about-skin.webp" width="520" height="941" loading="lazy" alt="brick_bread's Minecraft skin, full body, lit purple" />
         </figure>
         <div class="ab-body">
-          <p class="ab-lead">I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
-          <p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that pulled me into Minecraft development. Now I co-own UnstableMC and run sales at Sylant. I'm also good at working with Claude, and this page was built with it.</p>
+          <p class="ab-lead">${esc(T("about.lead"))}</p>
+          <p>${esc(T("about.story"))}</p>
           <div class="tool-groups">${toolGroups
             .map(([label, list], g) => `<div class="tool-row"><p class="tool-label">${label}</p><ul class="tools-grid" aria-label="${label}">${list.map((n, i) => toolTile(n, g * 5 + i)).join("")}</ul></div>`)
             .join("")}</div>
@@ -300,7 +304,7 @@ export function render() {
 
     <section id="contact" class="section contact" aria-labelledby="contact-h">
       <h2 id="contact-h">Contact me<span class="dot">.</span></h2>
-      <p class="ct-lead">The quickest way to reach me is a DM on Discord. Email works too, it just takes me longer to reply.</p>
+      <p class="ct-lead">${esc(T("contact.lead"))}</p>
       <div class="ct-grid">
         <a class="ct-card ct-discord" href="${FRIEND_INVITE}" rel="noopener" data-friend-invite data-username="${esc(discord[1])}">
           <span class="ct-top"><span class="ct-icon">${brand("siDiscord").svg}</span><span class="ct-badge">Fastest reply</span></span>

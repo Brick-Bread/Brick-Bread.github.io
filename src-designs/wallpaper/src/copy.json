@@ -1,0 +1,42 @@
+{
+  "hero.lead": {
+    "label": "Intro: the line under your name",
+    "text": "I write the plugins people play on at UnstableMC, and I keep the machine under them running."
+  },
+  "projects.unstablemc": {
+    "label": "Projects: UnstableMC card",
+    "text": "A Minecraft network for Java, Bedrock and console players. I co-own it, write its plugins and run the self-hosted machine it lives on."
+  },
+  "projects.notch": {
+    "label": "Projects: Notch card",
+    "text": "A dynamic notch for Windows 11: a small pill at the top of the screen that opens to show music, a timer and your coding agents. Written in C#, open source under MIT."
+  },
+  "stats.peak": {
+    "label": "Projects: text under the 58",
+    "text": "online at once, our peak at the SMP launch on 14 Nov 2026"
+  },
+  "experience.unstablemc": {
+    "label": "Experience: UnstableMC (co-owner and lead developer)",
+    "text": "I build the plugins players use every day, from King of the Hill to jobs, quests and chat translation. 75 so far. I also run the machine underneath, with every game server in its own Docker container."
+  },
+  "experience.sylant": {
+    "label": "Experience: Sylant (sales manager)",
+    "text": "Sylant is a Minecraft and VPS host. I joined in sales and was promoted to manager. I help server owners find hosting that fits what they're running."
+  },
+  "experience.bricksmp": {
+    "label": "Experience: brickSMP (owner)",
+    "text": "My first server. I started it after the one I played on shut down, and it's where I learned Minecraft development."
+  },
+  "about.lead": {
+    "label": "About: big opening line",
+    "text": "I build and run Minecraft servers: the plugins players use, and the machines underneath them."
+  },
+  "about.story": {
+    "label": "About: your story",
+    "text": "It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that pulled me into Minecraft development. Now I co-own UnstableMC and run sales at Sylant. I'm also good at working with Claude, and this page was built with it."
+  },
+  "contact.lead": {
+    "label": "Contact: the line under the heading",
+    "text": "The quickest way to reach me is a DM on Discord. Email works too, it just takes me longer to reply."
+  }
+}
