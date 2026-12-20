@@ -174,7 +174,10 @@ export function render() {
   </aside>
 
   <header class="topbar">
-    ${identity}
+    <a href="#top" class="me">
+      <img src="./w/pfp-192.webp" alt="" width="48" height="48" />
+      <span><strong>brick_bread</strong><span class="tb-sub" aria-live="off">he/they</span></span>
+    </a>
     <div class="topbar-tools">
       ${modeButton}
     </div>
@@ -193,7 +196,7 @@ export function render() {
       </div>
       <figure class="hero-art">
         <button type="button" class="art" data-open-picker aria-haspopup="dialog" aria-label="Change the wallpaper the page takes its colours from" style="--shape:${shapePolygon(w0.shape)};--shape-0:${shapePolygon([w0.shape[0], 0])}">
-          <img src="./w/${w0.file}-1000.webp" alt="${esc(w0.alt)}" width="1000" height="1000" style="object-position:${w0.focus}" />
+          <img src="./w/${w0.file}-1000.webp" srcset="./w/${w0.file}-520.webp 520w, ./w/${w0.file}-1000.webp 1000w" sizes="(max-width: 899px) 60vw, 440px" alt="${esc(w0.alt)}" width="1000" height="1000" style="object-position:${w0.focus}" />
         </button>
       </figure>
     </section>
@@ -202,7 +205,7 @@ export function render() {
       <h2 id="projects-h">What I've made<span class="dot">.</span></h2>
       <div class="pj-grid">
         <article class="card pj pj-umc">
-          <div class="pj-media"><img src="./w/spawn-1200.webp" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" /></div>
+          <div class="pj-media"><img src="./w/spawn-1200.webp" srcset="./w/spawn-640.webp 640w, ./w/spawn-1200.webp 1200w" sizes="(max-width: 899px) 92vw, 50vw" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" /></div>
           <div class="pj-body">
             <p class="when">${esc(unstable.when)}</p>
             <h3>${esc(unstable.name)}</h3>

@@ -49,8 +49,11 @@ function renderWall(w: Wall, animate: boolean) {
   art.style.setProperty("--shape", shapePolygon(w.shape));
   if (artImg.getAttribute("src")?.includes(w.file)) return;
   const next = new Image();
+  next.srcset = `./w/${w.file}-520.webp 520w, ./w/${w.file}-1000.webp 1000w`;
+  next.sizes = artImg.sizes;
   next.src = `./w/${w.file}-1000.webp`;
   const swap = () => {
+    artImg.srcset = next.srcset;
     artImg.src = next.src;
     artImg.alt = w.alt;
     artImg.style.objectPosition = w.focus;
@@ -183,6 +186,16 @@ function markCurrent() {
   let current = key(sections[0]);
   for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.4) current = key(s);
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = key(sections[sections.length - 1]);
+  const sub = document.querySelector<HTMLElement>(".tb-sub");
+  if (sub) {
+    const label = current === "top" ? "he/they" : (document.querySelector(`.bar-nav a[href="#${current}"] .nav-label`)?.textContent ?? "");
+    if (sub.textContent !== label) {
+      sub.classList.remove("tb-swap");
+      void sub.offsetWidth;
+      sub.textContent = label;
+      sub.classList.add("tb-swap");
+    }
+  }
   for (const a of $$<HTMLAnchorElement>(".nav-item")) {
     if (a.hash === `#${current}`) {
       if (!a.hasAttribute("aria-current")) a.setAttribute("aria-current", "location");

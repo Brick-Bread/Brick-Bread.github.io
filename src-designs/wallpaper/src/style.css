@@ -4103,3 +4103,16 @@ html {
     margin-bottom: 18px;
   }
 }
+
+.tb-sub {
+  display: inline-block;
+}
+.tb-swap {
+  animation: tb-in 350ms var(--ease-emph);
+}
+@keyframes tb-in {
+  from {
+    translate: 0 6px;
+    opacity: 0;
+  }
+}
