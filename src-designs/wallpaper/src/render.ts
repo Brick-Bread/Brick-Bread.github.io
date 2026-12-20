@@ -244,15 +244,15 @@ export function render() {
         </figure>
         <div class="ab-body">
           <p class="ab-lead">I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
-          <p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that pulled me into Minecraft development. Now I co-own UnstableMC and run sales at Sylant.</p>
-          <p>I'm also good at working with Claude. This page was built with it.</p>
+          <p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that pulled me into Minecraft development. Now I co-own UnstableMC and run sales at Sylant. I'm also good at working with Claude, and this page was built with it.</p>
           <p class="ab-reach">The quickest way to reach me is a DM on Discord, I'm <strong>${esc(discord[1])}</strong>. Email works too, it just takes me longer to reply.</p>
           <div class="ab-contact">
             <button type="button" class="btn filled" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}. Add me on Discord and send a DM">${icon("chat")}DM me on Discord${icon("content_copy")}</button>
             <a class="btn tonal" href="${esc(email[2] ?? "")}">${icon("mail")}${esc(email[1])}</a>
             <a class="btn tonal" href="${esc(github[2] ?? "")}" rel="noopener">GitHub${icon("arrow_outward")}</a>
           </div>
-          <ul class="chips skills" aria-label="What I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>
+          <p class="ab-label">Tools I use</p>
+          <ul class="chips skills" aria-label="Tools I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>
         </div>
       </div>
       <footer class="site-foot slim">

@@ -2991,3 +2991,112 @@ main > section {
 .hero .actions .btn.tonal {
   height: 44px;
 }
+
+/* ---------- about polish ---------- */
+
+.ab-art {
+  aspect-ratio: 520 / 860;
+  max-height: 64vh;
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+}
+.ab-art img {
+  object-position: 50% 45%;
+}
+.ab-body .ab-reach {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--md-surface-container-low);
+}
+.ab-label {
+  margin-top: 10px;
+  font-size: 0.8125rem !important;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+}
+.about .skills {
+  margin-top: -4px;
+  gap: 6px;
+}
+.about .skills .chip {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 0.8125rem;
+}
+@media (min-width: 900px) and (min-height: 640px) {
+  #about .ab-grid {
+    flex: 1 1 auto;
+    align-content: center;
+    grid-template-columns: minmax(200px, 360px) minmax(0, 640px);
+    justify-content: center;
+    gap: 56px;
+  }
+  #about .site-foot {
+    margin-top: 16px;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 820px) {
+  .ab-art {
+    max-height: 54vh;
+  }
+  .ab-body {
+    gap: 10px;
+  }
+  .ab-body .ab-lead {
+    font-size: 1.1875rem;
+  }
+  .ab-body p {
+    font-size: 0.96875rem;
+  }
+  .ab-body .ab-reach {
+    padding: 10px 14px;
+  }
+}
+@media (max-width: 899px) {
+  .ab-art {
+    max-width: 240px;
+    max-height: none;
+    aspect-ratio: 3 / 4;
+    justify-self: start;
+  }
+}
+
+/* ---------- arrival: heading first, then the content, rising into place ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (min-height: 640px) {
+    @keyframes deck {
+      entry 0% {
+        scale: 0.93;
+        opacity: 0.5;
+        translate: 0 48px;
+      }
+      entry 100% {
+        scale: 1;
+        opacity: 1;
+        translate: 0 0;
+      }
+      exit 0% {
+        scale: 1;
+        opacity: 1;
+        translate: 0 0;
+      }
+      exit 100% {
+        scale: 0.93;
+        opacity: 0.5;
+        translate: 0 -32px;
+      }
+    }
+    main > section > * {
+      animation-range: entry 0% exit 100%;
+    }
+    main > section > *:nth-child(2) {
+      animation-range: entry 8% exit 100%;
+    }
+    main > section > *:nth-child(3) {
+      animation-range: entry 14% exit 100%;
+    }
+  }
+}

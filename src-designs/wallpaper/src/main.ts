@@ -295,10 +295,58 @@ if (pill && !reduce.matches && "IntersectionObserver" in window) {
 
 if (!CSS.supports("animation-timeline: view()") && !reduce.matches) startScrollFallback();
 
-/* ---------- one page per wheel gesture (desktop) ---------- */
+/* ---------- paging: one wheel gesture, key or link = one page, with a custom glide ---------- */
 
 const paged = matchMedia("(min-width: 900px) and (min-height: 640px)");
-let lockUntil = 0;
+const pagesEl = () => $$("main > section");
+const pageTops = () => pagesEl().map((s) => s.getBoundingClientRect().top + scrollY);
+// Quick start, soft landing (an expo-out curve), so a page jump feels snappy but not abrupt.
+const glideEase = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+let gliding = 0;
+let glideEnd = 0;
+
+function glideTo(top: number) {
+  const from = scrollY;
+  const dist = top - from;
+  if (Math.abs(dist) < 1) return;
+  if (reduce.matches) {
+    scrollTo({ top, behavior: "instant" as ScrollBehavior });
+    return;
+  }
+  cancelAnimationFrame(gliding);
+  const html = document.documentElement;
+  html.style.scrollSnapType = "none";
+  html.style.scrollBehavior = "auto";
+  const dur = Math.min(900, 520 + Math.abs(dist) * 0.12);
+  const start = performance.now();
+  glideEnd = start + dur;
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / dur);
+    scrollTo({ top: from + dist * glideEase(t), behavior: "instant" as ScrollBehavior });
+    if (t < 1) gliding = requestAnimationFrame(step);
+    else {
+      html.style.scrollSnapType = "";
+      html.style.scrollBehavior = "";
+    }
+  };
+  gliding = requestAnimationFrame(step);
+}
+
+function currentPage(tops: number[]) {
+  let i = 0;
+  tops.forEach((t, j) => {
+    if (t <= scrollY + innerHeight / 2) i = j;
+  });
+  return i;
+}
+
+function goPage(dir: number) {
+  const tops = pageTops();
+  const i = currentPage(tops);
+  const j = Math.min(tops.length - 1, Math.max(0, i + dir));
+  if (j !== i) glideTo(tops[j]);
+}
+
 let lastWheel = 0;
 addEventListener(
   "wheel",
@@ -307,31 +355,53 @@ addEventListener(
     const quietFor = now - lastWheel;
     lastWheel = now;
     if (!paged.matches || e.ctrlKey || sheet.open || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-    const pages = $$("main > section");
     const dir = Math.sign(e.deltaY);
     if (!dir) return;
-    const tops = pages.map((s) => s.getBoundingClientRect().top + scrollY);
-    // The page we're on: the last one whose top is at or above the middle of the screen.
-    let i = 0;
-    tops.forEach((t, j) => {
-      if (t <= scrollY + innerHeight / 2) i = j;
-    });
-    const page = pages[i];
+    const pages = pagesEl();
+    const tops = pageTops();
+    const i = currentPage(tops);
     const top = tops[i];
-    const bottom = top + page.offsetHeight;
+    const bottom = top + pages[i].offsetHeight;
     // A page taller than the screen scrolls normally until you reach its edge.
-    if (dir > 0 && scrollY + innerHeight < bottom - 2) return;
-    if (dir < 0 && scrollY > top + 2 && page.offsetHeight > innerHeight + 2) return;
-    e.preventDefault();
-    // One gesture, one page: wait out the animation and any trackpad momentum.
-    if (now < lockUntil || quietFor < 120) {
-      lockUntil = Math.max(lockUntil, now);
-      return;
+    if (now > glideEnd) {
+      if (dir > 0 && scrollY + innerHeight < bottom - 2) return;
+      if (dir < 0 && scrollY > top + 2 && pages[i].offsetHeight > innerHeight + 2) return;
     }
-    const j = Math.min(pages.length - 1, Math.max(0, i + dir));
-    if (j === i) return;
-    lockUntil = now + 750;
-    scrollTo({ top: tops[j], behavior: reduce.matches ? "auto" : "smooth" });
+    e.preventDefault();
+    // One gesture, one page: ignore the rest of the gesture and any trackpad momentum.
+    if (now < glideEnd + 80 || quietFor < 120) return;
+    goPage(dir);
   },
   { passive: false },
 );
+
+addEventListener("keydown", (e) => {
+  if (!paged.matches || sheet.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target as HTMLElement;
+  if (t.closest("input, textarea, select, [contenteditable]")) return;
+  const down = ["PageDown", "ArrowDown"].includes(e.key) || (e.key === " " && !e.shiftKey);
+  const up = ["PageUp", "ArrowUp"].includes(e.key) || (e.key === " " && e.shiftKey);
+  if (e.key === "Home" || e.key === "End") {
+    e.preventDefault();
+    const tops = pageTops();
+    glideTo(e.key === "Home" ? tops[0] : tops[tops.length - 1]);
+    return;
+  }
+  if (!down && !up) return;
+  if (t.closest("button, a") && e.key === " ") return;
+  e.preventDefault();
+  if (performance.now() < glideEnd) return;
+  goPage(down ? 1 : -1);
+});
+
+// Nav links and "Back to top" use the same glide.
+document.addEventListener("click", (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]:not(.skip)');
+  if (!a || !paged.matches) return;
+  const el = document.querySelector(a.hash === "#top" ? "#top" : a.hash);
+  if (!el) return;
+  e.preventDefault();
+  const sec = el.closest("main > section") ?? el;
+  glideTo((sec as HTMLElement).getBoundingClientRect().top + scrollY);
+  history.replaceState(null, "", a.hash);
+});
