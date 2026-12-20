@@ -4000,3 +4000,106 @@ html {
     margin: 12px auto 10px;
   }
 }
+
+/* ---------- phone polish ---------- */
+
+@media (max-width: 899px) {
+  main {
+    padding-top: 8px;
+  }
+  .hero {
+    min-height: calc(100svh - 64px - 80px - 64px);
+    align-content: center;
+    gap: 20px;
+    padding: 8px 0 24px;
+  }
+  .hero-art {
+    width: min(58%, 230px);
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 11vw, 3.25rem);
+  }
+  .hero .lead {
+    font-size: 1.125rem;
+    margin-top: 10px;
+  }
+  .hero .actions {
+    margin-top: 22px;
+  }
+
+  /* stats: two small tiles side by side, Discord underneath */
+  .st-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .st-strip .st:last-child {
+    grid-column: 1 / -1;
+  }
+  .st-strip .st-live[hidden] + .st {
+    grid-column: 1 / -1;
+  }
+  .st {
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+  .st-n {
+    font-size: 1.75rem;
+  }
+  .st-l {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  /* experience: shorter logo panels */
+  .xt-art {
+    height: 112px;
+    min-height: 0;
+  }
+  .xt-umc img {
+    width: min(55%, 220px);
+  }
+  .logo-mask {
+    width: min(48%, 200px);
+  }
+  .xt-shape span {
+    width: 76px;
+  }
+  .xt-body {
+    padding: 14px 18px 18px;
+  }
+  .xp-tiles {
+    gap: 12px;
+  }
+
+  /* about: a smaller arch */
+  .ab-art {
+    max-width: 190px;
+    aspect-ratio: 520 / 700;
+  }
+  .ab-grid {
+    gap: 16px;
+  }
+
+  /* contact: a little tighter */
+  .ct-lead {
+    font-size: 1.1875rem;
+    margin-bottom: 16px;
+  }
+  .ct-card {
+    padding: 20px;
+    border-radius: 26px;
+  }
+  .ct-kind {
+    margin-top: 14px;
+  }
+  .ct-discord .ct-handle {
+    font-size: 2rem;
+  }
+
+  .section {
+    padding: 36px 0;
+  }
+  h2 {
+    margin-bottom: 18px;
+  }
+}
