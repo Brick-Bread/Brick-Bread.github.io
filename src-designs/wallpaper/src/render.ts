@@ -109,10 +109,8 @@ export function headCss() {
 
 export function render() {
   const w0 = WALLS[0];
-  const exp = data.experience.filter((e) => e.place !== bricksmp.name); // brickSMP is a line in the UnstableMC card
-  const skills = [...(data.skills as [string, string[]][]).flatMap(([, l]) => l), "Claude Code"];
-  const umcJob = exp.find((e) => e.place === "UnstableMC")!;
-  const sylantJob = exp.find((e) => e.place === "Sylant")!;
+    const skills = [...(data.skills as [string, string[]][]).flatMap(([, l]) => l), "Claude Code"];
+
 
   return `
 <a class="skip" href="#main">Skip to content</a>
@@ -208,31 +206,35 @@ export function render() {
 
     <section id="experience" class="section" aria-labelledby="experience-h">
       <h2 id="experience-h">Experience<span class="dot">.</span></h2>
-      <ol class="xp-line" aria-label="Timeline">
-        <li style="--i:0"><span class="xp-when">2024</span><span class="xp-what">Started brickSMP, my first server</span></li>
-        <li style="--i:1"><span class="xp-when">Sep 2026</span><span class="xp-what">Co-owner of UnstableMC</span></li>
-        <li style="--i:2"><span class="xp-when">14 Nov 2026</span><span class="xp-what">SMP launch, 58 online at once</span></li>
-        <li style="--i:3"><span class="xp-when">Dec 2026</span><span class="xp-what">Joined Sylant, now sales manager</span></li>
-      </ol>
       <ul class="xp-list">
         <li>
-          <span class="xp-tile xp-tile-icon">${icon("dns")}</span>
+          <span class="xp-tile">${icon("dns")}</span>
           <div class="xp-main">
-            <div class="xp-row">
-              <h3>${esc(umcJob.title)} <span class="xp-at">at UnstableMC</span></h3>
-              <p class="xp-date">${esc(umcJob.when)}</p>
+            <p class="xp-co">UnstableMC</p>
+            <div class="xp-row"><h3>Co-owner and lead developer</h3><p class="xp-date">Sep 2026 to now</p></div>
+            <p class="xp-text">I build the plugins players use every day, from King of the Hill to jobs, quests and chat translation. There are 75 of them so far. I also run the machine underneath, with every game server in its own Docker container.</p>
+            <div class="xp-shots">
+              <img src="./w/clip-capitalcity_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="The capital city tower on UnstableMC" style="object-position:50% 25%" />
+              <img src="./w/clip-spawn_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="The clock tower and purple statue at UnstableMC's spawn" style="object-position:50% 45%" />
+              <img src="./w/clip-amplified_plains_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="Amplified plains cliffs on UnstableMC" style="object-position:50% 40%" />
             </div>
-            <p class="xp-text">I write the network's plugins and run the self-hosted machine it lives on. That's 75 plugins so far, including King of the Hill, jobs and daily quests, chat translation and loot drops.</p>
+            <p class="xp-credit">On the server. Footage by ezals.</p>
           </div>
         </li>
         <li>
-          <span class="xp-tile xp-tile-icon">${icon("storefront")}</span>
+          <span class="xp-tile">${icon("storefront")}</span>
           <div class="xp-main">
-            <div class="xp-row">
-              <h3>${esc(sylantJob.title)} <span class="xp-at">at Sylant</span></h3>
-              <p class="xp-date">${esc(sylantJob.when)}</p>
-            </div>
-            <p class="xp-text">Sylant is a Minecraft and VPS hosting company. I started as a sales representative and was promoted to manager. ${esc(sylantJob.points[0])}</p>
+            <p class="xp-co">Sylant</p>
+            <div class="xp-row"><h3>Sales manager</h3><p class="xp-date">Dec 2026 to now</p></div>
+            <p class="xp-text">Sylant is a Minecraft and VPS host. I joined in sales and was promoted to manager. I help server owners find hosting that fits what they're running, and I bring what I've learned running UnstableMC into those conversations.</p>
+          </div>
+        </li>
+        <li>
+          <span class="xp-tile">${icon("flag")}</span>
+          <div class="xp-main">
+            <p class="xp-co">brickSMP</p>
+            <div class="xp-row"><h3>Owner</h3><p class="xp-date">2024 to 2026</p></div>
+            <p class="xp-text">My first server. I started it after the one I played on shut down, and it's where I learned Minecraft development.</p>
           </div>
         </li>
       </ul>
@@ -241,7 +243,7 @@ export function render() {
     <section id="about" class="section about" aria-labelledby="about-h">
       <h2 id="about-h">About me<span class="dot">.</span></h2>
       <div class="about-copy">
-        <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))} The game box has 16 cores and 62 GB of RAM, and every game server on it runs in its own Docker container.</p>
+        <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))}</p>
         <p>I'm also good at working with Claude. This page was built with it.</p>
       </div>
       <ul class="chips skills" aria-label="What I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>

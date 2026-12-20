@@ -2516,3 +2516,106 @@ main > section {
     width: 38px;
   }
 }
+
+/* ---------- experience, take 3 ---------- */
+
+.xp-list > li {
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 22px;
+  padding: 26px 4px;
+}
+.xp-tile {
+  width: 52px;
+  height: 52px;
+  color: var(--md-primary);
+  background: var(--md-secondary-container);
+}
+.xp-tile .i {
+  width: 26px;
+  height: 26px;
+}
+.xp-co {
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--md-primary);
+}
+.xp-list h3 {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 720;
+  line-height: 1.2;
+}
+.xp-list .xp-text {
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--md-on-surface);
+  max-width: 64ch;
+}
+.xp-list .xp-date {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--md-surface-container-high);
+}
+.xp-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  max-width: 720px;
+}
+.xp-shots img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: border-radius 450ms var(--spring-fast), scale 450ms var(--spring-fast);
+}
+.xp-shots img:hover {
+  border-radius: 30px;
+  scale: 1.03;
+}
+.xp-credit {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--md-on-surface-variant);
+}
+@media (min-width: 900px) and (min-height: 640px) {
+  .xp-list > li {
+    padding: 22px 4px;
+  }
+}
+@media (max-width: 899px) {
+  .xp-list > li {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .xp-shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .xp-shots img {
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
+  }
+}
+@media (min-width: 900px) {
+  .xp-shots {
+    max-width: 600px;
+  }
+  .xp-shots img {
+    aspect-ratio: 2 / 1;
+  }
+}
+@media (min-width: 900px) and (max-height: 960px) {
+  .xp-list > li {
+    padding: 16px 4px;
+  }
+  .xp-list .xp-text {
+    margin-top: 4px;
+  }
+  #experience h2 {
+    margin-bottom: 12px;
+  }
+}
