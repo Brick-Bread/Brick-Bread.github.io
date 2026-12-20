@@ -206,35 +206,29 @@ export function render() {
 
     <section id="experience" class="section" aria-labelledby="experience-h">
       <h2 id="experience-h">Experience<span class="dot">.</span></h2>
-      <ul class="xp-list">
-        <li>
-          <span class="xp-tile">${icon("dns")}</span>
-          <div class="xp-main">
-            <p class="xp-co">UnstableMC</p>
-            <div class="xp-row"><h3>Co-owner and lead developer</h3><p class="xp-date">Sep 2026 to now</p></div>
-            <p class="xp-text">I build the plugins players use every day, from King of the Hill to jobs, quests and chat translation. There are 75 of them so far. I also run the machine underneath, with every game server in its own Docker container.</p>
-            <div class="xp-shots">
-              <img src="./w/clip-capitalcity_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="The capital city tower on UnstableMC" style="object-position:50% 25%" />
-              <img src="./w/clip-spawn_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="The clock tower and purple statue at UnstableMC's spawn" style="object-position:50% 45%" />
-              <img src="./w/clip-amplified_plains_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="Amplified plains cliffs on UnstableMC" style="object-position:50% 40%" />
-            </div>
-            <p class="xp-credit">On the server. Footage by ezals.</p>
+      <ul class="xp-tiles">
+        <li class="xt">
+          <div class="xt-art"><img src="./w/clip-capitalcity_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="The capital city tower on UnstableMC" /><span class="xt-credit">Footage by ezals</span></div>
+          <div class="xt-body">
+            <p class="xt-co">UnstableMC <span>Sep 2026 to now</span></p>
+            <h3>Co-owner and lead developer</h3>
+            <p>I build the plugins players use every day, from King of the Hill to jobs, quests and chat translation. 75 so far. I also run the machine underneath, with every game server in its own Docker container.</p>
           </div>
         </li>
-        <li>
-          <span class="xp-tile">${icon("storefront")}</span>
-          <div class="xp-main">
-            <p class="xp-co">Sylant</p>
-            <div class="xp-row"><h3>Sales manager</h3><p class="xp-date">Dec 2026 to now</p></div>
-            <p class="xp-text">Sylant is a Minecraft and VPS host. I joined in sales and was promoted to manager. I help server owners find hosting that fits what they're running, and I bring what I've learned running UnstableMC into those conversations.</p>
+        <li class="xt">
+          <div class="xt-art xt-shape"><span style="clip-path:${shapePolygon([8, 0.09])}">${icon("storefront")}</span></div>
+          <div class="xt-body">
+            <p class="xt-co">Sylant <span>Dec 2026 to now</span></p>
+            <h3>Sales manager</h3>
+            <p>Sylant is a Minecraft and VPS host. I joined in sales and was promoted to manager. I help server owners find hosting that fits what they're running.</p>
           </div>
         </li>
-        <li>
-          <span class="xp-tile">${icon("flag")}</span>
-          <div class="xp-main">
-            <p class="xp-co">brickSMP</p>
-            <div class="xp-row"><h3>Owner</h3><p class="xp-date">2024 to 2026</p></div>
-            <p class="xp-text">My first server. I started it after the one I played on shut down, and it's where I learned Minecraft development.</p>
+        <li class="xt">
+          <div class="xt-art xt-shape xt-past"><span style="clip-path:${shapePolygon([5, 0.13])}">${icon("flag")}</span></div>
+          <div class="xt-body">
+            <p class="xt-co">brickSMP <span>2024 to 2026</span></p>
+            <h3>Owner</h3>
+            <p>My first server. I started it after the one I played on shut down, and it's where I learned Minecraft development.</p>
           </div>
         </li>
       </ul>
