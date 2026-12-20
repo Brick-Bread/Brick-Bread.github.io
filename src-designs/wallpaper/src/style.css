@@ -4117,119 +4117,54 @@ html {
   }
 }
 
-/* ---------- about: the skin as a 3D model that turns toward the cursor ---------- */
+/* ---------- about: the skin as a WebGL model that turns toward the cursor ---------- */
 
 .sk-frame {
   position: relative;
-  container-type: size;
-  background: radial-gradient(120% 80% at 50% 40%, #241338 0%, #120a1f 62%);
-  touch-action: pan-y;
+  background: radial-gradient(120% 80% at 50% 40%, #2a1442 0%, #120a1f 62%);
 }
-.sk-stage {
+.sk-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: 56%;
+  height: 7%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), rgb(150 60 230 / 0.28) 70%, transparent);
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.sk-canvas {
   position: absolute;
   inset: 0;
-  perspective: 1400px;
-  --u: min(calc(100cqh / 40), calc(100cqw / 22));
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 400ms;
 }
-.sk-glow {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: calc(30 * var(--u));
-  height: calc(40 * var(--u));
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(168 85 247 / 0.42), rgb(168 85 247 / 0.12) 60%, transparent);
-  filter: blur(8px);
+.sk-frame.sk-ready .sk-canvas,
+.sk-frame.sk-ready::after {
+  opacity: 1;
 }
-.sk-floor {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 17.5 * var(--u));
-  width: calc(20 * var(--u));
-  height: calc(3 * var(--u));
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), rgb(120 40 200 / 0.25) 70%, transparent);
+.sk-frame.sk-ready .sk-still {
+  visibility: hidden;
 }
-.sk-player,
-.sk-torso,
-.sk-part,
-.sk-off,
-.sk-box {
-  position: absolute;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-}
-.sk-player {
-  left: 50%;
-  top: 50%;
-  --yaw: -14deg;
-  --tilt: -6deg;
-  --hy: 0deg;
-  --hp: 0deg;
-  --arm: 0deg;
-  --sway: 0deg;
-  transform: rotateX(var(--tilt)) rotateY(var(--yaw));
-}
-.sk-body {
-  transform: translate3d(0, calc(-2 * var(--u)), 0);
-}
-.sk-head {
-  transform: translate3d(0, calc(-8 * var(--u)), 0) rotateY(var(--hy)) rotateX(var(--hp));
-}
-.sk-head > .sk-off {
-  transform: translateY(calc(-4 * var(--u)));
-}
-.sk-arm-r {
-  transform: translate3d(calc(-6 * var(--u)), calc(-6 * var(--u)), 0) rotateZ(calc(var(--arm) + 3deg)) rotateX(var(--sway));
-}
-.sk-arm-l {
-  transform: translate3d(calc(6 * var(--u)), calc(-6 * var(--u)), 0) rotateZ(calc(-1 * var(--arm) - 3deg)) rotateX(calc(-1 * var(--sway)));
-}
-.sk-arm-r > .sk-off,
-.sk-arm-l > .sk-off {
-  transform: translateY(calc(4 * var(--u)));
-}
-.sk-leg-r {
-  transform: translate3d(calc(-2 * var(--u)), calc(4 * var(--u)), 0);
-}
-.sk-leg-l {
-  transform: translate3d(calc(2 * var(--u)), calc(4 * var(--u)), 0);
-}
-.sk-leg-r > .sk-off,
-.sk-leg-l > .sk-off {
-  transform: translateY(calc(6 * var(--u)));
-}
-.sk-over {
-  transform: scale3d(var(--sx), var(--sy), var(--sz));
-}
-.sk-f {
-  position: absolute;
-  width: calc(var(--w) * var(--u));
-  height: calc(var(--h) * var(--u));
-  left: calc(var(--w) * var(--u) / -2);
-  top: calc(var(--h) * var(--u) / -2);
-  background: url("/w/skin.png") calc(var(--x) * var(--u) * -1) calc(var(--y) * var(--u) * -1) / calc(64 * var(--u)) calc(64 * var(--u)) no-repeat;
-  image-rendering: pixelated;
-  backface-visibility: hidden;
-}
-/* Minecraft-style face shading, with a purple tint on the sides like the old render's rim light */
-.sk-front { filter: brightness(1.12); }
-.sk-top { filter: brightness(1.3); }
-.sk-left,
-.sk-right { filter: brightness(0.85) sepia(0.4) hue-rotate(225deg) saturate(2.2); }
-.sk-back { filter: brightness(0.62); }
-.sk-bottom { filter: brightness(0.45); }
 .sk-px {
   position: absolute;
+  z-index: 2;
   left: var(--px);
   top: var(--py);
   width: 7px;
   height: 7px;
   background: #b04cf0;
   box-shadow: 0 0 10px rgb(176 76 240 / 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+.sk-frame.sk-ready .sk-px {
   opacity: 0.75;
   animation: sk-float 6s ease-in-out var(--pd) infinite;
 }
@@ -4237,5 +4172,5 @@ html {
   50% { translate: 0 -14px; opacity: 0.35; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sk-px { animation: none; }
+  .sk-frame.sk-ready .sk-px { animation: none; }
 }

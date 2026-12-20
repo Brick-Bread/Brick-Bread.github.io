@@ -2,6 +2,7 @@ import "./style.css";
 import { schemeCss, swatch, type Style } from "./scheme";
 import { WALLS, shapePolygon, type Wall } from "./walls";
 import { startScrollFallback } from "./scroll-fallback";
+import { startSkin } from "./skin3d";
 
 type Mode = "system" | "light" | "dark";
 type State = { wall: string; seed: string; style: Style; mode: Mode; custom?: boolean };
@@ -571,66 +572,5 @@ systemDark.addEventListener("change", syncThemeColour);
 
 /* ---------- About: the 3D skin turns its head and body toward the cursor ---------- */
 
-const skin = document.querySelector<HTMLElement>(".sk-player");
-if (skin) {
-  const frame = skin.closest<HTMLElement>(".sk-frame")!;
-  // Where the pointer is, relative to the model, as -1..1 (clamped); null = no pointer yet.
-  let aim: { x: number; y: number } | null = null;
-  let lastMove = 0;
-  const cur = { yaw: -14, tilt: -6, hy: 0, hp: 0 };
-  let raf = 0;
-  let visible = false;
-
-  const setPose = (t: number) => {
-    let tx = 0;
-    let ty = 0;
-    if (aim && t - lastMove < 4000) {
-      tx = aim.x;
-      ty = aim.y;
-    } else {
-      // Nobody steering (phones, or the mouse left): look around on its own.
-      tx = Math.sin(t / 2100) * 0.55;
-      ty = Math.sin(t / 3300) * 0.25;
-    }
-    const target = { yaw: -14 + tx * 26, tilt: -6 + ty * 5, hy: tx * 24, hp: ty * 22 };
-    const k = reduce.matches ? 1 : 0.09;
-    for (const key of Object.keys(cur) as (keyof typeof cur)[]) cur[key] += (target[key] - cur[key]) * k;
-    // Idle breathing, like the game's arm sway.
-    const arm = reduce.matches ? 0 : Math.cos(t / 1300) * 2.5 + 2.5;
-    const sway = reduce.matches ? 0 : Math.sin(t / 1700) * 3;
-    const s = skin.style;
-    s.setProperty("--yaw", `${cur.yaw.toFixed(2)}deg`);
-    s.setProperty("--tilt", `${cur.tilt.toFixed(2)}deg`);
-    s.setProperty("--hy", `${cur.hy.toFixed(2)}deg`);
-    s.setProperty("--hp", `${cur.hp.toFixed(2)}deg`);
-    s.setProperty("--arm", `${arm.toFixed(2)}deg`);
-    s.setProperty("--sway", `${sway.toFixed(2)}deg`);
-  };
-  const loop = (t: number) => {
-    setPose(t);
-    raf = visible && !reduce.matches ? requestAnimationFrame(loop) : 0;
-  };
-  const start = () => {
-    if (!raf && visible && !reduce.matches) raf = requestAnimationFrame(loop);
-  };
-
-  addEventListener(
-    "pointermove",
-    (e) => {
-      if (!visible) return;
-      const r = frame.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height * 0.3; // roughly the eyes
-      const clamp = (v: number) => Math.max(-1, Math.min(1, v));
-      aim = { x: clamp((e.clientX - cx) / (innerWidth * 0.45)), y: clamp((cy - e.clientY) / (innerHeight * 0.45)) };
-      lastMove = performance.now();
-      if (reduce.matches) setPose(lastMove);
-    },
-    { passive: true },
-  );
-
-  new IntersectionObserver((es) => {
-    visible = es.some((e) => e.isIntersecting);
-    start();
-  }).observe(frame);
-}
+const skinFrame = document.querySelector<HTMLElement>(".sk-frame");
+if (skinFrame) startSkin(skinFrame, reduce);

@@ -34,48 +34,6 @@ function icon(name: string) {
   return `<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="${d}"/></svg>`;
 }
 
-/**
- * brick_bread's skin as a CSS 3D model, built from the 64x64 texture (w/skin.png).
- * Each box is six faces cut from the texture with the standard Minecraft UV layout;
- * all sizes are in skin pixels times --u, so the model scales with its frame.
- */
-function skinBox(tu: number, tv: number, w: number, h: number, d: number, cls: string, inflate = 0) {
-  const u = (n: number) => `calc(${n} * var(--u))`;
-  // [name, width, height, texture x, texture y, transform]
-  const faces: [string, number, number, number, number, string][] = [
-    ["front", w, h, tu + d, tv + d, `translateZ(${u(d / 2)})`],
-    ["back", w, h, tu + 2 * d + w, tv + d, `rotateY(180deg) translateZ(${u(d / 2)})`],
-    ["right", d, h, tu, tv + d, `rotateY(-90deg) translateZ(${u(w / 2)})`],
-    ["left", d, h, tu + d + w, tv + d, `rotateY(90deg) translateZ(${u(w / 2)})`],
-    ["top", w, d, tu + d, tv, `rotateX(90deg) translateZ(${u(h / 2)})`],
-    ["bottom", w, d, tu + d + w, tv, `rotateX(-90deg) translateZ(${u(h / 2)})`],
-  ];
-  const s = inflate ? ` style="--sx:${(w + inflate) / w};--sy:${(h + inflate) / h};--sz:${(d + inflate) / d}"` : "";
-  return `<div class="sk-box ${cls}"${s}>${faces
-    .map(([n, fw, fh, x, y, t]) => `<i class="sk-f sk-${n}" style="--w:${fw};--h:${fh};--x:${x};--y:${y};transform:${t}"></i>`)
-    .join("")}</div>`;
-}
-
-function skinModel() {
-  // [part, base texture, overlay texture, w, h, d, inflate]
-  const part = (cls: string, base: [number, number], over: [number, number], w: number, h: number, d: number, inf: number) =>
-    `<div class="sk-part ${cls}"><div class="sk-off">${skinBox(...base, w, h, d, "sk-base")}${skinBox(...over, w, h, d, "sk-over", inf)}</div></div>`;
-  return `<div class="sk-stage" aria-hidden="true">
-    <div class="sk-glow"></div><div class="sk-floor"></div>
-    <div class="sk-player">
-      <div class="sk-torso">
-        ${part("sk-body", [16, 16], [16, 32], 8, 12, 4, 0.5)}
-        ${part("sk-head", [0, 0], [32, 0], 8, 8, 8, 1)}
-        ${part("sk-arm-r", [40, 16], [40, 32], 4, 12, 4, 0.5)}
-        ${part("sk-arm-l", [32, 48], [48, 48], 4, 12, 4, 0.5)}
-      </div>
-      ${part("sk-leg-r", [0, 16], [0, 32], 4, 12, 4, 0.5)}
-      ${part("sk-leg-l", [16, 48], [0, 48], 4, 12, 4, 0.5)}
-    </div>
-    <span class="sk-px" style="--px:8%;--py:22%;--pd:0s"></span><span class="sk-px" style="--px:86%;--py:14%;--pd:-2s"></span><span class="sk-px" style="--px:12%;--py:70%;--pd:-4s"></span><span class="sk-px" style="--px:90%;--py:64%;--pd:-1s"></span><span class="sk-px" style="--px:78%;--py:84%;--pd:-3s"></span>
-  </div>`;
-}
-
 type Contact = [string, string, string?];
 const contact = data.contact as Contact[];
 const get = (k: string) => contact.find((c) => c[0] === k)!;
@@ -334,8 +292,10 @@ export function render() {
     <section id="about" class="section about" aria-labelledby="about-h">
       <h2 id="about-h">About me<span class="dot">.</span></h2>
       <div class="ab-grid">
-        <figure class="ab-art sk-frame" role="img" aria-label="brick_bread's Minecraft skin in 3D, dark hair and a dark hoodie, turning to follow the cursor">
-          ${skinModel()}
+        <figure class="ab-art sk-frame">
+          <img class="sk-still" src="./w/about-skin.webp" width="520" height="941" loading="lazy" alt="brick_bread's Minecraft skin, dark hair and a dark hoodie, lit purple" />
+          <canvas class="sk-canvas" aria-hidden="true"></canvas>
+          <span class="sk-px" style="--px:8%;--py:22%;--pd:0s"></span><span class="sk-px" style="--px:86%;--py:14%;--pd:-2s"></span><span class="sk-px" style="--px:12%;--py:70%;--pd:-4s"></span><span class="sk-px" style="--px:90%;--py:64%;--pd:-1s"></span><span class="sk-px" style="--px:78%;--py:84%;--pd:-3s"></span>
         </figure>
         <div class="ab-body">
           <p class="ab-lead">${esc(T("about.lead"))}</p>
