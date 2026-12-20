@@ -2422,7 +2422,7 @@ main > section {
     main > section > * {
       animation: deck linear both;
       animation-timeline: --page;
-      transform-origin: 50% 50%;
+      transform-origin: 50% 0;
     }
     /* the hero picture already turns with scroll; give its frame the deck motion instead */
     main > section.hero > * {
@@ -2627,7 +2627,7 @@ main > section {
     min-height: 86vh;
     min-height: 86dvh;
     justify-content: flex-start;
-    padding: clamp(40px, 8vh, 88px) 0 24px;
+    padding: clamp(28px, 5vh, 56px) 0 24px;
   }
   main > section.hero {
     min-height: 86vh;
@@ -2667,5 +2667,54 @@ main > section {
   .hero {
     min-height: calc(100svh - 64px - 80px - 72px);
     padding-bottom: 24px;
+  }
+}
+
+/* ---------- fill each page instead of leaving a gap under short content ---------- */
+
+@media (min-width: 1200px) and (min-height: 640px) {
+  #projects .server-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  #projects .server-grid .feature {
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 0;
+  }
+  #projects .feature .cover {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  #projects .feature .card-body {
+    align-self: center;
+    padding: 24px 28px;
+  }
+  #projects .server-grid .stats {
+    grid-column: 2;
+    grid-row: 1;
+    align-content: space-evenly;
+  }
+  #notch .notch {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: stretch;
+  }
+  #notch .notch .card-body {
+    align-self: center;
+  }
+  #notch .notch-demo,
+  #notch .desk {
+    height: 100%;
+    min-height: 280px;
+  }
+  #about .site-foot {
+    margin-top: auto;
   }
 }
