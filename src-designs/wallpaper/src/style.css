@@ -2399,9 +2399,9 @@ main > section {
     }
     @keyframes deck {
       entry 0% {
-        scale: 0.86;
-        opacity: 0.25;
-        filter: blur(2px);
+        scale: 0.93;
+        opacity: 0.5;
+        filter: blur(0);
       }
       entry 100% {
         scale: 1;
@@ -2414,9 +2414,9 @@ main > section {
         filter: blur(0);
       }
       exit 100% {
-        scale: 0.86;
-        opacity: 0.25;
-        filter: blur(2px);
+        scale: 0.93;
+        opacity: 0.5;
+        filter: blur(0);
       }
     }
     main > section > * {
@@ -2624,14 +2624,14 @@ main > section {
 
 @media (min-width: 900px) and (min-height: 640px) {
   main > section {
-    min-height: 86vh;
-    min-height: 86dvh;
+    min-height: 80vh;
+    min-height: 80dvh;
     justify-content: flex-start;
-    padding: clamp(28px, 5vh, 56px) 0 24px;
+    padding: clamp(18px, 3vh, 36px) 0 16px;
   }
   main > section.hero {
-    min-height: 86vh;
-    min-height: 86dvh;
+    min-height: 80vh;
+    min-height: 80dvh;
     align-content: center;
     padding: 24px 0;
   }
