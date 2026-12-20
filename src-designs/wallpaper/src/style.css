@@ -2865,3 +2865,129 @@ main > section {
   justify-self: start;
   align-self: start;
 }
+
+/* ---------- experience logos ---------- */
+
+.xt-umc {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 70% at 50% 45%, rgb(190 60 255 / 0.35), transparent 70%),
+    linear-gradient(160deg, #241036, #120a1f);
+}
+.xt-umc img {
+  position: static;
+  width: min(70%, 300px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.5));
+}
+.xt:hover .xt-umc img {
+  scale: 1.06;
+}
+.xt-sylant {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70% 90% at 80% 10%, color-mix(in srgb, var(--md-primary) 18%, transparent), transparent 70%),
+    var(--md-secondary-container);
+}
+.logo-mask {
+  display: block;
+  width: min(66%, 280px);
+  aspect-ratio: 600 / 172;
+  background: var(--md-on-secondary-container);
+  -webkit-mask: url("/w/sylant-logo.webp") center / contain no-repeat;
+  mask: url("/w/sylant-logo.webp") center / contain no-repeat;
+  transition: scale 600ms var(--spring-fast);
+}
+.xt:hover .logo-mask {
+  scale: 1.06;
+}
+
+/* ---------- about ---------- */
+
+.ab-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.ab-art {
+  margin: 0;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #120a1f;
+  aspect-ratio: 4 / 5;
+  max-height: 62vh;
+}
+.ab-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: scale 800ms var(--ease-emph);
+}
+.ab-art:hover img {
+  scale: 1.04;
+}
+.ab-body {
+  display: grid;
+  gap: 14px;
+  max-width: 62ch;
+}
+.ab-body p {
+  color: var(--md-on-surface-variant);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.ab-body .ab-lead {
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  font-variation-settings: var(--round);
+}
+.ab-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.ab-contact .btn.tonal {
+  height: 44px;
+}
+.about .skills {
+  margin-top: 4px;
+}
+.site-foot.slim {
+  margin-top: 32px;
+  padding: 14px 8px 0;
+  border-radius: 0;
+  background: none;
+  border-top: 1px solid var(--md-outline-variant);
+  align-items: center;
+}
+.site-foot.slim .legal {
+  max-width: 80ch;
+}
+@media (max-width: 899px) {
+  .ab-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ab-art {
+    max-width: 260px;
+    aspect-ratio: 1;
+  }
+}
+
+.ab-body .ab-reach {
+  color: var(--md-on-surface);
+}
+.ab-reach strong {
+  color: var(--md-primary);
+}
+.hero .actions .btn.tonal {
+  height: 44px;
+}

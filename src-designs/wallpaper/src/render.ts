@@ -136,7 +136,8 @@ export function render() {
         <h1 id="name">brick_bread<span class="dot">.</span></h1>
         <p class="lead">I write the plugins people play on at UnstableMC, and I keep the machine under them running.</p>
         <div class="actions">
-          <a class="btn filled" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
+          <button type="button" class="btn filled" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}. Add me on Discord and send a DM">${icon("chat")}DM me on Discord</button>
+          <a class="btn tonal" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
 
         </div>
       </div>
@@ -209,7 +210,7 @@ export function render() {
       <h2 id="experience-h">Experience<span class="dot">.</span></h2>
       <ul class="xp-tiles">
         <li class="xt">
-          <div class="xt-art"><img src="./w/clip-capitalcity_broll-poster-1000.webp" width="900" height="1600" loading="lazy" alt="The capital city tower on UnstableMC" /><span class="xt-credit">Footage by ezals</span></div>
+          <div class="xt-art xt-umc"><img src="./w/unstablemc-logo.webp" width="640" height="196" loading="lazy" alt="UnstableMC" /></div>
           <div class="xt-body">
             <p class="xt-co">UnstableMC <span>Sep 2026 to now</span></p>
             <h3>Co-owner and lead developer</h3>
@@ -217,7 +218,7 @@ export function render() {
           </div>
         </li>
         <li class="xt">
-          <div class="xt-art xt-shape"><span style="clip-path:${shapePolygon([8, 0.09])}">${icon("storefront")}</span></div>
+          <div class="xt-art xt-sylant"><span class="logo-mask" role="img" aria-label="Sylant"></span></div>
           <div class="xt-body">
             <p class="xt-co">Sylant <span>Dec 2026 to now</span></p>
             <h3>Sales manager</h3>
@@ -237,22 +238,26 @@ export function render() {
 
     <section id="about" class="section about" aria-labelledby="about-h">
       <h2 id="about-h">About me<span class="dot">.</span></h2>
-      <div class="about-copy">
-        <p>${esc(data.about[0].replace(/^Hi, I'm brick_bread\. /, ""))}</p>
-        <p>I'm also good at working with Claude. This page was built with it.</p>
-      </div>
-      <ul class="chips skills" aria-label="What I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>
-      <footer class="site-foot">
-        <div>
-          <p class="foot-name">brick_bread<span class="dot">.</span></p>
-          <ul class="foot-links">
-            <li><a href="${esc(email[2] ?? "")}">${esc(email[1])}</a></li>
-            <li><a href="${esc(github[2] ?? "")}" rel="noopener">GitHub</a></li>
-            <li><button type="button" data-copy="${esc(discord[1])}" data-copied="Copied my Discord username">Discord: ${esc(discord[1])}</button></li>
-          </ul>
-          <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Wallpapers other than my skin are UnstableMC's, the trailer shots by ezals.</p>
+      <div class="ab-grid">
+        <figure class="ab-art">
+          <img src="./w/about-skin.webp" width="520" height="941" loading="lazy" alt="brick_bread's Minecraft skin, full body, lit purple" />
+        </figure>
+        <div class="ab-body">
+          <p class="ab-lead">I build and run Minecraft servers: the plugins players use, and the machines underneath them.</p>
+          <p>It started when a server I used to play on shut down. I made my own, brickSMP, to replace it, and that pulled me into Minecraft development. Now I co-own UnstableMC and run sales at Sylant.</p>
+          <p>I'm also good at working with Claude. This page was built with it.</p>
+          <p class="ab-reach">The quickest way to reach me is a DM on Discord, I'm <strong>${esc(discord[1])}</strong>. Email works too, it just takes me longer to reply.</p>
+          <div class="ab-contact">
+            <button type="button" class="btn filled" data-copy="${esc(discord[1])}" data-copied="Copied ${esc(discord[1])}. Add me on Discord and send a DM">${icon("chat")}DM me on Discord${icon("content_copy")}</button>
+            <a class="btn tonal" href="${esc(email[2] ?? "")}">${icon("mail")}${esc(email[1])}</a>
+            <a class="btn tonal" href="${esc(github[2] ?? "")}" rel="noopener">GitHub${icon("arrow_outward")}</a>
+          </div>
+          <ul class="chips skills" aria-label="What I use">${skills.map((k, i) => `<li class="chip" style="--i:${i}">${esc(k)}</li>`).join("")}</ul>
         </div>
-        <a class="btn tonal top" href="#top">${icon("arrow_upward")}Back to top</a>
+      </div>
+      <footer class="site-foot slim">
+        <p class="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Wallpapers other than my skin are UnstableMC's, the trailer shots by ezals.</p>
+        <a class="btn text top" href="#top">${icon("arrow_upward")}Back to top</a>
       </footer>
     </section>
 
