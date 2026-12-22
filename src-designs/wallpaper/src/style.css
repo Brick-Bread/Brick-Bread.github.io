@@ -4174,3 +4174,68 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .sk-frame.sk-ready .sk-px { animation: none; }
 }
+
+/* ---------- three projects: equal columns, two then one full-width on narrower desktops ---------- */
+@media (min-width: 1200px) {
+  .pj-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .pj-mtv {
+    grid-column: 1 / -1;
+  }
+}
+.pj-mtv .pj-media > img {
+  object-position: 0 50%;
+}
+
+/* The Notch drawing in a narrow card: music and agents only, sized to fit whole. */
+.pj-notch .notch-demo {
+  container: notch / size;
+}
+@media (min-width: 900px) {
+  @container notch (max-width: 480px) {
+    .pj-notch .np-pill.open {
+      top: 10px;
+      width: calc(100% - 20px);
+      height: calc(100% - 20px);
+      border-radius: 20px;
+    }
+    .pj-notch .pill-open {
+      inset: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .pj-notch .tile {
+      align-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 13px;
+    }
+    .pj-notch .timer,
+    .pj-notch .controls {
+      display: none;
+    }
+    .pj-notch .music {
+      grid-template-columns: 40px 1fr;
+      grid-template-rows: auto 40px;
+    }
+    .pj-notch .art-sq {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+    .pj-notch .agent {
+      padding: 4px 8px;
+      border-radius: 9px;
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+  }
+}
+/* The grid gap spaces the cards; the general .card + .card margin pushed later ones down. */
+.pj-grid > .pj {
+  margin-top: 0;
+}

@@ -11,6 +11,10 @@
     "label": "Projects: Notch card",
     "text": "A dynamic notch for Windows 11: a small pill at the top of the screen that opens to show music, a timer and your coding agents. Written in C#, open source under MIT."
   },
+  "projects.materialtv": {
+    "label": "Projects: MaterialTV card",
+    "text": "An ad-free Material 3 home screen for Amazon Fire TV, with its own screensaver, sleep timer and widgets. Written in Java, open source under GPL-3.0."
+  },
   "stats.peak": {
     "label": "Projects: text under the 58",
     "text": "players online at once, our peak at the SMP launch on 14 Nov 2026"

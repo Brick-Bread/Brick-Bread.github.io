@@ -200,7 +200,7 @@ export function render() {
       <h2 id="projects-h">What I've made<span class="dot">.</span></h2>
       <div class="pj-grid">
         <article class="card pj pj-umc">
-          <div class="pj-media"><img src="./w/spawn-1200.webp" srcset="./w/spawn-640.webp 640w, ./w/spawn-1200.webp 1200w" sizes="(max-width: 899px) 92vw, 50vw" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" /></div>
+          <div class="pj-media"><img src="./w/spawn-1200.webp" srcset="./w/spawn-640.webp 640w, ./w/spawn-1200.webp 1200w" sizes="(max-width: 899px) 92vw, 30vw" width="1200" height="631" loading="lazy" alt="UnstableMC's spawn from the ground: a grey cathedral, trees and a gold tower under a blue sky" /></div>
           <div class="pj-body">
             <p class="when">${esc(unstable.when)}</p>
             <h3>${esc(unstable.name)}</h3>
@@ -234,6 +234,17 @@ export function render() {
             <p>${esc(T("projects.notch"))}</p>
             <div class="card-actions">
               <a class="btn tonal" href="https://github.com/Brick-Bread/WNotch" rel="noopener">Source on GitHub${icon("arrow_outward")}</a>
+            </div>
+          </div>
+        </article>
+        <article class="card pj pj-mtv">
+          <div class="pj-media"><img src="./w/materialtv-1200.webp" srcset="./w/materialtv-640.webp 640w, ./w/materialtv-1200.webp 1200w" sizes="(max-width: 899px) 92vw, 30vw" width="1200" height="675" loading="lazy" alt="MaterialTV's screensaver on a TV: a large clock over soft purple shapes, with weather and countdown chips" /></div>
+          <div class="pj-body">
+            <p class="when">Since November 2026</p>
+            <h3>MaterialTV</h3>
+            <p>${esc(T("projects.materialtv"))}</p>
+            <div class="card-actions">
+              <a class="btn tonal" href="https://github.com/Brick-Bread/MaterialTV" rel="noopener">Source on GitHub${icon("arrow_outward")}</a>
             </div>
           </div>
         </article>
