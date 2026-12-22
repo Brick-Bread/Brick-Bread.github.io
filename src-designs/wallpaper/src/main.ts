@@ -238,6 +238,7 @@ async function players() {
       return; // the server or the lookup didn't answer; show nothing
     }
   }
+  if (seen.n < 20) return; // a quiet hour isn't worth a headline number
   const mins = Math.round((Date.now() - seen.at) / 60_000);
   tile.querySelector("[data-live-n]")!.textContent = String(seen.n);
   tile.querySelector("[data-live-when]")!.textContent = mins < 1 ? "right now" : `${mins} minute${mins === 1 ? "" : "s"} ago`;
@@ -276,33 +277,6 @@ async function discordCount() {
   sub.textContent = `, ${seen.online.toLocaleString("en-GB")} online ${when}`;
 }
 discordCount();
-
-/* ---------- Notch drawing: closed until it scrolls into view, then it opens ---------- */
-
-const pill = document.querySelector<HTMLElement>(".notch-demo .np-pill");
-if (pill && !reduce.matches && "IntersectionObserver" in window) {
-  pill.classList.remove("open");
-  const io = new IntersectionObserver(
-    (es) => {
-      for (const e of es) {
-        if (!e.isIntersecting) continue;
-        window.setTimeout(() => pill.classList.add("open"), 500);
-        io.disconnect();
-      }
-    },
-    { threshold: 0.7 },
-  );
-  io.observe(pill.parentElement!);
-  const demo = pill.closest(".notch-demo")!;
-  // Hovering replays it: the pill closes, then opens again.
-  let replay = 0;
-  demo.addEventListener("pointerenter", () => {
-    if (!pill.classList.contains("open")) return;
-    pill.classList.remove("open");
-    clearTimeout(replay);
-    replay = window.setTimeout(() => pill.classList.add("open"), 800);
-  });
-}
 
 /* ---------- scroll-driven animation where CSS can't do it (Firefox) ---------- */
 

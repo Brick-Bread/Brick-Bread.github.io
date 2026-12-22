@@ -4,15 +4,6 @@
 window.PORTFOLIO = {
   name: "brick_bread",
 
-  // Shown next to the ASCII banner, neofetch style.
-  info: [
-    ["Role", "Co-owner & Lead Developer, UnstableMC"],
-    ["Work", "Sales Manager, Sylant"],
-    ["Stack", "Java, Python, Skript"],
-    ["Host", "Debian 13 · 16 cores · 62 GB RAM · Docker"],
-    ["Status", "Building UnstableMC, selling Sylant hosting"],
-  ],
-
   // One string per paragraph.
   about: [
     "Hi, I'm brick_bread. I build and run Minecraft servers: the plugins players use, and the machines underneath them.",
@@ -40,10 +31,10 @@ window.PORTFOLIO = {
   ],
 
   skills: [
-    ["languages", ["Java", "Python", "Skript", "JavaScript", "TypeScript"]],
+    ["languages", ["Java", "Python", "C#", "Skript", "JavaScript"]],
     ["minecraft", ["Paper", "Folia", "Velocity", "Minestom", "Bedrock"]],
     ["infra", ["Linux", "Docker", "nginx", "Tailscale", "MariaDB"]],
-    ["web", ["HTML", "CSS", "Astro"]],
+    ["web", ["TypeScript", "HTML/CSS", "Astro"]],
   ],
 
   experience: [
@@ -75,18 +66,6 @@ window.PORTFOLIO = {
 
   // Leave empty to hide the education section.
   education: [],
-
-  // Hardware shown by the btop command, added together across servers.
-  // game and build were read from the machines on 2026-11-30; add a block per server.
-  // Disk sizes are in GB. A server with no cores listed counts towards storage only.
-  servers: [
-    { name: "game", cpu: "AMD Ryzen 9 9950X", cores: 16, memGiB: 62.8, diskGiB: 393, diskUsedGiB: 197 },
-    { name: "build", cpu: "Intel Xeon E5-1620 v2", cores: 8, memGiB: 31.3, diskGiB: 109, diskUsedGiB: 54 },
-    { name: "storage", diskGiB: 16000, diskUsedGiB: 4000 },
-  ],
-
-  // Shown above the contact list and at the end of the welcome message.
-  pitch: "Have a project? Hit me up!",
 
   contact: [
     ["email", "brick_bbread@proton.me", "mailto:brick_bbread@proton.me"],

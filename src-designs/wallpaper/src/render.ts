@@ -125,7 +125,7 @@ export function headCss() {
 const TOOL_LOGOS: Record<string, string> = {
   Java: "siOpenjdk", Python: "siPython", JavaScript: "siJavascript", TypeScript: "siTypescript",
   Paper: "paper", Folia: "folia", Velocity: "velocity", Linux: "siLinux", Docker: "siDocker",
-  nginx: "siNginx", Tailscale: "siTailscale", MariaDB: "siMariadb", HTML: "siHtml5", CSS: "siCss",
+  nginx: "siNginx", Tailscale: "siTailscale", MariaDB: "siMariadb", "C#": "siDotnet", "HTML/CSS": "siHtml5",
   Astro: "siAstro", "Claude Code": "siClaude",
 };
 const TOOL_ICONS: Record<string, string> = { Skript: "description", Bedrock: "devices" };
@@ -215,25 +215,15 @@ export function render() {
         </article>
         <article class="card pj pj-notch">
           <div class="pj-media">
-            <div class="notch-demo" aria-hidden="true">
-              <div class="desk">
-                <div class="np-pill open">
-                  <div class="pill-closed"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="pill-time">25:00</span></div>
-                  <div class="pill-open">
-                    <div class="tile music"><span class="label">Now playing</span><span class="art-sq"></span><span class="bar"><i></i></span><span class="controls"><b></b><b class="play"></b><b></b></span></div>
-                    <div class="tile timer"><span class="label">Timer</span><span class="big-t">25:00</span><span class="chips-row"><em>Pomodoro</em><em>5 min</em><em>15 min</em></span></div>
-                    <div class="tile agents"><span class="label">Agents</span><span class="agent"><span class="dot-live"></span>Claude Code</span><span class="agent"><span class="dot-idle"></span>Codex</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <img src="./w/notch-1100.webp" srcset="./w/notch-640.webp 640w, ./w/notch-1100.webp 1100w" sizes="(max-width: 899px) 84vw, 30vw" width="1100" height="553" loading="lazy" alt="Notch open at the top of the screen, showing the song that's playing, a timer and a calendar" />
           </div>
           <div class="pj-body">
-            <p class="when">Since October 2026</p>
+            <p class="when">Oct 2026 · 1,300+ downloads</p>
             <h3>Notch</h3>
             <p>${esc(T("projects.notch"))}</p>
             <div class="card-actions">
-              <a class="btn tonal" href="https://github.com/Brick-Bread/WNotch" rel="noopener">Source on GitHub${icon("arrow_outward")}</a>
+              <a class="btn tonal" href="https://github.com/Brick-Bread/WNotch/releases/latest" rel="noopener">${icon("download")}Download</a>
+              <a class="btn text" href="https://github.com/Brick-Bread/WNotch" rel="noopener">Source${icon("arrow_outward")}</a>
             </div>
           </div>
         </article>

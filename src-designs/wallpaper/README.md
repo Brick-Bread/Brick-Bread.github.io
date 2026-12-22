@@ -26,8 +26,8 @@ the wallpaper in an M3 shape that morphs when it changes.
   It builds with canonical and Open Graph tags and `scripts/publish-live.mjs` copies it into the repo root
   (`index.html`, `assets/`, `fonts/`, `w/`). `og.png` at the root is a 1200×630 capture of the page.
 - The default wallpaper is brick_bread's skin. The picker opens from the hero picture only.
-- Notch shots are brick_bread's own screenshots from their Nextcloud (1–2 Oct and 2 Nov 2026),
-  cropped to the app. They confirmed Notch is their work; nothing else from that folder is used.
+- The Notch shot is the "New Age" theme screenshot from the WNotch repo; the download count in render.ts is
+  typed in by hand (Notch-Setup downloads on GitHub, 1,306 on 22 Dec 2026).
 
 - Layout (Dec 2026, after "too much going on"): one full-screen page per section, CSS scroll snapping
   (mandatory on desktop, proximity on phones) plus a wheel handler in `main.ts` so one wheel or

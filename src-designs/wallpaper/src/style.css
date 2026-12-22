@@ -638,197 +638,6 @@ h2 {
 
 /* ---------- Notch drawing ---------- */
 
-.notch-demo {
-  min-width: 0;
-}
-.desk {
-  position: relative;
-  height: 280px;
-  border-radius: 22px;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 15% 100%, var(--md-tertiary-container), transparent 60%),
-    radial-gradient(100% 80% at 90% 10%, var(--md-primary-container), transparent 65%),
-    var(--md-secondary-container);
-}
-.np-pill {
-  --ink: #ececf1;
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  translate: -50% 0;
-  width: 190px;
-  height: 38px;
-  border-radius: 999px;
-  background: #0c0c0e;
-  color: var(--ink);
-  overflow: hidden;
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
-  transition:
-    width 700ms var(--spring-slow),
-    height 700ms var(--spring-slow),
-    border-radius 700ms var(--spring-slow);
-}
-.np-pill.open {
-  width: min(calc(100% - 24px), 540px);
-  height: 196px;
-  border-radius: 28px;
-}
-.pill-closed {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  transition: opacity 200ms linear;
-}
-.np-pill.open .pill-closed {
-  opacity: 0;
-}
-.pill-time {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.eq {
-  display: flex;
-  align-items: end;
-  gap: 3px;
-  height: 14px;
-}
-.eq i {
-  width: 3px;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--md-primary);
-  transform-origin: bottom;
-  animation: eq 900ms ease-in-out 8 alternate;
-}
-.eq i:nth-child(2) { animation-delay: -300ms; }
-.eq i:nth-child(3) { animation-delay: -600ms; }
-.eq i:nth-child(4) { animation-delay: -150ms; }
-@keyframes eq {
-  from { scale: 1 0.3; }
-  to { scale: 1 1; }
-}
-.pill-open {
-  position: absolute;
-  inset: 12px;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr;
-  gap: 8px;
-  opacity: 0;
-  translate: 0 -8px;
-  transition:
-    opacity 200ms linear,
-    translate 500ms var(--spring-fast);
-}
-.np-pill.open .pill-open {
-  opacity: 1;
-  translate: 0 0;
-  transition-delay: 250ms;
-}
-.tile {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 18px;
-  background: #1b1b20;
-  min-width: 0;
-}
-.tile .label {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: #9a9aa6;
-}
-.music {
-  grid-template-columns: 56px 1fr;
-  grid-template-rows: auto 56px auto;
-}
-.music .label {
-  grid-column: 1 / -1;
-}
-.art-sq {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary));
-}
-.music .bar {
-  align-self: center;
-  height: 4px;
-  border-radius: 2px;
-  background: #34343c;
-  overflow: hidden;
-}
-.music .bar i {
-  display: block;
-  width: 40%;
-  height: 100%;
-  background: var(--md-primary);
-}
-.controls {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-}
-.controls b {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #2a2a31;
-}
-.controls b.play {
-  background: var(--md-primary);
-}
-.big-t {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.chips-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.chips-row em {
-  font-style: normal;
-  font-size: 0.625rem;
-  font-weight: 600;
-  padding: 3px 7px;
-  border-radius: 999px;
-  background: #2a2a31;
-}
-.chips-row em:first-child {
-  background: var(--md-primary);
-  color: var(--md-on-primary);
-}
-.agent {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: #24242a;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.dot-live,
-.dot-idle {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #6dd58c;
-  flex: none;
-}
-.dot-idle {
-  background: #6b6b75;
-}
-
 /* ---------- plugins (work) ---------- */
 
 .plugins {
@@ -1964,27 +1773,6 @@ h1 .dot {
   .media {
     grid-template-columns: 1fr;
   }
-  .desk {
-    height: 340px;
-  }
-  .np-pill.open {
-    height: 300px;
-  }
-  .pill-open {
-    grid-template-columns: 1fr 1fr;
-  }
-  .pill-open .music {
-    grid-column: 1 / -1;
-    grid-template-rows: auto auto;
-    grid-template-columns: 40px 1fr auto;
-  }
-  .pill-open .music .art-sq {
-    width: 40px;
-    height: 40px;
-  }
-  .pill-open .music .controls {
-    grid-column: auto;
-  }
   .section.band {
     margin-inline: -12px;
     padding: 32px 12px 24px;
@@ -2700,20 +2488,6 @@ main > section {
     grid-row: 1;
     align-content: space-evenly;
   }
-  #notch .notch {
-    flex: 1 1 auto;
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    align-items: stretch;
-  }
-  #notch .notch .card-body {
-    align-self: center;
-  }
-  #notch .notch-demo,
-  #notch .desk {
-    height: 100%;
-    min-height: 280px;
-  }
   #about .site-foot {
     margin-top: auto;
   }
@@ -2771,37 +2545,6 @@ main > section {
   color: #fff;
   font-size: 0.6875rem;
   font-weight: 500;
-}
-.xt-shape {
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(70% 90% at 80% 10%, color-mix(in srgb, var(--md-primary) 18%, transparent), transparent 70%),
-    var(--md-secondary-container);
-}
-.xt-shape span {
-  display: grid;
-  place-items: center;
-  width: min(42%, 150px);
-  aspect-ratio: 1;
-  background: var(--md-primary);
-  color: var(--md-on-primary);
-  transition: rotate 900ms var(--spring-slow), scale 600ms var(--spring-fast);
-}
-.xt-shape .i {
-  width: 40%;
-  height: 40%;
-}
-.xt:hover .xt-shape span {
-  rotate: 40deg;
-  scale: 1.06;
-}
-.xt:hover .xt-shape span .i {
-  rotate: -40deg;
-}
-.xt-past span {
-  background: var(--md-tertiary);
-  color: var(--md-on-tertiary);
 }
 .xt-body {
   padding: 18px 22px 22px;
@@ -3191,66 +2934,6 @@ main > section {
   }
   .hero-art {
     justify-self: center;
-  }
-}
-@media (min-width: 1200px) and (min-height: 640px) {
-  #notch .notch .card-body {
-    padding: 28px 32px;
-  }
-  #notch .notch h3 {
-    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-    margin-bottom: 14px;
-  }
-  #notch .notch .card-body > p:not(.when) {
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--md-on-surface-variant);
-  }
-  #notch .desk {
-    display: grid;
-  }
-  #notch .np-pill {
-    top: 18px;
-  }
-  #notch .np-pill.open {
-    width: min(calc(100% - 48px), 680px);
-    height: min(calc(100% - 48px), 300px);
-    border-radius: 34px;
-  }
-  #notch .pill-open {
-    inset: 14px;
-    gap: 10px;
-  }
-  #notch .tile {
-    padding: 16px;
-    border-radius: 22px;
-  }
-  #notch .tile .label {
-    font-size: 0.8125rem;
-  }
-  #notch .big-t {
-    font-size: 2.5rem;
-  }
-  #notch .music {
-    grid-template-columns: 76px 1fr;
-    grid-template-rows: auto 76px auto;
-  }
-  #notch .art-sq {
-    width: 76px;
-    height: 76px;
-    border-radius: 16px;
-  }
-  #notch .controls b {
-    width: 28px;
-    height: 28px;
-  }
-  #notch .agent {
-    padding: 10px 12px;
-    font-size: 0.875rem;
-  }
-  #notch .chips-row em {
-    font-size: 0.75rem;
-    padding: 4px 9px;
   }
 }
 
@@ -3707,20 +3390,6 @@ a.ct-card[role="button"] {
   margin-top: auto;
   padding-top: 16px;
 }
-.pj-notch .notch-demo,
-.pj-notch .desk {
-  height: 100%;
-}
-.pj-notch .desk {
-  border-radius: 22px;
-}
-.pj-notch .np-pill.open {
-  width: calc(100% - 28px);
-  max-width: 560px;
-  height: calc(100% - 28px);
-  max-height: 230px;
-  top: 14px;
-}
 
 .st-strip {
   display: grid;
@@ -3808,9 +3477,6 @@ a.ct-card[role="button"] {
     height: clamp(150px, 26vh, 300px);
     min-height: 0;
   }
-  .pj-notch .np-pill.open {
-    max-height: none;
-  }
 }
 @media (min-width: 900px) and (min-height: 640px) {
   #projects .pj-media {
@@ -3834,11 +3500,6 @@ a.ct-card[role="button"] {
   }
   #projects h2 {
     margin-bottom: 14px;
-  }
-}
-@media (max-width: 899px) {
-  .pj-notch .pj-media {
-    height: 330px;
   }
 }
 
@@ -3922,12 +3583,8 @@ html {
   .tool:hover,
   .tool:hover .bi,
   .tool:hover .i,
-  .chip:hover,
-  .xt:hover .xt-shape span {
+  .chip:hover {
     scale: none;
-    rotate: none;
-  }
-  .xt:hover .xt-shape span .i {
     rotate: none;
   }
   .btn:hover .i:last-child,
@@ -4061,9 +3718,6 @@ html {
   .logo-mask {
     width: min(48%, 200px);
   }
-  .xt-shape span {
-    width: 76px;
-  }
   .xt-body {
     padding: 14px 18px 18px;
   }
@@ -4191,50 +3845,6 @@ html {
 }
 
 /* The Notch drawing in a narrow card: music and agents only, sized to fit whole. */
-.pj-notch .notch-demo {
-  container: notch / size;
-}
-@media (min-width: 900px) {
-  @container notch (max-width: 480px) {
-    .pj-notch .np-pill.open {
-      top: 10px;
-      width: calc(100% - 20px);
-      height: calc(100% - 20px);
-      border-radius: 20px;
-    }
-    .pj-notch .pill-open {
-      inset: 8px;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .pj-notch .tile {
-      align-content: center;
-      gap: 6px;
-      padding: 8px 10px;
-      border-radius: 13px;
-    }
-    .pj-notch .timer,
-    .pj-notch .controls {
-      display: none;
-    }
-    .pj-notch .music {
-      grid-template-columns: 40px 1fr;
-      grid-template-rows: auto 40px;
-    }
-    .pj-notch .art-sq {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-    }
-    .pj-notch .agent {
-      padding: 4px 8px;
-      border-radius: 9px;
-      font-size: 0.6875rem;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-  }
-}
 /* The grid gap spaces the cards; the general .card + .card margin pushed later ones down. */
 .pj-grid > .pj {
   margin-top: 0;
@@ -4251,4 +3861,52 @@ html {
   max-height: none;
   object-fit: cover;
   object-position: 64% 50%;
+}
+
+/* Notch: the real app, hanging from the top of a desktop */
+.pj-notch .pj-media {
+  background:
+    radial-gradient(90% 110% at 12% 100%, rgb(110 60 220 / 0.7), transparent 65%),
+    radial-gradient(80% 100% at 92% 80%, rgb(20 120 170 / 0.55), transparent 65%),
+    #14101f;
+}
+.pj-notch .pj-media > img {
+  height: calc(100% - 16px);
+  object-fit: contain;
+  object-position: 50% 0;
+  transform-origin: 50% 0;
+}
+.pj-notch .card-actions {
+  gap: 4px;
+}
+.pj-notch .card-actions .btn.text {
+  padding-inline: 12px;
+}
+/* Tools on desktop: labels in one column, each row's chips flow and wrap beside it. */
+@media (min-width: 900px) {
+  .ab-body {
+    min-width: 0;
+  }
+  .tool-groups {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .tool-row .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+@media (min-width: 900px) {
+  .tool-label {
+    align-self: start;
+    padding-top: 7px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .tool-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tool-label {
+    padding-top: 4px;
+  }
 }
