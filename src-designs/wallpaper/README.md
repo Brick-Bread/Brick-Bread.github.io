@@ -7,9 +7,8 @@ UnstableMC Lorebook key art, or trailer shots of the capital, the spawn and the 
 (footage: ezals / UnstableMC). The hero shows
 the wallpaper in an M3 shape that morphs when it changes.
 
-- "Wallpaper and style" opens a bottom sheet like Android's picker: five wallpapers, up to
-  four colours pulled from each (Celebi quantizer + Score, as Android does), Tonal spot /
-  Vibrant / Expressive, System / Light / Dark, and any colour from a colour input. The choice
+- The "Wallpaper" picker opens a bottom sheet like Android's picker: five wallpapers, up to
+  four colours pulled from each (Celebi quantizer + Score, as Android does), System / Light / Dark, and any colour from a colour input. The choice
   is saved in localStorage and restored before first paint by an inline script.
 - Colour: `@material/material-color-utilities`, 2025 spec. `scripts/mcu.gen.mjs` is a bundled
   copy (the package's extensionless imports don't load in plain Node), built by `npm run mcu`.

@@ -2,7 +2,7 @@
 // default colour scheme is baked into <head>, so nothing waits on script.
 import { readFileSync } from "node:fs";
 import data from "../../shared/portfolio.json" with { type: "json" };
-import { schemeCss, swatch, STYLES } from "./scheme";
+import { schemeCss, swatch } from "./scheme";
 import { WALLS, shapePolygon } from "./walls";
 import * as si from "simple-icons";
 import copy from "./copy.json" with { type: "json" };
@@ -47,7 +47,7 @@ const invite = unstable.links?.find((l) => l[0] === "discord")?.[1] ?? "";
 // falls back to copying the username when it has expired.
 const FRIEND_INVITE = "https://discord.gg/AuRzWeZB";
 
-export const DEFAULT = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "tonal" as const };
+export const DEFAULT = { wall: WALLS[0].id, seed: WALLS[0].seeds[0] };
 
 const NAV: [string, string, string][] = [
   ["top", "Overview", "home"],
@@ -90,17 +90,13 @@ function picker() {
   <form method="dialog" class="sheet-in">
     <span class="handle" aria-hidden="true"></span>
     <div class="sheet-head">
-      <h2 id="picker-title">Wallpaper and style</h2>
+      <h2 id="picker-title">Wallpaper</h2>
       <button class="icon-btn" value="close" aria-label="Close">${icon("close")}</button>
     </div>
     <p class="hint">Every colour on this page comes from the wallpaper. Pick one, then pick which of its colours leads.</p>
     <div class="walls" role="group" aria-label="Wallpaper">${walls}</div>
     <h3 id="colors-title">Wallpaper colours</h3>
-    <div class="swatches" role="group" aria-labelledby="colors-title">${swatchesHtml(WALLS[0].seeds, DEFAULT.seed, DEFAULT.style)}</div>
-    <h3>Style</h3>
-    <div class="segmented" role="group" aria-label="Style">
-      ${STYLES.map(([id, label], i) => `<button type="button" data-style="${id}" aria-pressed="${i === 0}">${icon("check")}${label}</button>`).join("")}
-    </div>
+    <div class="swatches" role="group" aria-labelledby="colors-title">${swatchesHtml(WALLS[0].seeds, DEFAULT.seed)}</div>
     <h3>Theme</h3>
     <div class="segmented" role="group" aria-label="Theme">
       ${["system", "light", "dark"].map((m) => `<button type="button" data-mode="${m}" aria-pressed="${m === "dark"}">${icon("check")}${m[0].toUpperCase() + m.slice(1)}</button>`).join("")}
@@ -114,17 +110,17 @@ function picker() {
 }
 
 /** Default swatches for the first wallpaper, so the sheet is right before script runs. */
-export function swatchesHtml(seeds: string[], selected: string, style: Parameters<typeof swatch>[1]) {
+export function swatchesHtml(seeds: string[], selected: string) {
   return seeds
     .map((seed, i) => {
-      const [a, b, c] = swatch(seed, style);
+      const [a, b, c] = swatch(seed);
       return `<button type="button" class="sw" data-seed="${seed}" aria-pressed="${seed === selected}" aria-label="Colour ${i + 1}" style="--a:${a};--b:${b};--c:${c}">${icon("check")}</button>`;
     })
     .join("");
 }
 
 export function headCss() {
-  return schemeCss(DEFAULT.seed, DEFAULT.style);
+  return schemeCss(DEFAULT.seed);
 }
 
 const TOOL_LOGOS: Record<string, string> = {

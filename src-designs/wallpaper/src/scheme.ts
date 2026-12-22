@@ -1,23 +1,14 @@
 // Material 3 dynamic colour, shared by the build (default scheme baked into the
-// page) and the browser (re-theming when a wallpaper, colour or style changes).
+// page) and the browser (re-theming when a wallpaper, or colour changes).
 import {
   Hct,
   MaterialDynamicColors as C,
-  SchemeExpressive,
   SchemeTonalSpot,
-  SchemeVibrant,
   argbFromHex,
   hexFromArgb,
   type DynamicColor,
   type DynamicScheme,
 } from "../scripts/mcu.gen.mjs";
-
-export type Style = "tonal" | "vibrant" | "expressive";
-export const STYLES: [Style, string][] = [
-  ["tonal", "Tonal spot"],
-  ["vibrant", "Vibrant"],
-  ["expressive", "Expressive"],
-];
 
 const ROLES: [string, DynamicColor][] = [
   ["primary", C.primary],
@@ -50,20 +41,18 @@ const ROLES: [string, DynamicColor][] = [
   ["scrim", C.scrim],
 ];
 
-function scheme(seed: string, style: Style, dark: boolean): DynamicScheme {
-  const hct = Hct.fromInt(argbFromHex(seed));
-  const S = style === "vibrant" ? SchemeVibrant : style === "expressive" ? SchemeExpressive : SchemeTonalSpot;
-  return new S(hct, dark, 0, "2025");
+function scheme(seed: string, dark: boolean): DynamicScheme {
+  return new SchemeTonalSpot(Hct.fromInt(argbFromHex(seed)), dark, 0, "2025");
 }
 
 function vars(s: DynamicScheme): string {
   return ROLES.map(([name, role]) => `--md-${name}:${hexFromArgb(role.getArgb(s))}`).join(";");
 }
 
-/** The whole stylesheet for one seed and style: light, dark, and the system switch. */
-export function schemeCss(seed: string, style: Style): string {
-  const light = vars(scheme(seed, style, false));
-  const dark = vars(scheme(seed, style, true));
+/** The whole stylesheet for one seed: light, dark, and the system switch. */
+export function schemeCss(seed: string): string {
+  const light = vars(scheme(seed, false));
+  const dark = vars(scheme(seed, true));
   return (
     `:root{${light};color-scheme:light}` +
     `@media (prefers-color-scheme:dark){:root:not([data-mode=light]){${dark};color-scheme:dark}}` +
@@ -72,8 +61,8 @@ export function schemeCss(seed: string, style: Style): string {
 }
 
 /** Three tones for a swatch, the way Android previews a colour option. */
-export function swatch(seed: string, style: Style): [string, string, string] {
-  const s = scheme(seed, style, false);
+export function swatch(seed: string): [string, string, string] {
+  const s = scheme(seed, false);
   return [C.primary, C.secondaryContainer, C.tertiaryContainer].map((r) => hexFromArgb(r.getArgb(s))) as [
     string,
     string,

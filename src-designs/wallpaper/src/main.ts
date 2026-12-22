@@ -1,11 +1,11 @@
 import "./style.css";
-import { schemeCss, swatch, type Style } from "./scheme";
+import { schemeCss, swatch } from "./scheme";
 import { WALLS, shapePolygon, type Wall } from "./walls";
 import { startScrollFallback } from "./scroll-fallback";
 import { startSkin } from "./skin3d";
 
 type Mode = "system" | "light" | "dark";
-type State = { wall: string; seed: string; style: Style; mode: Mode; custom?: boolean };
+type State = { wall: string; seed: string; mode: Mode; custom?: boolean };
 
 const KEY = "bb-wallpaper-3";
 const root = document.documentElement;
@@ -24,10 +24,13 @@ const checkIcon = $(".segmented .i").outerHTML;
 
 const wallById = (id: string) => WALLS.find((w) => w.id === id) ?? WALLS[0];
 
-let state: State = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], style: "tonal", mode: "dark" }; // dark suits the skin palette
+let state: State = { wall: WALLS[0].id, seed: WALLS[0].seeds[0], mode: "dark" }; // dark suits the skin palette
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-  if (saved && typeof saved.seed === "string") state = { ...state, ...saved };
+  if (saved && typeof saved.seed === "string") {
+    delete saved.style; // the picker used to offer colour styles
+    state = { ...state, ...saved };
+  }
 } catch {}
 
 /* ---------- rendering the state ---------- */
@@ -39,7 +42,7 @@ function press(sel: string, attr: string, value: string) {
 function renderSwatches(w: Wall) {
   swatchesEl.innerHTML = w.seeds
     .map((seed, i) => {
-      const [a, b, c] = swatch(seed, state.style);
+      const [a, b, c] = swatch(seed);
       return `<button type="button" class="sw" data-seed="${seed}" aria-pressed="${!state.custom && seed === state.seed}" aria-label="Colour ${i + 1}" style="--a:${a};--b:${b};--c:${c}">${checkIcon}</button>`;
     })
     .join("");
@@ -73,12 +76,11 @@ function renderWall(w: Wall, animate: boolean) {
 
 function apply(animate: boolean) {
   const w = wallById(state.wall);
-  const css = schemeCss(state.seed, state.style);
+  const css = schemeCss(state.seed);
   schemeEl.textContent = css;
   if (state.mode === "system") delete root.dataset.mode;
   else root.dataset.mode = state.mode;
   press(".wall", "data-wall", state.wall);
-  press(".segmented [data-style]", "data-style", state.style);
   press(".segmented [data-mode]", "data-mode", state.mode);
   renderSwatches(w);
   renderWall(w, animate);
@@ -123,8 +125,6 @@ sheet.addEventListener("click", (e) => {
     if (w.id !== state.wall || state.custom) change({ wall: w.id, seed: w.seeds[0], custom: false }, centre(t));
   } else if (t.dataset.seed) {
     change({ seed: t.dataset.seed, custom: false }, centre(t));
-  } else if (t.dataset.style) {
-    change({ style: t.dataset.style as Style }, centre(t));
   } else if (t.dataset.mode) {
     change({ mode: t.dataset.mode as Mode }, centre(t));
   }
