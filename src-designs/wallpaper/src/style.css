@@ -4239,3 +4239,16 @@ html {
 .pj-grid > .pj {
   margin-top: 0;
 }
+
+/* brickSMP: a screenshot that fills the panel */
+.xt-photo {
+  padding: 0;
+}
+.xt .xt-photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: 64% 50%;
+}

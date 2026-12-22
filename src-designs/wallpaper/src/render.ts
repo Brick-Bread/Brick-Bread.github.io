@@ -285,7 +285,7 @@ export function render() {
           </div>
         </li>
         <li class="xt">
-          <div class="xt-art xt-shape xt-past"><span style="clip-path:${shapePolygon([5, 0.13])}">${icon("flag")}</span></div>
+          <div class="xt-art xt-photo"><img src="./w/bricksmp-1000.webp" srcset="./w/bricksmp-560.webp 560w, ./w/bricksmp-1000.webp 1000w" sizes="(max-width: 899px) 92vw, 340px" width="1000" height="526" loading="lazy" alt="brickSMP at sunset: a river bank with trees and a giant red mushroom" /></div>
           <div class="xt-body">
             <p class="xt-co">brickSMP <span>2024 to 2026</span></p>
             <h3>Owner</h3>
