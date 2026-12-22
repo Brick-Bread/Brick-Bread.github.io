@@ -43,9 +43,8 @@ const discord = get("discord");
 const [unstable, bricksmp] = data.projects;
 const address = unstable.address ?? "play.unstablemc.gg";
 const invite = unstable.links?.find((l) => l[0] === "discord")?.[1] ?? "";
-// brick_bread's Discord friend invite. These expire after 7 days; main.ts checks it and
-// falls back to copying the username when it has expired.
-const FRIEND_INVITE = "https://discord.gg/AuRzWeZB";
+// brick_bread's Discord profile, by user ID, so it never expires (friend invites do).
+const DISCORD_PROFILE = "https://discord.com/users/533350814945640456";
 
 export const DEFAULT = { wall: WALLS[0].id, seed: WALLS[0].seeds[0] };
 
@@ -185,7 +184,7 @@ export function render() {
         <h1 id="name">brick_bread<span class="dot">.</span></h1>
         <p class="lead">${esc(T("hero.lead"))}</p>
         <div class="actions">
-          <a class="btn filled" href="${FRIEND_INVITE}" rel="noopener" data-friend-invite data-username="${esc(discord[1])}">${icon("chat")}DM me on Discord</a>
+          <a class="btn filled" href="${DISCORD_PROFILE}" rel="noopener">${icon("chat")}DM me on Discord</a>
           <a class="btn tonal" href="${esc(email[2] ?? "")}">${icon("mail")}Email me</a>
 
         </div>
@@ -307,11 +306,11 @@ export function render() {
       <h2 id="contact-h">Contact me<span class="dot">.</span></h2>
       <p class="ct-lead">${esc(T("contact.lead"))}</p>
       <div class="ct-grid">
-        <a class="ct-card ct-discord" href="${FRIEND_INVITE}" rel="noopener" data-friend-invite data-username="${esc(discord[1])}">
+        <a class="ct-card ct-discord" href="${DISCORD_PROFILE}" rel="noopener">
           <span class="ct-top"><span class="ct-icon">${brand("siDiscord").svg}</span><span class="ct-badge">Fastest reply</span></span>
           <span class="ct-kind">Discord</span>
           <span class="ct-handle">${esc(discord[1])}</span>
-          <span class="ct-action" data-invite-label>${icon("person_add")}Add me as a friend, then send a DM</span>
+          <span class="ct-action">${icon("person_add")}Open my profile and send a DM</span>
         </a>
         <a class="ct-card ct-email" href="${esc(email[2] ?? "")}">
           <span class="ct-top"><span class="ct-icon">${brand("siProtonmail").svg}</span></span>

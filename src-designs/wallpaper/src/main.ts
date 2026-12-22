@@ -277,53 +277,6 @@ async function discordCount() {
 }
 discordCount();
 
-/* ---------- Discord friend invite: use it while it's valid, else copy the username ---------- */
-
-async function friendInvite() {
-  const links = $$<HTMLAnchorElement>("[data-friend-invite]");
-  if (!links.length) return;
-  const code = new URL(links[0].href).pathname.slice(1);
-  let ok: boolean | null = null;
-  try {
-    const c = JSON.parse(sessionStorage.getItem("bb-invite") || "null");
-    if (c && c.code === code && Date.now() - c.at < 60 * 60_000) ok = c.ok;
-  } catch {}
-  if (ok === null) {
-    try {
-      const res = await fetch(`https://discord.com/api/v10/invites/${code}`);
-      const d = res.ok ? await res.json() : null;
-      ok = !!d && (!d.expires_at || Date.parse(d.expires_at) > Date.now());
-      sessionStorage.setItem("bb-invite", JSON.stringify({ code, ok, at: Date.now() }));
-    } catch {
-      return; // couldn't check; leave the link as it is
-    }
-  }
-  if (ok) return;
-  for (const a of links) {
-    const name = a.dataset.username || "";
-    a.removeAttribute("href");
-    a.setAttribute("role", "button");
-    a.tabIndex = 0;
-    const label = a.querySelector("[data-invite-label]");
-    if (label) label.lastChild!.textContent = "Copy my username, then send a DM";
-    const copy = async () => {
-      try {
-        await navigator.clipboard.writeText(name);
-        toast(`Copied ${name}. Add me on Discord and send a DM`);
-      } catch {
-        toast(`My Discord username is ${name}`);
-      }
-    };
-    a.addEventListener("click", copy);
-    a.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        copy();
-      }
-    });
-  }
-}
-
 /* ---------- Notch drawing: closed until it scrolls into view, then it opens ---------- */
 
 const pill = document.querySelector<HTMLElement>(".notch-demo .np-pill");
@@ -465,8 +418,6 @@ document.addEventListener("click", (e) => {
   glideTo((sec as HTMLElement).getBoundingClientRect().top + scrollY);
   history.replaceState(null, "", a.hash);
 });
-
-friendInvite();
 
 /* ---------- touch: ripples, hide bars on scroll, swipe the sheet away, browser colour ---------- */
 
