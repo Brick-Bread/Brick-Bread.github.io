@@ -25,7 +25,6 @@ the wallpaper in an M3 shape that morphs when it changes.
 - **This is the live site.** Build: `node ../shared/gen-data.mjs && npm install && npm run build`.
   It builds with canonical and Open Graph tags and `scripts/publish-live.mjs` copies it into the repo root
   (`index.html`, `assets/`, `fonts/`, `w/`). `og.png` at the root is a 1200×630 capture of the page.
-  The old terminal portfolio lives at `/terminal/` and still reads `/data.js`.
 - The default wallpaper is brick_bread's skin. The picker opens from the hero picture only.
 - Notch shots are brick_bread's own screenshots from their Nextcloud (1–2 Oct and 2 Nov 2026),
   cropped to the app. They confirmed Notch is their work; nothing else from that folder is used.
