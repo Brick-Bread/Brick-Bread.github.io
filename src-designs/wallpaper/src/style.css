@@ -3829,19 +3829,25 @@ html {
   .sk-frame.sk-ready .sk-px { animation: none; }
 }
 
-/* ---------- three projects: equal columns, two then one full-width on narrower desktops ---------- */
-@media (min-width: 1200px) {
+/* ---------- four projects: two by two on desktop ---------- */
+@media (min-width: 900px) {
   .pj-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 900px) and (max-width: 1199px) {
-  .pj-mtv {
-    grid-column: 1 / -1;
+/* Wide cards: a fixed shape, so the pictures crop the same on every screen. */
+@media (min-width: 1200px) {
+  #projects .pj-media {
+    height: auto;
+    aspect-ratio: 5 / 2;
   }
 }
 .pj-mtv .pj-media > img {
-  object-position: 0 50%;
+  object-position: 0 85%;
+}
+/* Keeps the logo whole. */
+.pj-dungeons .pj-media > img {
+  object-position: 50% 14%;
 }
 
 /* The Notch drawing in a narrow card: music and agents only, sized to fit whole. */

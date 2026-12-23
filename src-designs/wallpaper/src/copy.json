@@ -7,6 +7,10 @@
     "label": "Projects: UnstableMC card",
     "text": "UnstableMC is a public SMP based on the UnstableSMP series. I handle the hardware and software on the backend, and make sure the community is happy on the frontend!"
   },
+  "projects.dungeons": {
+    "label": "Projects: Dungeons card",
+    "text": "A Minecraft dungeon RPG: four classes, five dungeons with a boss at the bottom of each, and loot you only keep if you get out alive. Play solo or in a party of four. Written in Java, with its own resource pack."
+  },
   "projects.notch": {
     "label": "Projects: Notch card",
     "text": "A dynamic notch for Windows 11: a small pill at the top of the screen that opens to show music, a timer and your coding agents. Written in C#, open source under MIT."

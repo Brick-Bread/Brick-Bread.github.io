@@ -41,6 +41,7 @@ const email = get("email");
 const github = get("github");
 const discord = get("discord");
 const [unstable, bricksmp] = data.projects;
+const DUNGEONS_ADDRESS = "dungeons.minekeep.gg";
 const address = unstable.address ?? "play.unstablemc.gg";
 const invite = unstable.links?.find((l) => l[0] === "discord")?.[1] ?? "";
 // brick_bread's Discord profile, by user ID, so it never expires (friend invites do).
@@ -210,6 +211,19 @@ export function render() {
                 <code>${esc(address)}</code><span class="swap-icon">${icon("content_copy")}${icon("check")}</span><span class="vh">Copy the server address</span>
               </button>
               <a class="btn tonal" href="${esc(invite)}" rel="noopener">Join the Discord${icon("arrow_outward")}</a>
+            </div>
+          </div>
+        </article>
+        <article class="card pj pj-dungeons">
+          <div class="pj-media"><img src="./w/dungeons-1200.webp" srcset="./w/dungeons-640.webp 640w, ./w/dungeons-1200.webp 1200w" sizes="(max-width: 899px) 92vw, 40vw" width="1200" height="675" loading="lazy" alt="The Dungeons logo over a party of four facing the Cinder King, a huge armoured boss with a burning sword" /></div>
+          <div class="pj-body">
+            <p class="when">Since December 2026</p>
+            <h3>Dungeons</h3>
+            <p>${esc(T("projects.dungeons"))}</p>
+            <div class="card-actions">
+              <button type="button" class="address" data-copy="${DUNGEONS_ADDRESS}" data-copied="Copied ${DUNGEONS_ADDRESS}">
+                <code>${DUNGEONS_ADDRESS}</code><span class="swap-icon">${icon("content_copy")}${icon("check")}</span><span class="vh">Copy the server address</span>
+              </button>
             </div>
           </div>
         </article>
