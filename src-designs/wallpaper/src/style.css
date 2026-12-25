@@ -3916,3 +3916,66 @@ html {
     padding-top: 4px;
   }
 }
+
+/* ---------- tools as an inline list (no tiles) ---------- */
+.tool-groups {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  column-gap: 20px !important;
+  row-gap: 14px !important;
+  align-items: baseline;
+  margin-top: 10px;
+}
+.tool-row {
+  display: contents !important;
+}
+.tool-label {
+  align-self: baseline !important;
+  padding: 0 !important;
+  margin: 0;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-on-surface-variant);
+  opacity: 0.8;
+}
+.tool-row .tools-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px !important;
+}
+.tool-row .tool,
+.tool-row .tool:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border-radius: 0;
+  background: none !important;
+  scale: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--md-on-surface);
+}
+
+.tool-row .tool .bi,
+.tool-row .tool .i {
+  width: 16px;
+  height: 16px;
+  color: var(--md-on-surface-variant);
+}
+.tool-row .tool:hover .bi,
+.tool-row .tool:hover .i {
+  color: var(--brand);
+  scale: 1.15;
+}
+@media (max-width: 1199px) {
+  .tool-groups {
+    grid-template-columns: 1fr !important;
+    row-gap: 4px !important;
+  }
+  .tool-row .tools-grid {
+    margin-bottom: 12px;
+  }
+}
